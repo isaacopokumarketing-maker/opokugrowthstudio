@@ -1,4 +1,5 @@
 
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -9,7 +10,7 @@ export default {
 
         return Response.json({
           success: true,
-          message: "Opoku Growth Studio backend is connected to D1."
+          message: "Opoku Digital Growth Studio backend is connected to D1."
         });
       } catch (error) {
         return Response.json({
@@ -19,6 +20,6 @@ export default {
       }
     }
 
-    return new Response("Opoku Growth Studio backend is running.");
+    return env.ASSETS.fetch(request);
   }
 };
