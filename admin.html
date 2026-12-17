@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Login | Opoku Digital Growth Studio</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background: #f4f6f9;
+      color: #172033;
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    .admin-wrapper {
+      width: min(100% - 32px, 1000px);
+      margin: 45px auto;
+    }
+
+    .admin-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .admin-header img {
+      width: 150px;
+      max-height: 90px;
+      object-fit: contain;
+    }
+
+    .admin-card {
+      background: white;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 5px 25px rgba(0,0,0,.07);
+      margin-bottom: 22px;
+    }
+
+    .admin-card h1,
+    .admin-card h2 {
+      margin-top: 0;
+    }
+
+    .admin-form {
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .admin-form label {
+      display: block;
+      margin: 16px 0 7px;
+      font-weight: 600;
+    }
+
+    .admin-form input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px;
+      border: 1px solid #ccd2dc;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+
+    .admin-button {
+      display: inline-block;
+      border: 0;
+      border-radius: 7px;
+      padding: 13px 20px;
+      background: #101827;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+
+    .admin-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .admin-message {
+      margin-top: 15px;
+      line-height: 1.5;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .enquiry-card {
+      border: 1px solid #e1e5eb;
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .enquiry-card h3 {
+      margin: 0 0 10px;
+    }
+
+    .enquiry-card p {
+      margin: 8px 0;
+      line-height: 1.5;
+    }
+
+    .status-label {
+      display: inline-block;
+      background: #edf1f6;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .admin-wrapper {
+        margin: 22px auto;
+      }
+
+      .admin-card {
+        padding: 20px;
+      }
+
+      .admin-toolbar {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="admin-wrapper">
+
+    <header class="admin-header">
+      <img src="logo.png" alt="Opoku Digital Growth Studio logo">
+      <p>Private Administration Portal</p>
+    </header>
+
+    <section class="admin-card admin-form" id="login-section">
+      <h1>Administrator Login</h1>
+      <p>Sign in to manage your business enquiries.</p>
+
+      <form id="login-form">
+        <label for="admin-email">Email Address</label>
+        <input
+          type="email"
+          id="admin-email"
+          autocomplete="username"
+          required
+        >
+
+        <label for="admin-password">Password</label>
+        <input
+          type="password"
+          id="admin-password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button class="admin-button" id="login-button" type="submit">
+          Sign In
+        </button>
+
+        <p class="admin-message" id="login-message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="dashboard-section" class="hidden">
+
+      <div class="admin-card">
+        <div class="admin-toolbar">
+          <div>
+            <h1>CRM Dashboard</h1>
+            <p id="admin-welcome">Welcome back.</p>
+          </div>
+
+          <button class="admin-button" id="logout-button" type="button">
+            Log Out
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h2>Customer Enquiries</h2>
+        <p id="enquiry-count">Loading enquiries...</p>
+        <div id="enquiry-list" aria-live="polite"></div>
+        <p id="dashboard-message" class="admin-message" role="status"></p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    const loginSection = document.getElementById("login-section");
+    const dashboardSection = document.getElementById("dashboard-section");
+    const loginForm = document.getElementById("login-form");
+    const loginButton = document.getElementById("login-button");
+    const loginMessage = document.getElementById("login-message");
+    const dashboardMessage = document.getElementById("dashboard-message");
+    const enquiryList = document.getElementById("enquiry-list");
+
+    function showDashboard(email) {
+      loginSection.classList.add("hidden");
+      dashboardSection.classList.remove("hidden");
+      document.getElementById("admin-welcome").textContent =
+        "Signed in as " + email;
+      loadEnquiries();
+    }
+
+    function showLogin() {
+      dashboardSection.classList.add("hidden");
+      loginSection.classList.remove("hidden");
+    }
+
+    async function checkSession() {
+      try {
+        const response = await fetch("/api/admin/session");
+        const result = await response.json();
+
+        if (result.authenticated) {
+          showDashboard(result.email);
+        } else {
+          showLogin();
+        }
+      } catch {
+        showLogin();
+        loginMessage.textContent =
+          "Unable to connect. Please refresh and try again.";
+      }
+    }
+
+    loginForm.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      loginButton.disabled = true;
+      loginButton.textContent = "Signing in...";
+      loginMessage.textContent = "";
+
+      const email = document.getElementById("admin-email").value;
+      const password = document.getElementById("admin-password").value;
+
+      try {
+        const response = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ email, password })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          loginMessage.textContent =
+            result.message || "Login failed. Please try again.";
+          return;
+        }
+
+        loginForm.reset();
+        showDashboard(email);
+
+      } catch {
+        loginMessage.textContent =
+          "Unable to connect. Please try again.";
+      } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = "Sign In";
+      }
+    });
+
+    async function loadEnquiries() {
+      enquiryList.replaceChildren();
+      document.getElementById("enquiry-count").textContent =
+        "Loading enquiries...";
+      dashboardMessage.textContent = "";
+
+      try {
+        const response = await fetch("/api/admin/enquiries");
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          if (response.status === 401) {
+            showLogin();
+            loginMessage.textContent =
+              "Your session has expired. Please sign in again.";
+            return;
+          }
+
+          throw new Error(result.message || "Unable to load enquiries.");
+        }
+
+        const enquiries = result.enquiries || [];
+
+        document.getElementById("enquiry-count").textContent =
+          enquiries.length + " enquiry record(s)";
+
+        if (enquiries.length === 0) {
+          enquiryList.textContent = "No enquiries have been received yet.";
+          return;
+        }
+
+        enquiries.forEach(enquiry => {
+          const card = document.createElement("article");
+          card.className = "enquiry-card";
+
+          const heading = document.createElement("h3");
+          heading.textContent = enquiry.full_name || "Unnamed customer";
+          card.appendChild(heading);
+
+          const fields = [
+            ["Phone", enquiry.phone],
+            ["Email", enquiry.email],
+            ["Business type", enquiry.business_type],
+            ["Service", enquiry.service],
+            ["Project details", enquiry.project_details],
+            ["Date received", enquiry.created_at]
+          ];
+
+          fields.forEach(([label, value]) => {
+            const paragraph = document.createElement("p");
+            paragraph.textContent = label + ": " + (value || "Not provided");
+            card.appendChild(paragraph);
+          });
+
+          const status = document.createElement("span");
+          status.className = "status-label";
+          status.textContent = "Status: " + (enquiry.status || "new");
+          card.appendChild(status);
+
+          enquiryList.appendChild(card);
+        });
+
+      } catch (error) {
+        dashboardMessage.textContent =
+          error.message || "Unable to load enquiries.";
+      }
+    }
+
+    document.getElementById("logout-button").addEventListener("click",
+      async () => {
+        try {
+          await fetch("/api/admin/logout", {
+            method: "POST"
+          });
+        } finally {
+          showLogin();
+          loginMessage.textContent = "You have been logged out.";
+        }
+      }
+    );
+
+    checkSession();
+  </script>
+
+</body>
+</html>
