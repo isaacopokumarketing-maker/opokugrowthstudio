@@ -1,31 +1,146 @@
+function json(data, status = 200, extraHeaders = {}) {
+  return Response.json(data, {
+    status,
+    headers: extraHeaders
+  });
+}
+
+function base64UrlEncode(bytes) {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+
+  return btoa(binary)
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+}
+
+function base64UrlDecode(value) {
+  const normal = value.replace(/-/g, "+").replace(/_/g, "/");
+  const padded = normal + "=".repeat((4 - normal.length % 4) % 4);
+  const binary = atob(padded);
+
+  return Uint8Array.from(binary, char => char.charCodeAt(0));
+}
+
+function constantTimeEqual(a, b) {
+  const first = new TextEncoder().encode(a);
+  const second = new TextEncoder().encode(b);
+
+  let difference = first.length ^ second.length;
+  const length = Math.max(first.length, second.length);
+
+  for (let i = 0; i < length; i++) {
+    difference |= (first[i] || 0) ^ (second[i] || 0);
+  }
+
+  return difference === 0;
+}
+
+async function getSigningKey(secret) {
+  return crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign", "verify"]
+  );
+}
+
+async function createSession(email, secret) {
+  const payload = base64UrlEncode(
+    new TextEncoder().encode(JSON.stringify({
+      email,
+      exp: Math.floor(Date.now() / 1000) + 8 * 60 * 60
+    }))
+  );
+
+  const key = await getSigningKey(secret);
+  const signature = await crypto.subtle.sign(
+    "HMAC",
+    key,
+    new TextEncoder().encode(payload)
+  );
+
+  return payload + "." + base64UrlEncode(new Uint8Array(signature));
+}
+
+async function verifySession(request, secret) {
+  try {
+    const cookie = request.headers.get("Cookie") || "";
+    const match = cookie.match(/(?:^|;\s*)ogs_session=([^;]+)/);
+
+    if (!match) return null;
+
+    const parts = match[1].split(".");
+    if (parts.length !== 2) return null;
+
+    const key = await getSigningKey(secret);
+    const valid = await crypto.subtle.verify(
+      "HMAC",
+      key,
+      base64UrlDecode(parts[1]),
+      new TextEncoder().encode(parts[0])
+    );
+
+    if (!valid) return null;
+
+    const payload = JSON.parse(
+      new TextDecoder().decode(base64UrlDecode(parts[0]))
+    );
+
+    if (!payload.email || payload.exp < Math.floor(Date.now() / 1000)) {
+      return null;
+    }
+
+    return payload;
+  } catch {
+    return null;
+  }
+}
+
+function sessionCookie(value) {
+  return "ogs_session=" + value +
+    "; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=28800";
+}
+
+function expiredCookie() {
+  return "ogs_session=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0";
+}
+
+function sameOrigin(request) {
+  const origin = request.headers.get("Origin");
+  return origin === new URL(request.url).origin;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Check database connection
+    // Database health check
     if (url.pathname === "/api/health") {
       try {
         await env.DB.prepare("SELECT 1").first();
 
-        return Response.json({
+        return json({
           success: true,
           message: "Database connected."
         });
-      } catch (error) {
-        return Response.json({
+      } catch {
+        return json({
           success: false,
           message: "Database connection failed."
-        }, { status: 500 });
+        }, 500);
       }
     }
 
-    // Save customer enquiries
+    // Save public customer enquiries
     if (url.pathname === "/api/enquiries") {
       if (request.method !== "POST") {
-        return Response.json({
+        return json({
           success: false,
           message: "Method not allowed."
-        }, { status: 405 });
+        }, 405);
       }
 
       try {
@@ -44,10 +159,10 @@ export default {
           !projectDetails ||
           (!phone && !email)
         ) {
-          return Response.json({
+          return json({
             success: false,
             message: "Please provide your name, service, project details and at least one contact method."
-          }, { status: 400 });
+          }, 400);
         }
 
         if (
@@ -58,10 +173,10 @@ export default {
           service.length > 150 ||
           projectDetails.length > 5000
         ) {
-          return Response.json({
+          return json({
             success: false,
             message: "One or more fields are too long."
-          }, { status: 400 });
+          }, 400);
         }
 
         const customer = await env.DB.prepare(`
@@ -87,20 +202,158 @@ export default {
           projectDetails
         ).run();
 
-        return Response.json({
+        return json({
           success: true,
           message: "Your enquiry has been received."
-        }, { status: 201 });
+        }, 201);
 
-      } catch (error) {
-        return Response.json({
+      } catch {
+        return json({
           success: false,
           message: "Unable to save your enquiry. Please try again."
-        }, { status: 500 });
+        }, 500);
       }
     }
 
-    // Continue serving the existing website
+    // Admin login
+    if (url.pathname === "/api/admin/login") {
+      if (request.method !== "POST") {
+        return json({ success: false, message: "Method not allowed." }, 405);
+      }
+
+      if (!sameOrigin(request)) {
+        return json({ success: false, message: "Request not allowed." }, 403);
+      }
+
+      try {
+        if (!env.ADMIN_EMAIL || !env.ADMIN_PASSWORD || !env.SESSION_SECRET) {
+          return json({
+            success: false,
+            message: "Admin login is not configured."
+          }, 500);
+        }
+
+        const data = await request.json();
+        const email = String(data.email || "").trim().toLowerCase();
+        const password = String(data.password || "");
+
+        const correctEmail = constantTimeEqual(
+          email,
+          String(env.ADMIN_EMAIL).trim().toLowerCase()
+        );
+
+        const correctPassword = constantTimeEqual(
+          password,
+          String(env.ADMIN_PASSWORD)
+        );
+
+        if (!correctEmail || !correctPassword) {
+          return json({
+            success: false,
+            message: "Incorrect email or password."
+          }, 401);
+        }
+
+        const token = await createSession(email, env.SESSION_SECRET);
+
+        return json({
+          success: true,
+          message: "Login successful."
+        }, 200, {
+          "Set-Cookie": sessionCookie(token)
+        });
+
+      } catch {
+        return json({
+          success: false,
+          message: "Unable to complete login."
+        }, 500);
+      }
+    }
+
+    // Check admin login status
+    if (url.pathname === "/api/admin/session") {
+      if (request.method !== "GET") {
+        return json({ success: false, message: "Method not allowed." }, 405);
+      }
+
+      const session = await verifySession(request, env.SESSION_SECRET || "");
+
+      return json({
+        authenticated: Boolean(session),
+        email: session ? session.email : null
+      });
+    }
+
+    // Admin logout
+    if (url.pathname === "/api/admin/logout") {
+      if (request.method !== "POST") {
+        return json({ success: false, message: "Method not allowed." }, 405);
+      }
+
+      if (!sameOrigin(request)) {
+        return json({ success: false, message: "Request not allowed." }, 403);
+      }
+
+      return json({
+        success: true,
+        message: "Logged out."
+      }, 200, {
+        "Set-Cookie": expiredCookie()
+      });
+    }
+
+    // Protected CRM enquiries
+    if (url.pathname === "/api/admin/enquiries") {
+      if (request.method !== "GET") {
+        return json({ success: false, message: "Method not allowed." }, 405);
+      }
+
+      const session = await verifySession(
+        request,
+        env.SESSION_SECRET || ""
+      );
+
+      if (!session) {
+        return json({
+          success: false,
+          message: "Please log in to access customer enquiries."
+        }, 401);
+      }
+
+      try {
+        const result = await env.DB.prepare(`
+          SELECT
+            customers.id AS customer_id,
+            customers.full_name,
+            customers.phone,
+            customers.email,
+            customers.business_type,
+            enquiries.id AS enquiry_id,
+            enquiries.service,
+            enquiries.project_details,
+            enquiries.status,
+            enquiries.created_at
+          FROM enquiries
+          JOIN customers
+            ON customers.id = enquiries.customer_id
+          ORDER BY enquiries.id DESC
+        `).all();
+
+        return json({
+          success: true,
+          enquiries: result.results || []
+        });
+
+      } catch {
+        return json({
+          success: false,
+          message: "Unable to load enquiries."
+        }, 500);
+      }
+    }
+
+    // Continue serving the public website
     return env.ASSETS.fetch(request);
   }
 };
