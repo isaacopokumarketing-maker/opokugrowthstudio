@@ -1,0 +1,1066 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Grace Temple International Church - A place to worship, grow in faith and connect with God.">
+  <title>Grace Temple International Church</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #10264A;
+      --blue: #183B70;
+      --gold: #D6A84F;
+      --white: #FFFFFF;
+      --light: #F5F7FB;
+      --text: #263449;
+      --muted: #68758A;
+      --border: #E3E8F0;
+      --radius: 12px;
+      --heading: "Montserrat", sans-serif;
+      --body: "Inter", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: var(--body);
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .studio-banner {
+      padding: 11px 5%;
+      background: #0B1426;
+      color: white;
+      text-align: center;
+      font-size: 0.75rem;
+      line-height: 1.6;
+    }
+
+    .studio-banner strong {
+      color: var(--gold);
+    }
+
+    .studio-banner a {
+      color: white;
+      text-decoration: underline;
+      margin-left: 8px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: white;
+      box-shadow: 0 3px 18px rgba(16, 38, 74, 0.07);
+    }
+
+    .nav-container {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--navy);
+      font-family: var(--heading);
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--gold);
+      font-size: 0.62rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .menu-toggle {
+      width: 43px;
+      height: 43px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      color: var(--navy);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .main-nav {
+      position: absolute;
+      top: 76px;
+      left: 0;
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      padding: 12px 5% 20px;
+      background: white;
+      box-shadow: 0 10px 15px rgba(16, 38, 74, 0.08);
+    }
+
+    .main-nav.active {
+      display: flex;
+    }
+
+    .main-nav a {
+      padding: 12px 0;
+      color: var(--navy);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .main-nav a:hover {
+      color: #B88732;
+    }
+
+    .hero {
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(9, 25, 51, 0.92), rgba(9, 25, 51, 0.48)),
+        url("concept-church.jpg") center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      padding: 90px 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 17px;
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--heading);
+      line-height: 1.25;
+    }
+
+    .hero h1 {
+      margin-bottom: 22px;
+      font-size: clamp(2.3rem, 7vw, 4.3rem);
+    }
+
+    .hero p {
+      max-width: 570px;
+      margin-bottom: 30px;
+      color: #E8EDF6;
+      font-size: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 49px;
+      padding: 12px 22px;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .btn-gold {
+      color: var(--navy);
+      background: var(--gold);
+    }
+
+    .btn-gold:hover {
+      background: #E6BD70;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      color: white;
+      border-color: rgba(255,255,255,0.7);
+      margin-left: 10px;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: var(--navy);
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-heading {
+      max-width: 680px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 14px;
+      color: var(--navy);
+      font-size: clamp(1.7rem, 5vw, 2.5rem);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .intro {
+      background: var(--light);
+    }
+
+    .intro-content {
+      max-width: 760px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .intro-content h2 {
+      margin-bottom: 17px;
+      color: var(--navy);
+      font-size: clamp(1.6rem, 5vw, 2.3rem);
+    }
+
+    .intro-content p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .schedule-card {
+      padding: 28px 23px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 25px rgba(16, 38, 74, 0.04);
+    }
+
+    .schedule-card .day {
+      display: inline-block;
+      margin-bottom: 13px;
+      color: #A87824;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .schedule-card h3 {
+      margin-bottom: 10px;
+      color: var(--navy);
+      font-size: 1.12rem;
+    }
+
+    .schedule-card p {
+      color: var(--muted);
+      font-size: 0.87rem;
+    }
+
+    .schedule-card .time {
+      margin-top: 15px;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .livestream {
+      background: var(--navy);
+      color: white;
+    }
+
+    .live-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .live-content .eyebrow {
+      color: var(--gold);
+    }
+
+    .live-content h2 {
+      margin-bottom: 17px;
+      font-size: clamp(1.7rem, 5vw, 2.5rem);
+    }
+
+    .live-content p {
+      margin-bottom: 25px;
+      color: #D6DFEC;
+      font-size: 0.92rem;
+    }
+
+    .live-card {
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      text-align: center;
+      background: #1B3762;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+    }
+
+    .play-icon {
+      width: 65px;
+      height: 65px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      color: var(--navy);
+      background: var(--gold);
+      border-radius: 50%;
+      font-size: 1.4rem;
+    }
+
+    .live-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .live-card p {
+      color: #D6DFEC;
+      font-size: 0.82rem;
+    }
+
+    .events {
+      background: var(--light);
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .event-card {
+      padding: 26px 23px;
+      background: white;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .event-date {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 7px 11px;
+      color: #96691F;
+      background: #FBF3E4;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .event-card h3 {
+      margin-bottom: 10px;
+      color: var(--navy);
+      font-size: 1.05rem;
+    }
+
+    .event-card p {
+      margin-bottom: 17px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .event-card a {
+      color: #A87824;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .care-section {
+      background: white;
+    }
+
+    .care-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+
+    .care-card {
+      padding: 30px 24px;
+      background: var(--light);
+      border-radius: var(--radius);
+    }
+
+    .care-card h3 {
+      margin-bottom: 12px;
+      color: var(--navy);
+      font-size: 1.2rem;
+    }
+
+    .care-card > p {
+      margin-bottom: 22px;
+      color: var(--muted);
+      font-size: 0.87rem;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 13px;
+      color: var(--text);
+      background: white;
+      border: 1px solid #D6DDE8;
+      border-radius: 6px;
+      outline: none;
+      font-size: 0.85rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(24, 59, 112, 0.1);
+    }
+
+    .form-group textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .care-card .btn {
+      width: 100%;
+      border: none;
+    }
+
+    .form-note {
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 0.73rem;
+      line-height: 1.6;
+    }
+
+    .final-cta {
+      padding: 65px 0;
+      color: white;
+      text-align: center;
+      background: var(--blue);
+    }
+
+    .final-cta h2 {
+      margin-bottom: 15px;
+      font-size: clamp(1.6rem, 5vw, 2.3rem);
+    }
+
+    .final-cta p {
+      max-width: 590px;
+      margin: 0 auto 24px;
+      color: #E0E8F3;
+      font-size: 0.9rem;
+    }
+
+    .site-footer {
+      padding: 45px 0 20px;
+      color: #D9E1ED;
+      background: #0B1426;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .footer-content h3 {
+      margin-bottom: 13px;
+      color: white;
+      font-size: 0.95rem;
+    }
+
+    .footer-content p,
+    .footer-content a {
+      color: #B9C5D5;
+      font-size: 0.82rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      color: #9EADBF;
+      text-align: center;
+      font-size: 0.73rem;
+    }
+
+    @media (min-width: 600px) {
+      .schedule-grid,
+      .events-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .care-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .menu-toggle {
+        display: none;
+      }
+
+      .main-nav {
+        position: static;
+        width: auto;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 28px;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      .main-nav a {
+        padding: 10px 0;
+      }
+
+      .live-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 65px;
+      }
+
+      .schedule-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .events-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .footer-content {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+
+      .btn {
+        width: 100%;
+        margin: 0 0 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="studio-banner">
+    <strong>Studio Concept Demo by Opoku Digital Growth Studio</strong>
+    <a href="index.html">← Back to Studio</a>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#" class="brand">
+        GRACE TEMPLE
+        <span>International Church</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle"
+        aria-label="Open navigation" aria-expanded="false"
+        aria-controls="main-nav">
+        ☰
+      </button>
+
+      <nav class="main-nav" id="main-nav">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#events">Events</a>
+        <a href="#prayer">Prayer & Giving</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Welcome to Grace Temple</span>
+          <h1>A Place to Worship, Grow and Experience God's Love.</h1>
+          <p>
+            Join a welcoming community of faith where lives are encouraged,
+            families are strengthened and people grow in their relationship
+            with God.
+          </p>
+          <a href="#services" class="btn btn-gold">Join Us This Sunday</a>
+          <a href="#about" class="btn btn-outline">Discover Our Church</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section intro" id="about">
+      <div class="container">
+        <div class="intro-content">
+          <span class="eyebrow">Who We Are</span>
+          <h2>Growing Together in Faith and Purpose</h2>
+          <p>
+            Grace Temple International Church is presented as a welcoming
+            Christian community committed to worship, prayer, teaching
+            God's Word and serving others. Whether you are visiting for
+            the first time or looking for a church family, you are welcome.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Worship With Us</span>
+          <h2>Weekly Service Schedule</h2>
+          <p>
+            Make time to worship, learn and connect with the church community.
+          </p>
+        </div>
+
+        <div class="schedule-grid">
+          <article class="schedule-card">
+            <span class="day">Sunday</span>
+            <h3>Sunday Celebration Service</h3>
+            <p>A time of praise, worship, prayer and biblical teaching.</p>
+            <p class="time">9:00 AM – 12:00 PM</p>
+          </article>
+
+          <article class="schedule-card">
+            <span class="day">Wednesday</span>
+            <h3>Midweek Bible Study</h3>
+            <p>Grow in understanding through scripture and fellowship.</p>
+            <p class="time">6:00 PM – 7:30 PM</p>
+          </article>
+
+          <article class="schedule-card">
+            <span class="day">Friday</span>
+            <h3>Prayer and Worship Night</h3>
+            <p>Come together for prayer, worship and spiritual encouragement.</p>
+            <p class="time">6:00 PM – 8:00 PM</p>
+          </article>
+        </div>
+
+        <p class="form-note" style="text-align:center; margin-top:22px;">
+          Service days and times are illustrative demo content. Confirm the
+          church's actual schedule before publishing.
+        </p>
+      </div>
+    </section>
+
+    <section class="section livestream">
+      <div class="container live-grid">
+        <div class="live-content">
+          <span class="eyebrow">Worship Wherever You Are</span>
+          <h2>Stay Connected Through Our Online Services</h2>
+          <p>
+            Unable to attend in person? A church website can help members
+            and visitors find the official livestream and stay connected
+            with worship and teaching.
+          </p>
+          <a href="#" class="btn btn-gold" id="livestream-link">
+            Watch Live Sermon
+          </a>
+        </div>
+
+        <div class="live-card">
+          <div class="play-icon">▶</div>
+          <h3>Online Worship Experience</h3>
+          <p>
+            The church's official YouTube livestream link can be connected here.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section events" id="events">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Get Involved</span>
+          <h2>Upcoming Church Events</h2>
+          <p>
+            Connect with others and take part in activities that strengthen
+            faith and community.
+          </p>
+        </div>
+
+        <div class="events-grid">
+          <article class="event-card">
+            <span class="event-date">Event Example</span>
+            <h3>Youth Empowerment Service</h3>
+            <p>
+              A gathering focused on encouraging young people to grow in
+              faith, leadership and purpose.
+            </p>
+            <a href="#prayer" class="event-link" data-event="Youth Empowerment Service">
+              Ask About This Event →
+            </a>
+          </article>
+
+          <article class="event-card">
+            <span class="event-date">Event Example</span>
+            <h3>Community Outreach</h3>
+            <p>
+              An opportunity to serve, support and encourage people within
+              the local community.
+            </p>
+            <a href="#prayer" class="event-link" data-event="Community Outreach">
+              Ask About This Event →
+            </a>
+          </article>
+
+          <article class="event-card">
+            <span class="event-date">Event Example</span>
+            <h3>Annual Thanksgiving Service</h3>
+            <p>
+              A special time of gratitude, worship and celebration as a
+              church family.
+            </p>
+            <a href="#prayer" class="event-link" data-event="Annual Thanksgiving Service">
+              Ask About This Event →
+            </a>
+          </article>
+        </div>
+
+        <p class="form-note" style="text-align:center; margin-top:22px;">
+          Event names and descriptions are sample content, not confirmed
+          church announcements.
+        </p>
+      </div>
+    </section>
+
+    <section class="section care-section" id="prayer">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">We're Here to Connect</span>
+          <h2>Prayer Requests and Giving Enquiries</h2>
+          <p>
+            Reach out with a prayer request or ask the church how to give.
+          </p>
+        </div>
+
+        <div class="care-grid">
+          <div class="care-card">
+            <h3>Send a Prayer Request</h3>
+            <p>
+              Share a prayer request with the church. Please avoid including
+              sensitive personal or medical information in this demo form.
+            </p>
+
+            <form id="prayer-form">
+              <div class="form-group">
+                <label for="prayer-name">Your Name</label>
+                <input type="text" id="prayer-name"
+                  placeholder="Enter your name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="prayer-message">Prayer Request</label>
+                <textarea id="prayer-message"
+                  placeholder="How can the church pray with you?"
+                  required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-gold">
+                Send Prayer Request
+              </button>
+            </form>
+          </div>
+
+          <div class="care-card">
+            <h3>Online Giving Enquiry</h3>
+            <p>
+              Interested in supporting the church? Send an enquiry to
+              request verified giving information.
+            </p>
+
+            <form id="giving-form">
+              <div class="form-group">
+                <label for="giving-name">Your Name</label>
+                <input type="text" id="giving-name"
+                  placeholder="Enter your name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="giving-purpose">Giving Purpose</label>
+                <select id="giving-purpose" required>
+                  <option value="">Select a purpose</option>
+                  <option value="Tithes">Tithes</option>
+                  <option value="Offering">Offering</option>
+                  <option value="Church Project">Church Project</option>
+                  <option value="General Donation">General Donation</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="giving-amount">Amount (GHS) – Optional</label>
+                <input type="number" id="giving-amount"
+                  min="1" placeholder="Enter amount">
+              </div>
+
+              <button type="submit" class="btn btn-gold">
+                Request Giving Details
+              </button>
+            </form>
+
+            <p class="form-note">
+              This demo does not process payments. Contact the church
+              for verified giving details. No bank or Mobile Money
+              information is provided here.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <h2>We Would Love to Welcome You</h2>
+        <p>
+          Plan your visit, connect with the church and become part of a
+          welcoming community.
+        </p>
+        <a href="#services" class="btn btn-gold">Join Us This Sunday</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h3>Grace Temple International Church</h3>
+          <p>
+            A place to worship, grow in faith and connect with others.
+          </p>
+        </div>
+
+        <div>
+          <h3>Explore</h3>
+          <div class="footer-links">
+            <a href="#about">About Us</a>
+            <a href="#services">Service Schedule</a>
+            <a href="#events">Church Events</a>
+            <a href="#prayer">Prayer Requests</a>
+          </div>
+        </div>
+
+        <div>
+          <h3>Contact</h3>
+          <p>
+            Add the church's official address, phone number and email
+            before this website goes live.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          © <span id="current-year"></span> Grace Temple International Church.
+          All rights reserved.
+        </p>
+        <p style="margin-top:7px;">
+          Illustrative website concept by Opoku Digital Growth Studio.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById("menu-toggle");
+    const mainNav = document.getElementById("main-nav");
+
+    menuToggle.addEventListener("click", function () {
+      const isOpen = mainNav.classList.toggle("active");
+
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    mainNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        mainNav.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // Current year
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
+
+    // Demo contact destination.
+    // Replace with the church's verified WhatsApp number before launch.
+    const churchWhatsApp = "233595302576";
+
+    function sendWhatsAppMessage(message) {
+      const url =
+        "https://wa.me/" + churchWhatsApp +
+        "?text=" + encodeURIComponent(message);
+
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // Livestream placeholder
+    document.getElementById("livestream-link")
+      .addEventListener("click", function (event) {
+        event.preventDefault();
+        alert(
+          "Add the church's official YouTube livestream link before launch."
+        );
+      });
+
+    // Prayer request
+    document.getElementById("prayer-form")
+      .addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name =
+          document.getElementById("prayer-name").value.trim();
+        const message =
+          document.getElementById("prayer-message").value.trim();
+
+        if (!name || !message) return;
+
+        sendWhatsAppMessage(
+          "Prayer Request\n\nName: " + name +
+          "\nRequest: " + message
+        );
+
+        this.reset();
+      });
+
+    // Giving enquiry
+    document.getElementById("giving-form")
+      .addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name =
+          document.getElementById("giving-name").value.trim();
+        const purpose =
+          document.getElementById("giving-purpose").value;
+        const amount =
+          document.getElementById("giving-amount").value;
+
+        if (!name || !purpose) return;
+
+        let message =
+          "Giving Enquiry\n\nName: " + name +
+          "\nPurpose: " + purpose;
+
+        if (amount) {
+          message += "\nIndicative amount: GHS " + amount;
+        }
+
+        message +=
+          "\nPlease share the church's verified giving details.";
+
+        sendWhatsAppMessage(message);
+        this.reset();
+      });
+
+    // Event enquiries
+    document.querySelectorAll(".event-link").forEach(function (link) {
+      link.addEventListener("click", function () {
+        const eventName = this.dataset.event;
+
+        sendWhatsAppMessage(
+          "Hello, I would like to enquire about: " + eventName
+        );
+      });
+    });
+  </script>
+
+</body>
+</html>

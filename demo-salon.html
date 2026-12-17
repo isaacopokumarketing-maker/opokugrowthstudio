@@ -1,0 +1,1311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Discover hair, beauty, skincare and nail services at Crown & Glow Luxury Salon. Explore our services and request an appointment on WhatsApp.">
+    <meta name="theme-color" content="#241C1D">
+
+    <title>Crown & Glow Luxury Salon | Beauty & Style</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --charcoal: #241C1D;
+            --charcoal-light: #342829;
+            --rose: #C58B82;
+            --rose-light: #E8C4BC;
+            --cream: #F8F0E9;
+            --cream-dark: #EDE0D7;
+            --white: #FFFFFF;
+            --text: #302526;
+            --muted: #786B69;
+            --border: #E7DAD3;
+            --heading-font: 'Montserrat', sans-serif;
+            --body-font: 'Inter', sans-serif;
+            --shadow: 0 12px 35px rgba(36, 28, 29, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            color: var(--text);
+            background: var(--white);
+            font-family: var(--body-font);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 75px 0;
+        }
+
+        .section-tag {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: #A66F65;
+            font-size: 0.73rem;
+            font-weight: 800;
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+        }
+
+        .section-heading {
+            max-width: 650px;
+            margin: 0 auto 42px;
+            text-align: center;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 12px;
+            color: var(--charcoal);
+            font-family: var(--heading-font);
+            font-size: clamp(1.7rem, 5vw, 2.45rem);
+            line-height: 1.3;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+
+        /* STUDIO DEMO BANNER */
+
+        .demo-banner {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            min-height: 42px;
+            padding: 8px 12px;
+            color: var(--white);
+            background: #101827;
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .demo-banner a {
+            color: #F2C5B9;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+
+        /* HEADER */
+
+        .site-header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            min-height: 78px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--charcoal);
+            font-family: var(--heading-font);
+            font-size: 0.94rem;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .brand-icon {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            color: var(--charcoal);
+            background: var(--rose);
+            border-radius: 50%;
+            font-size: 1.3rem;
+        }
+
+        .header-booking {
+            display: none;
+            color: #A66F65;
+            font-size: 0.82rem;
+            font-weight: 800;
+        }
+
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 12px 22px;
+            border: 0;
+            border-radius: 5px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-rose {
+            color: var(--charcoal);
+            background: var(--rose);
+        }
+
+        .btn-rose:hover {
+            background: var(--rose-light);
+        }
+
+        .btn-outline {
+            color: var(--white);
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.75);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+
+        /* HERO */
+
+        .hero {
+            display: flex;
+            align-items: center;
+            min-height: 590px;
+            padding: 70px 0;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(27, 19, 20, 0.93) 0%,
+                    rgba(27, 19, 20, 0.76) 53%,
+                    rgba(27, 19, 20, 0.25) 100%
+                ),
+                url("concept-salon.jpg") center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            color: var(--white);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 8px 13px;
+            margin-bottom: 20px;
+            color: var(--rose-light);
+            background: rgba(197, 139, 130, 0.16);
+            border: 1px solid rgba(197, 139, 130, 0.5);
+            border-radius: 30px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .hero h1 {
+            margin-bottom: 18px;
+            font-family: var(--heading-font);
+            font-size: clamp(2.35rem, 7vw, 4rem);
+            line-height: 1.15;
+        }
+
+        .hero h1 span {
+            color: var(--rose-light);
+        }
+
+        .hero p {
+            max-width: 530px;
+            margin-bottom: 28px;
+            color: #F0E4E0;
+            font-size: 0.95rem;
+            line-height: 1.9;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+
+        /* BRAND INTRO */
+
+        .intro-section {
+            background: var(--cream);
+        }
+
+        .intro-content {
+            max-width: 760px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .intro-content h2 {
+            margin-bottom: 15px;
+            color: var(--charcoal);
+            font-family: var(--heading-font);
+            font-size: clamp(1.6rem, 5vw, 2.3rem);
+            line-height: 1.35;
+        }
+
+        .intro-content p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+
+        /* SERVICES AND PRICES */
+
+        .services-section {
+            background: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
+
+        .service-card {
+            overflow: hidden;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            box-shadow: var(--shadow);
+            transition: transform 0.25s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card-header {
+            padding: 24px 22px;
+            color: var(--white);
+            background: var(--charcoal);
+        }
+
+        .service-icon {
+            display: grid;
+            place-items: center;
+            width: 48px;
+            height: 48px;
+            margin-bottom: 14px;
+            color: var(--charcoal);
+            background: var(--rose);
+            border-radius: 50%;
+            font-size: 1.35rem;
+        }
+
+        .service-card-header h3 {
+            font-family: var(--heading-font);
+            font-size: 1.15rem;
+        }
+
+        .service-menu {
+            padding: 20px 22px;
+        }
+
+        .service-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .service-price:last-child {
+            border-bottom: none;
+        }
+
+        .service-price h4 {
+            margin-bottom: 4px;
+            color: var(--charcoal);
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        .service-price p {
+            color: var(--muted);
+            font-size: 0.74rem;
+        }
+
+        .price {
+            flex-shrink: 0;
+            color: #A66F65;
+            font-size: 0.83rem;
+            font-weight: 800;
+        }
+
+        .service-book {
+            display: block;
+            padding: 15px;
+            color: var(--charcoal);
+            background: var(--rose-light);
+            text-align: center;
+            font-size: 0.81rem;
+            font-weight: 800;
+            transition: background 0.2s ease;
+        }
+
+        .service-book:hover {
+            background: var(--rose);
+        }
+
+        .price-note {
+            margin-top: 25px;
+            color: var(--muted);
+            font-size: 0.77rem;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+
+        /* WHY CHOOSE US */
+
+        .why-section {
+            background: var(--cream);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .why-content h2 {
+            margin-bottom: 16px;
+            color: var(--charcoal);
+            font-family: var(--heading-font);
+            font-size: clamp(1.7rem, 5vw, 2.3rem);
+            line-height: 1.3;
+        }
+
+        .why-content > p {
+            margin-bottom: 24px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .benefit-list {
+            display: grid;
+            gap: 17px;
+            list-style: none;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+        }
+
+        .benefit-icon {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 43px;
+            height: 43px;
+            color: #A66F65;
+            background: var(--rose-light);
+            border-radius: 10px;
+            font-size: 1.15rem;
+        }
+
+        .benefit-item h3 {
+            margin-bottom: 4px;
+            color: var(--charcoal);
+            font-family: var(--heading-font);
+            font-size: 0.9rem;
+        }
+
+        .benefit-item p {
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        .why-visual {
+            padding: 24px;
+            background: var(--rose-light);
+            border-radius: 14px;
+        }
+
+        .why-visual-inner {
+            display: grid;
+            place-items: center;
+            min-height: 290px;
+            padding: 30px;
+            color: var(--white);
+            background: var(--charcoal);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .why-visual-inner span {
+            display: block;
+            margin-bottom: 15px;
+            color: var(--rose);
+            font-size: 3.3rem;
+        }
+
+        .why-visual-inner h3 {
+            margin-bottom: 10px;
+            font-family: var(--heading-font);
+            font-size: 1.3rem;
+        }
+
+        .why-visual-inner p {
+            color: #E9DCD8;
+            font-size: 0.84rem;
+        }
+
+
+        /* BOOKING CTA */
+
+        .booking-section {
+            color: var(--white);
+            background: var(--charcoal);
+            text-align: center;
+        }
+
+        .booking-content {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .booking-content .section-tag {
+            color: var(--rose);
+        }
+
+        .booking-content h2 {
+            margin-bottom: 15px;
+            font-family: var(--heading-font);
+            font-size: clamp(1.8rem, 5vw, 2.6rem);
+            line-height: 1.3;
+        }
+
+        .booking-content p {
+            margin-bottom: 25px;
+            color: #E8DAD6;
+            font-size: 0.9rem;
+        }
+
+
+        /* FOOTER */
+
+        .site-footer {
+            padding: 48px 0 20px;
+            color: var(--white);
+            background: #191313;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            padding-bottom: 30px;
+        }
+
+        .footer-brand h3 {
+            margin-bottom: 10px;
+            color: var(--rose);
+            font-family: var(--heading-font);
+            font-size: 1.05rem;
+        }
+
+        .footer-brand p,
+        .footer-column p {
+            color: #C9B9B5;
+            font-size: 0.82rem;
+            line-height: 1.8;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 13px;
+            color: var(--rose);
+            font-family: var(--heading-font);
+            font-size: 0.9rem;
+        }
+
+        .footer-column a {
+            display: block;
+            width: fit-content;
+            margin-bottom: 9px;
+            color: #C9B9B5;
+            font-size: 0.82rem;
+        }
+
+        .footer-column a:hover {
+            color: var(--rose-light);
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.13);
+            color: #C9B9B5;
+            font-size: 0.75rem;
+            text-align: center;
+        }
+
+
+        /* RESPONSIVE DESIGN */
+
+        @media (min-width: 600px) {
+
+            .header-booking {
+                display: inline-flex;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .why-grid {
+                grid-template-columns: 1.1fr 0.9fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1.3fr 1fr 1fr;
+            }
+
+        }
+
+        @media (min-width: 900px) {
+
+            .hero {
+                min-height: 660px;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1.5fr 1fr 1fr;
+            }
+
+        }
+
+        @media (max-width: 380px) {
+
+            .demo-banner {
+                font-size: 0.65rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+            }
+
+            .service-price {
+                gap: 8px;
+            }
+
+            .price {
+                font-size: 0.77rem;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- STUDIO DEMO BANNER -->
+    <div class="demo-banner">
+        <span>Studio Concept Demo by Opoku Digital Growth Studio</span>
+        <a href="index.html">← Back to Studio</a>
+    </div>
+
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="#" class="brand">
+                <span class="brand-icon">✧</span>
+
+                <span>
+                    Crown & Glow<br>
+                    Luxury Salon
+                </span>
+            </a>
+
+            <a href="#booking" class="header-booking">
+                Book Your Session →
+            </a>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+
+            <div class="container">
+
+                <div class="hero-content">
+
+                    <span class="hero-tag">
+                        BEAUTY • CONFIDENCE • STYLE
+                    </span>
+
+                    <h1>
+                        Your Beauty,
+                        <span>Our Signature</span>
+                    </h1>
+
+                    <p>
+                        Experience beauty and personal care with services
+                        designed to help you look your best and feel
+                        confident every day.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a href="#booking" class="btn btn-rose">
+                            Book Your Session
+                        </a>
+
+                        <a href="#services" class="btn btn-outline">
+                            Explore Our Services
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTRO -->
+        <section class="section intro-section">
+
+            <div class="container">
+
+                <div class="intro-content">
+
+                    <span class="section-tag">WELCOME TO CROWN & GLOW</span>
+
+                    <h2>Beauty Is More Than Appearance. It's Confidence.</h2>
+
+                    <p>
+                        From stylish braids and professional barbering
+                        to refreshing facials and beautiful nails,
+                        Crown & Glow offers a welcoming space for your
+                        personal beauty and grooming needs.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SERVICES AND PRICES -->
+        <section class="section services-section" id="services">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-tag">OUR SERVICES & PRICES</span>
+
+                    <h2>Find Your Perfect Beauty Experience</h2>
+
+                    <p>
+                        Explore our sample service menu and choose
+                        the treatment that suits your style.
+                    </p>
+
+                </div>
+
+
+                <div class="services-grid">
+
+                    <!-- BRAIDS -->
+                    <article class="service-card">
+
+                        <div class="service-card-header">
+
+                            <div class="service-icon">💇🏽‍♀️</div>
+
+                            <h3>Braids & Hair Styling</h3>
+
+                        </div>
+
+                        <div class="service-menu">
+
+                            <div class="service-price">
+                                <div>
+                                    <h4>Simple Cornrows</h4>
+                                    <p>Classic everyday styling</p>
+                                </div>
+                                <span class="price">GHS 80+</span>
+                            </div>
+
+                            <div class="service-price">
+                                <div>
+                                    <h4>Knotless Braids</h4>
+                                    <p>Protective, stylish braids</p>
+                                </div>
+                                <span class="price">GHS 250+</span>
+                            </div>
+
+                            <div class="service-price">
+                                <div>
+                                    <h4>Box Braids</h4>
+                                    <p>Beautiful individual braids</p>
+                                </div>
+                                <span class="price">GHS 200+</span>
+                            </div>
+
+                            <div class="service-price">
+                                <div>
+                                    <h4>Wig Installation</h4>
+                                    <p>Professional wig styling</p>
+                                </div>
+                                <span class="price">GHS 120+</span>
+                            </div>
+
+                        </div>
+
+                        <a href="#booking"
+                           class="service-book"
+                           data-service="Braids & Hair Styling">
+                            Book Hair Styling →
+                        </a>
+
+                    </article>
+
+
+                    <!-- BARBERING -->
+                    <article class="service-card">
+
+                        <div class="service-card-header">
+
+                            <div class="service-icon">💈</div>
+
+                            <h3>Barbering & Grooming</h3>
+
+                        </div>
+
+                        <div class="service-menu">
+
+                            <div class="service-price">
+                                <div>
+                                    <h4>Standard Haircut</h4>
+                                    <p>Clean and neat haircut</p>
+                                </div>
+                                <span class="price">GHS 40</span>
+                            </div>
+
+                            <div class="service-price">
+                                <div>
+                                    <h4>Haircut & Beard Trim</h4>
+                                    <p>Complete grooming session</p>
+                                </div>
+                                <span class="price">GHS 65</span>
+                            </div>
+
+                            <div class="service-price">
+                                <div>
+                                    <h4>Haircut & Styling</h4>
+                                    <p>Fresh cut with styling</p>
+                                </div>
+                                <span class="price">GHS 55</span>
+                            </div>
+
+                            <div class="service-price">
+                                <div>
+                                    <h4>Beard Trim</h4>
+                                    <p>Neat beard shaping</p>
+                                </div>
+                                <span class="price">GHS 25</span>
+                            </div>
+
+                        </div>
+
+                        <a href="#booking"
+                           class="service-book"
+                           data-service="Barbering & Grooming">
+                            Book Barbering →
+                        </a>
+
+                    </article>
+
+
+                    <!-- FACIALS -->
+                    <article class="service-card">
+
+                        <div class="service-card-header">
+
+                            <div class="service-icon">✨</div>
+
+                            <h3>Facials & Skincare</h3>
+
+                        </div>
+
+                        <div class="service-menu">
+
+                            <div class="service-price">
+                                <div>
+                                    <h4>Basic Facial</h4>
+                                    <p>Refreshing skincare treatment</p>
+                                </div>
+                                <span class="price">GHS 100</span>
+                            </div>
+
+                            <div class="service-price">
+                                <div>
+                                    <h4>Deep Cleansing Facial</h4>
+                                    <p>Extended facial cleansing</p>
+                                </div>
+                                <span class="price">GHS 150</span>
+                            </div>
+
+                            <div class="service-price">
+                                <div>
+                                    <h4>Glow Facial</h4>
+                                    <p>Beauty-focused facial session</p>
+                                </div>
+                                <span class="price">GHS 180</span>
+                            </div>
+
+                            <div class="service-price">
+                                <div>
+                                    <h4>Face Mask Treatment</h4>
+                                    <p>Relaxing skin treatment</p>
+                                </div>
+                                <span class="price">GHS 70</span>
+                            </div>
+
+                        </div>
+
+                        <a href="#booking"
+                           class="service-book"
+                           data-service="Facials & Skincare">
+                            Book Facial →
+                        </a>
+
+                    </article>
+
+
+                    <!-- NAILS -->
+                    <article class="service-card">
+
+                        <div class="service-card-header">
+
+                            <div class="service-icon">💅🏽</div>
+
+                            <h3>Nails & Manicure</h3>
+
+                        </div>
+
+                        <div class="service-menu">
+
+                            <div class="service-price">
+                                <div>
+                                    <h4>Basic Manicure</h4>
+                                    <p>Simple nail care</p>
+                                </div>
+                                <span class="price">GHS 50</span>
+                            </div>
+
+                            <div class="service-price">
+                                <div>
+                                    <h4>Pedicure</h4>
+                                    <p>Foot and nail care</p>
+                                </div>
+                                <span class="price">GHS 70</span>
+                            </div>
+
+                            <div class="service-price">
+                                <div>
+                                    <h4>Gel Polish</h4>
+                                    <p>Long-lasting nail finish</p>
+                                </div>
+                                <span class="price">GHS 90</span>
+                            </div>
+
+                            <div class="service-price">
+                                <div>
+                                    <h4>Acrylic Nails</h4>
+                                    <p>Stylish nail extensions</p>
+                                </div>
+                                <span class="price">GHS 150+</span>
+                            </div>
+
+                        </div>
+
+                        <a href="#booking"
+                           class="service-book"
+                           data-service="Nails & Manicure">
+                            Book Nail Service →
+                        </a>
+
+                    </article>
+
+                </div>
+
+
+                <p class="price-note">
+                    Prices shown are illustrative sample prices in Ghana cedis (GHS).
+                    Final prices may vary depending on hair length, style,
+                    materials and service requirements.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- WHY CHOOSE US -->
+        <section class="section why-section">
+
+            <div class="container why-grid">
+
+                <div class="why-content">
+
+                    <span class="section-tag">THE CROWN & GLOW EXPERIENCE</span>
+
+                    <h2>A Beauty Experience Designed Around You</h2>
+
+                    <p>
+                        Your time, comfort and personal style matter.
+                        Our sample salon experience focuses on attentive
+                        service and helping every customer feel confident.
+                    </p>
+
+
+                    <ul class="benefit-list">
+
+                        <li class="benefit-item">
+
+                            <span class="benefit-icon">✂</span>
+
+                            <div>
+                                <h3>Personalised Styling</h3>
+                                <p>
+                                    Choose a look and service that reflects
+                                    your preferences and personality.
+                                </p>
+                            </div>
+
+                        </li>
+
+
+                        <li class="benefit-item">
+
+                            <span class="benefit-icon">🌸</span>
+
+                            <div>
+                                <h3>Comfortable Experience</h3>
+                                <p>
+                                    Enjoy a welcoming atmosphere during
+                                    your beauty and grooming session.
+                                </p>
+                            </div>
+
+                        </li>
+
+
+                        <li class="benefit-item">
+
+                            <span class="benefit-icon">✨</span>
+
+                            <div>
+                                <h3>Attention to Detail</h3>
+                                <p>
+                                    Give your chosen style and treatment
+                                    the care and attention it deserves.
+                                </p>
+                            </div>
+
+                        </li>
+
+
+                        <li class="benefit-item">
+
+                            <span class="benefit-icon">📱</span>
+
+                            <div>
+                                <h3>Easy Booking</h3>
+                                <p>
+                                    Send an appointment request directly
+                                    through WhatsApp.
+                                </p>
+                            </div>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="why-visual">
+
+                    <div class="why-visual-inner">
+
+                        <span>✧</span>
+
+                        <h3>Look Good. Feel Confident.</h3>
+
+                        <p>
+                            Celebrate your style with beauty services
+                            that make you feel like yourself.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOOKING CTA -->
+        <section class="section booking-section" id="booking">
+
+            <div class="container">
+
+                <div class="booking-content">
+
+                    <span class="section-tag">YOUR NEXT LOOK STARTS HERE</span>
+
+                    <h2>Ready for Your Beauty Session?</h2>
+
+                    <p>
+                        Choose your preferred service and send us a
+                        WhatsApp booking request. We'll help you discuss
+                        availability and appointment details.
+                    </p>
+
+                    <a href="https://wa.me/233595302576?text=Hello%20Crown%20%26%20Glow%20Luxury%20Salon%2C%20I%20would%20like%20to%20book%20a%20beauty%20session."
+                       class="btn btn-rose"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Book Now on WhatsApp
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+
+                    <h3>Crown & Glow Luxury Salon</h3>
+
+                    <p>
+                        Beauty, personal care and grooming services
+                        designed around your style.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>Explore</h4>
+
+                    <a href="#services">Services & Prices</a>
+                    <a href="#booking">Book a Session</a>
+                    <a href="#services">Hair & Beauty</a>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>Bookings</h4>
+
+                    <a href="https://wa.me/233595302576"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        WhatsApp Us
+                    </a>
+
+                    <p>Ghana</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; <span id="current-year"></span>
+                    Crown & Glow Luxury Salon.
+                    All rights reserved.
+                </p>
+
+                <p style="margin-top: 7px;">
+                    Illustrative studio concept by Opoku Digital Growth Studio.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // AUTOMATIC COPYRIGHT YEAR
+
+        document.getElementById("current-year").textContent =
+            new Date().getFullYear();
+
+
+        // SERVICE-SPECIFIC WHATSAPP BOOKING
+
+        const bookingLinks =
+            document.querySelectorAll(".service-book");
+
+        bookingLinks.forEach(function(link) {
+
+            link.addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                const selectedService =
+                    link.getAttribute("data-service");
+
+                const message =
+`Hello Crown & Glow Luxury Salon,
+
+I would like to book an appointment.
+
+Service: ${selectedService}
+
+Please let me know your available dates and times.
+
+Thank you.`;
+
+
+                const whatsappURL =
+                    "https://wa.me/233595302576?text=" +
+                    encodeURIComponent(message);
+
+
+                window.open(
+                    whatsappURL,
+                    "_blank",
+                    "noopener,noreferrer"
+                );
+
+            });
+
+        });
+
+
+        // MAIN ONE-TAP WHATSAPP BOOKING
+
+        const mainBookingButton =
+            document.querySelector(".booking-content .btn");
+
+        mainBookingButton.addEventListener("click", function() {
+
+            // The WhatsApp link already contains the booking message.
+            // The browser opens the WhatsApp conversation.
+
+        });
+
+    </script>
+
+</body>
+</html>
+
