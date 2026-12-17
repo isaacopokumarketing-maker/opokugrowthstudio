@@ -1,157 +1,85 @@
-
-/* =========================================
-   OPOKU DIGITAL GROWTH STUDIO
-   Main JavaScript
-========================================= */
-
 document.addEventListener("DOMContentLoaded", () => {
 
-  /* =====================================
-     1. MOBILE HAMBURGER MENU
-  ===================================== */
-
+  // 1. MOBILE NAVIGATION
   const menuToggle = document.querySelector(".menu-toggle");
-  const mainNavigation = document.querySelector(".main-navigation");
+  const navigation = document.querySelector(".main-navigation");
 
-  if (menuToggle && mainNavigation) {
-
-    const navigationLinks = mainNavigation.querySelectorAll("a");
-
-    function openMenu() {
-      menuToggle.classList.add("active");
-      mainNavigation.classList.add("active");
-
-      menuToggle.setAttribute("aria-expanded", "true");
-      menuToggle.setAttribute("aria-label", "Close navigation menu");
-    }
-
-    function closeMenu() {
-      menuToggle.classList.remove("active");
-      mainNavigation.classList.remove("active");
-
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation menu");
-    }
-
-    function toggleMenu() {
-      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-
-      if (isOpen) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
-    }
-
-    menuToggle.addEventListener("click", toggleMenu);
-
-    // Close menu when a navigation link is clicked.
-    navigationLinks.forEach((link) => {
-      link.addEventListener("click", closeMenu);
+  if (menuToggle && navigation) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("active");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
-    // Close menu when the user taps outside it.
-    document.addEventListener("click", (event) => {
-      const clickedInsideMenu = mainNavigation.contains(event.target);
-      const clickedToggle = menuToggle.contains(event.target);
+    navigation.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
 
-      if (!clickedInsideMenu && !clickedToggle) {
-        closeMenu();
+    document.addEventListener("click", event => {
+      if (
+        !navigation.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        navigation.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
       }
     });
 
-    // Close menu when Escape is pressed.
-    document.addEventListener("keydown", (event) => {
+    document.addEventListener("keydown", event => {
       if (event.key === "Escape") {
-        closeMenu();
-        menuToggle.focus();
+        navigation.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
       }
     });
 
-    // Ensure the menu is closed when switching to desktop.
     window.addEventListener("resize", () => {
       if (window.innerWidth >= 900) {
-        closeMenu();
+        navigation.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
       }
     });
-
   }
 
+  // 2. FAQ ACCORDION
+  const faqQuestions = document.querySelectorAll(".faq-question");
 
-  /* =====================================
-     2. FAQ ACCORDION
-  ===================================== */
-
-  const faqItems = document.querySelectorAll(".faq-item");
-
-  faqItems.forEach((item) => {
-
-    const question = item.querySelector(".faq-question");
-
-    if (!question) return;
-
+  faqQuestions.forEach(question => {
     question.addEventListener("click", () => {
-
+      const currentItem = question.closest(".faq-item");
       const isExpanded =
         question.getAttribute("aria-expanded") === "true";
 
-      // Close every other FAQ item.
-      faqItems.forEach((otherItem) => {
+      document.querySelectorAll(".faq-item").forEach(item => {
+        const button = item.querySelector(".faq-question");
 
-        const otherQuestion =
-          otherItem.querySelector(".faq-question");
-
-        if (otherQuestion && otherQuestion !== question) {
-          otherQuestion.setAttribute("aria-expanded", "false");
+        if (button) {
+          button.setAttribute("aria-expanded", "false");
         }
-
       });
 
-      // Toggle the selected FAQ item.
-      question.setAttribute(
-        "aria-expanded",
-        String(!isExpanded)
-      );
-
+      if (currentItem && !isExpanded) {
+        question.setAttribute("aria-expanded", "true");
+      }
     });
-
   });
 
-
-  /* =====================================
-     3. DYNAMIC FOOTER YEAR
-  ===================================== */
-
-  const currentYear = document.getElementById("current-year");
+  // 3. AUTOMATIC FOOTER YEAR
+  const currentYear = document.querySelector("#current-year");
 
   if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
   }
 
-
-  /* =====================================
-     4. CONTACT FORM HANDLER
-  ===================================== */
-
+  // 4. CONTACT FORM AND CRM CONNECTION
   const contactForm = document.querySelector("#contact-form");
+  const formMessage = document.querySelector("#form-message");
 
   if (contactForm) {
-
-    const submitButton = contactForm.querySelector(
-      'button[type="submit"], input[type="submit"]'
-    );
-
-    const formMessage = document.querySelector("#form-message");
-
-    // Your business WhatsApp number goes here.
-    // Use the international format without + or spaces.
-    const whatsappNumber = "233000000000";
-
-    contactForm.addEventListener("submit", (event) => {
-
+    contactForm.addEventListener("submit", async event => {
       event.preventDefault();
 
-      // Run browser validation.
       if (!contactForm.checkValidity()) {
         contactForm.reportValidity();
         return;
@@ -159,123 +87,139 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const formData = new FormData(contactForm);
 
-      const name = formData.get("fullName")?.trim() || "";
-      const phone = formData.get("phone")?.trim() || "";
-      const email = formData.get("email")?.trim() || "";
-      const businessType = formData.get("businessType") || "";
-      const service = formData.get("service") || "";
-      const details = formData.get("projectDetails")?.trim() || "";
+      const enquiry = {
+        fullName: String(formData.get("fullName") || "").trim(),
+        phone: String(formData.get("phone") || "").trim(),
+        email: String(formData.get("email") || "").trim(),
+        businessType: String(formData.get("businessType") || "").trim(),
+        service: String(formData.get("service") || "").trim(),
+        projectDetails: String(formData.get("projectDetails") || "").trim()
+      };
 
-      // Check required information.
-      if (!name || (!phone && !email) || !businessType || !service || !details) {
-
+      if (!enquiry.phone && !enquiry.email) {
         if (formMessage) {
           formMessage.textContent =
-            "Please complete all required fields before submitting.";
-
-          formMessage.className = "form-message error";
+            "Please provide your WhatsApp number or email address.";
         }
-
         return;
       }
 
-      // Prepare the enquiry message.
-      const whatsappMessage =
-        `Hello Opoku Digital Growth Studio,
-
-I would like to enquire about your services.
-
-Full Name: ${name}
-WhatsApp Number: ${phone || "Not provided"}
-Email: ${email || "Not provided"}
-Business Type: ${businessType}
-Service Needed: ${service}
-
-Project Details:
-${details}
-
-Please contact me to discuss this project further.`;
-
-      const whatsappURL =
-        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
-
-      // Show confirmation before opening WhatsApp.
-      if (formMessage) {
-        formMessage.textContent =
-          "Your enquiry is ready. You will be redirected to WhatsApp to send your message.";
-
-        formMessage.className = "form-message success";
-      }
-
-      // Prevent repeated clicks while opening WhatsApp.
-      if (submitButton) {
-        submitButton.disabled = true;
-      }
-
-      const whatsappWindow = window.open(
-        whatsappURL,
-        "_blank",
-        "noopener,noreferrer"
+      const submitButton = contactForm.querySelector(
+        'button[type="submit"], input[type="submit"]'
       );
 
-      // Restore the button.
+      const originalButtonText = submitButton
+        ? submitButton.textContent
+        : "";
+
+      // Open a temporary tab during the user's click.
+      // This allows WhatsApp to open after the CRM saves the enquiry.
+      const whatsappWindow = window.open("about:blank", "_blank");
+
       if (submitButton) {
-        submitButton.disabled = false;
+        submitButton.disabled = true;
+        if (submitButton.tagName === "BUTTON") {
+          submitButton.textContent = "Sending enquiry...";
+        }
       }
 
-      // If the browser blocks the new tab, show a direct link.
-      if (!whatsappWindow && formMessage) {
-
-        formMessage.innerHTML =
-          'Your enquiry is ready. <a href="' +
-          whatsappURL +
-          '" target="_blank" rel="noopener noreferrer">Tap here to send it on WhatsApp.</a>';
-
+      if (formMessage) {
+        formMessage.textContent = "Saving your enquiry...";
       }
 
+      try {
+        const response = await fetch("/api/enquiries", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(enquiry)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.message || "Unable to save your enquiry."
+          );
+        }
+
+        const whatsappMessage = [
+          "NEW WEBSITE ENQUIRY",
+          "",
+          "Full Name: " + enquiry.fullName,
+          "WhatsApp Number: " + (enquiry.phone || "Not provided"),
+          "Email: " + (enquiry.email || "Not provided"),
+          "Business Type: " + enquiry.businessType,
+          "Service Needed: " + enquiry.service,
+          "Project Details: " + enquiry.projectDetails
+        ].join("\n");
+
+        const whatsappURL =
+          "https://wa.me/233595302576?text=" +
+          encodeURIComponent(whatsappMessage);
+
+        if (formMessage) {
+          formMessage.textContent =
+            "Your enquiry has been saved successfully. Opening WhatsApp...";
+        }
+
+        contactForm.reset();
+
+        if (whatsappWindow) {
+          whatsappWindow.location.href = whatsappURL;
+        } else {
+          window.location.href = whatsappURL;
+        }
+
+      } catch (error) {
+        if (whatsappWindow) {
+          whatsappWindow.close();
+        }
+
+        if (formMessage) {
+          formMessage.textContent =
+            error.message ||
+            "Something went wrong. Please try again.";
+        }
+
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+
+          if (submitButton.tagName === "BUTTON") {
+            submitButton.textContent = originalButtonText;
+          }
+        }
+      }
     });
-
   }
 
-
-  /* =====================================
-     5. OPTIONAL SCROLL REVEAL
-  ===================================== */
-
+  // 5. SCROLL REVEAL ANIMATIONS
   const revealElements = document.querySelectorAll(
     ".service-card, .industry-card, .concept-card, .process-card"
   );
 
   if ("IntersectionObserver" in window) {
-
     const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
-
-        entries.forEach((entry) => {
-
+      entries => {
+        entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
+            revealObserver.unobserve(entry.target);
           }
-
         });
-
       },
-      {
-        threshold: 0.12
-      }
+      { threshold: 0.15 }
     );
 
-    revealElements.forEach((element) => {
+    revealElements.forEach(element => {
       revealObserver.observe(element);
     });
-
   } else {
-
-    revealElements.forEach((element) => {
+    revealElements.forEach(element => {
       element.classList.add("visible");
     });
-
   }
 
 });
