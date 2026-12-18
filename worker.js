@@ -432,6 +432,51 @@ export default {
           message: "Unable to load enquiries."
         }, 500);
       }
+    }    // Protected CRM customers
+    if (url.pathname === "/api/admin/customers") {
+      if (request.method !== "GET") {
+        return json({
+          success: false,
+          message: "Method not allowed."
+        }, 405);
+      }
+
+      const session = await verifySession(
+        request,
+        env.SESSION_SECRET || ""
+      );
+
+      if (!session) {
+        return json({
+          success: false,
+          message: "Please log in to access customers."
+        }, 401);
+      }
+
+      try {
+        const result = await env.DB.prepare(`
+          SELECT
+            id,
+            full_name,
+            phone,
+            email,
+            business_type,
+            created_at
+          FROM customers
+          ORDER BY id DESC
+        `).all();
+
+        return json({
+          success: true,
+          customers: result.results || []
+        });
+
+      } catch {
+        return json({
+          success: false,
+          message: "Unable to load customers."
+        }, 500);
+      }
     }
 
     // Continue serving the public website
