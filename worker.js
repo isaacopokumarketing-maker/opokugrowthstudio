@@ -645,17 +645,9 @@ export default {
           message: "Unable to load enquiries."
         }, 500);
       }
-    }
-
+      
     // Protected CRM customers
     if (url.pathname === "/api/admin/customers") {
-      if (request.method !== "GET") {
-        return json({
-          success: false,
-          message: "Method not allowed."
-        }, 405);
-      }
-
       const session = await verifySession(
         request,
         env.SESSION_SECRET || ""
@@ -669,30 +661,185 @@ export default {
       }
 
       try {
-        const result = await env.DB.prepare(`
-          SELECT
-            id,
-            full_name,
-            phone,
-            email,
-            business_type,
-            created_at
-          FROM customers
-          ORDER BY id DESC
-        `).all();
+        // GET: Load customers
+        if (request.method === "GET") {
+          const result = await env.DB.prepare(`
+            SELECT
+              id,
+              full_name,
+              phone,
+              email,
+              business_type,
+              created_at
+            FROM customers
+            ORDER BY id DESC
+          `).all();
 
-        return json({
-          success: true,
-          customers: result.results || []
-        });
+          return json({
+            success: true,
+            customers: result.results || []
+          });
+        }
 
-      } catch {
+        // PUT: Edit a customer
+        if (request.method === "PUT") {
+          if (!sameOrigin(request)) {
+            return json({
+              success: false,
+              message: "Invalid request origin."
+            }, 403);
+          }
+
+          const data = await readJson(request, 8192);
+
+          const customerId = Number(data.customerId);
+          const fullName = String(data.full_name || "").trim();
+          const phone = String(data.phone || "").trim();
+          const email = String(data.email || "").trim();
+          const businessType = String(data.business_type || "").trim();
+
+          if (!Number.isInteger(customerId) || customerId < 1) {
+            return json({
+              success: false,
+              message: "Invalid customer ID."
+            }, 400);
+          }
+
+          if (!fullName || fullName.length > 120) {
+            return json({
+              success: false,
+              message: "Enter a valid customer name."
+            }, 400);
+          }
+
+          if (
+            phone.length > 30 ||
+            email.length > 254 ||
+            businessType.length > 120
+          ) {
+            return json({
+              success: false,
+              message: "One or more customer fields are too long."
+            }, 400);
+          }
+
+          const existing = await env.DB.prepare(`
+            SELECT id
+            FROM customers
+            WHERE id = ?
+          `).bind(customerId).first();
+
+          if (!existing) {
+            return json({
+              success: false,
+              message: "Customer not found."
+            }, 404);
+          }
+
+          await env.DB.prepare(`
+            UPDATE customers
+            SET
+              full_name = ?,
+              phone = ?,
+              email = ?,
+              business_type = ?
+            WHERE id = ?
+          `).bind(
+            fullName,
+            phone || null,
+            email || null,
+            businessType || null,
+            customerId
+          ).run();
+
+          return json({
+            success: true,
+            message: "Customer updated successfully."
+          });
+        }
+
+        // DELETE: Delete a customer without linked records
+        if (request.method === "DELETE") {
+          if (!sameOrigin(request)) {
+            return json({
+              success: false,
+              message: "Invalid request origin."
+            }, 403);
+          }
+
+          const data = await readJson(request, 8192);
+          const customerId = Number(data.customerId);
+
+          if (!Number.isInteger(customerId) || customerId < 1) {
+            return json({
+              success: false,
+              message: "Invalid customer ID."
+            }, 400);
+          }
+
+          const existing = await env.DB.prepare(`
+            SELECT id
+            FROM customers
+            WHERE id = ?
+          `).bind(customerId).first();
+
+          if (!existing) {
+            return json({
+              success: false,
+              message: "Customer not found."
+            }, 404);
+          }
+
+          const related = await env.DB.prepare(`
+            SELECT
+              (SELECT COUNT(*) FROM enquiries WHERE customer_id = ?) AS enquiries,
+              (SELECT COUNT(*) FROM customer_notes WHERE customer_id = ?) AS notes,
+              (SELECT COUNT(*) FROM projects WHERE customer_id = ?) AS projects,
+              (SELECT COUNT(*) FROM orders WHERE customer_id = ?) AS orders
+          `).bind(
+            customerId,
+            customerId,
+            customerId,
+            customerId
+          ).first();
+
+          if (
+            related.enquiries > 0 ||
+            related.notes > 0 ||
+            related.projects > 0 ||
+            related.orders > 0
+          ) {
+            return json({
+              success: false,
+              message: "This customer has linked enquiries or other records. The customer cannot be deleted because we must preserve your CRM history."
+            }, 409);
+          }
+
+          await env.DB.prepare(`
+            DELETE FROM customers
+            WHERE id = ?
+          `).bind(customerId).run();
+
+          return json({
+            success: true,
+            message: "Customer deleted successfully."
+          });
+        }
+
         return json({
           success: false,
-          message: "Unable to load customers."
+          message: "Method not allowed."
+        }, 405);
+
+      } catch (error) {
+        return json({
+          success: false,
+          message: "Unable to process customer request."
         }, 500);
       }
     }
+
+    
     // Protected customer notes and follow-ups
     if (url.pathname === "/api/admin/customer-notes") {
       const session = await verifySession(
