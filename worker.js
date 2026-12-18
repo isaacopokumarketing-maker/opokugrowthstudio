@@ -646,6 +646,7 @@ export default {
         }, 500);
       }
       
+
     // Protected CRM customers
     if (url.pathname === "/api/admin/customers") {
       const session = await verifySession(
