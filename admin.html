@@ -542,14 +542,183 @@ async function loadCustomers() {
   }
 }
 
-    function showDashboard(email) {
-      loginSection.classList.add("hidden");
-      dashboardSection.classList.remove("hidden");
-      document.getElementById("admin-welcome").textContent =
-        "Signed in as " + email;
-      loadEnquiries();
-      loadCustomers();
+    
+function showDashboard(email) {
+  loginSection.classList.add("hidden");
+  dashboardSection.classList.remove("hidden");
+
+  document.getElementById("admin-welcome").textContent =
+    "Signed in as " + email;
+
+  loadEnquiries();
+  loadCustomers();
+  loadProjectCustomers();
+  loadProjects();
+}
+
+
+async function loadProjectCustomers() {
+  projectCustomer.replaceChildren();
+
+  const defaultOption = document.createElement("option");
+  defaultOption.value = "";
+  defaultOption.textContent = "Select customer";
+  projectCustomer.appendChild(defaultOption);
+
+  try {
+    const response = await fetch("/api/admin/customers");
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error("Unable to load customers.");
     }
+
+    (result.customers || []).forEach(customer => {
+      const option = document.createElement("option");
+      option.value = customer.id;
+      option.textContent =
+        (customer.full_name || "Unnamed customer") +
+        " - " + (customer.phone || "No phone");
+      projectCustomer.appendChild(option);
+    });
+
+  } catch (error) {
+    projectMessage.textContent = error.message;
+  }
+}
+
+async function loadProjects() {
+  projectList.replaceChildren();
+  projectList.textContent = "Loading projects...";
+
+  try {
+    const response = await fetch("/api/admin/projects");
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      if (response.status === 401) {
+        showLogin();
+        loginMessage.textContent =
+          "Your session has expired. Please sign in again.";
+        return;
+      }
+
+      throw new Error(
+        result.message || "Unable to load projects."
+      );
+    }
+
+    const projects = result.projects || [];
+    projectList.replaceChildren();
+
+    if (projects.length === 0) {
+      projectList.textContent = "No projects created yet.";
+      return;
+    }
+
+    projects.forEach(project => {
+      const card = document.createElement("article");
+      card.className = "enquiry-card";
+
+      const heading = document.createElement("h3");
+      heading.textContent = project.project_name;
+      card.appendChild(heading);
+
+      const customer = document.createElement("p");
+      customer.textContent =
+        "Customer: " +
+        (project.full_name || "Unknown customer");
+      card.appendChild(customer);
+
+      const phone = document.createElement("p");
+      phone.textContent =
+        "Phone: " + (project.phone || "Not provided");
+      card.appendChild(phone);
+
+      const status = document.createElement("p");
+      status.textContent = "Status: " + project.status;
+      card.appendChild(status);
+
+      const notes = document.createElement("p");
+      notes.textContent =
+        "Project notes: " + (project.notes || "No notes");
+      card.appendChild(notes);
+
+      const created = document.createElement("p");
+      created.textContent =
+        "Date created: " + project.created_at;
+      card.appendChild(created);
+
+      projectList.appendChild(card);
+    });
+
+  } catch (error) {
+    projectList.textContent =
+      error.message || "Unable to load projects.";
+  }
+}
+
+createProjectButton.addEventListener("click", async () => {
+  const name = projectName.value.trim();
+  const customerId = projectCustomer.value;
+
+  if (!name || !customerId) {
+    projectMessage.textContent =
+      "Please enter a project name and select a customer.";
+    return;
+  }
+
+  createProjectButton.disabled = true;
+  createProjectButton.textContent = "Creating project...";
+  projectMessage.textContent = "";
+
+  try {
+    const response = await fetch("/api/admin/projects", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        projectName: name,
+        customerId: Number(customerId),
+        status: projectStatus.value,
+        notes: projectNotes.value.trim()
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      if (response.status === 401) {
+        showLogin();
+        loginMessage.textContent =
+          "Your session has expired. Please sign in again.";
+        return;
+      }
+
+      throw new Error(
+        result.message || "Unable to create project."
+      );
+    }
+
+    projectMessage.textContent =
+      "Project created successfully.";
+
+    projectName.value = "";
+    projectCustomer.value = "";
+    projectStatus.value = "Planning";
+    projectNotes.value = "";
+
+    await loadProjects();
+
+  } catch (error) {
+    projectMessage.textContent =
+      error.message || "Unable to create project.";
+  } finally {
+    createProjectButton.disabled = false;
+    createProjectButton.textContent = "Create Project";
+  }
+});
 
     function showLogin() {
       dashboardSection.classList.add("hidden");
