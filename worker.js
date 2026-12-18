@@ -1,7 +1,11 @@
+
 function json(data, status = 200, extraHeaders = {}) {
   return Response.json(data, {
     status,
-    headers: extraHeaders
+    headers: {
+      "Cache-Control": "no-store",
+      ...extraHeaders
+    }
   });
 }
 
@@ -213,15 +217,6 @@ export default {
           message: "Unable to save your enquiry. Please try again."
         }, 500);
       }
-    }
-
-    // Temporary admin configuration check
-    if (url.pathname === "/api/admin/config-check") {
-      return json({
-        emailConfigured: Boolean(env.ADMIN_EMAIL),
-        passwordConfigured: Boolean(env.ADMIN_PASSWORD),
-        sessionConfigured: Boolean(env.SESSION_SECRET)
-      });
     }
 
     // Admin login
