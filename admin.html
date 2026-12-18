@@ -216,6 +216,12 @@
 
       <div class="admin-card">
         <h2>Customer Management</h2>
+        <input
+  type="search"
+  id="customer-search"
+  placeholder="Search by name, phone or business type"
+  aria-label="Search customers"
+/>
         <p id="customer-count">Loading customers...</p>
         <div id="customer-list" aria-live="polite"></div>
         <p id="customer-message" class="admin-message"
@@ -236,6 +242,7 @@
     const enquiryList = document.getElementById("enquiry-list");
     const customerList = document.getElementById("customer-list");
     const customerMessage = document.getElementById("customer-message");
+    const customerSearch = document.getElementById("customer-search");
     const allowedStatuses = [
       "New",
       "Contacted",
@@ -250,219 +257,246 @@
       );
       return match || "New";
     }
-        async function loadCustomers() {
+        
+async function loadCustomers() {
+  customerList.replaceChildren();
+  document.getElementById("customer-count").textContent =
+    "Loading customers...";
+  customerMessage.textContent = "";
+
+  try {
+    const response = await fetch("/api/admin/customers");
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      if (response.status === 401) {
+        showLogin();
+        loginMessage.textContent =
+          "Your session has expired. Please sign in again.";
+        return;
+      }
+
+      throw new Error(
+        result.message || "Unable to load customers."
+      );
+    }
+
+    const customers = result.customers || [];
+
+    function renderCustomers(searchTerm = "") {
       customerList.replaceChildren();
+
+      const query = searchTerm.trim().toLowerCase();
+
+      const filteredCustomers = customers.filter(customer => {
+        const searchableText = [
+          customer.full_name,
+          customer.phone,
+          customer.business_type
+        ].join(" ").toLowerCase();
+
+        return searchableText.includes(query);
+      });
+
       document.getElementById("customer-count").textContent =
-        "Loading customers...";
-      customerMessage.textContent = "";
+        "Showing " + filteredCustomers.length +
+        " of " + customers.length + " customer record(s)";
 
-      try {
-        const response = await fetch("/api/admin/customers");
-        const result = await response.json();
+      if (filteredCustomers.length === 0) {
+        customerList.textContent =
+          query ? "No matching customers found." :
+          "No customers found.";
+        return;
+      }
 
-        if (!response.ok || !result.success) {
-          if (response.status === 401) {
-            showLogin();
-            loginMessage.textContent =
-              "Your session has expired. Please sign in again.";
-            return;
-          }
+      filteredCustomers.forEach(customer => {
+        const card = document.createElement("article");
+        card.className = "enquiry-card";
 
-          throw new Error(
-            result.message || "Unable to load customers."
-          );
-        }
+        const heading = document.createElement("h3");
+        heading.textContent =
+          customer.full_name || "Unnamed customer";
+        card.appendChild(heading);
 
-        const customers = result.customers || [];
+        const fields = [
+          ["Phone", customer.phone],
+          ["Email", customer.email],
+          ["Business type", customer.business_type],
+          ["Date registered", customer.created_at]
+        ];
 
-        document.getElementById("customer-count").textContent =
-          customers.length + " customer record(s)";
+        fields.forEach(([label, value]) => {
+          const paragraph = document.createElement("p");
+          paragraph.textContent =
+            label + ": " + (value || "Not provided");
+          card.appendChild(paragraph);
+        });
 
-        if (customers.length === 0) {
-          customerList.textContent = "No customers found.";
-          return;
-        }
+        const notesHeading = document.createElement("h3");
+        notesHeading.textContent = "Customer Notes";
+        card.appendChild(notesHeading);
 
-        customers.forEach(customer => {
-          const card = document.createElement("article");
-          card.className = "enquiry-card";
+        const noteInput = document.createElement("textarea");
+        noteInput.placeholder = "Write a note about this customer...";
+        noteInput.rows = 4;
+        noteInput.maxLength = 5000;
+        noteInput.style.width = "100%";
+        noteInput.style.boxSizing = "border-box";
+        noteInput.style.padding = "12px";
+        card.appendChild(noteInput);
 
-          const heading = document.createElement("h3");
-          heading.textContent =
-            customer.full_name || "Unnamed customer";
-          card.appendChild(heading);
+        const dateLabel = document.createElement("p");
+        dateLabel.textContent = "Follow-up date:";
+        card.appendChild(dateLabel);
 
-          const fields = [
-            ["Phone", customer.phone],
-            ["Email", customer.email],
-            ["Business type", customer.business_type],
-            ["Date registered", customer.created_at]
-          ];
+        const dateInput = document.createElement("input");
+        dateInput.type = "date";
+        dateInput.style.padding = "10px";
+        dateInput.style.maxWidth = "100%";
+        card.appendChild(dateInput);
 
-          fields.forEach(([label, value]) => {
-            const paragraph = document.createElement("p");
-            paragraph.textContent =
-              label + ": " + (value || "Not provided");
-            card.appendChild(paragraph);
-          });
+        const saveButton = document.createElement("button");
+        saveButton.type = "button";
+        saveButton.className = "admin-button";
+        saveButton.textContent = "Save Note";
+        card.appendChild(saveButton);
 
-          const notesHeading = document.createElement("h3");
-          notesHeading.textContent = "Customer Notes";
-          card.appendChild(notesHeading);
+        const notesHeading2 = document.createElement("h3");
+        notesHeading2.textContent = "Previous Notes";
+        notesHeading2.style.marginTop = "22px";
+        card.appendChild(notesHeading2);
 
-          const noteInput = document.createElement("textarea");
-          noteInput.placeholder = "Write a note about this customer...";
-          noteInput.rows = 4;
-          noteInput.maxLength = 5000;
-          noteInput.style.width = "100%";
-          noteInput.style.boxSizing = "border-box";
-          noteInput.style.padding = "12px";
-          card.appendChild(noteInput);
+        const notesContainer = document.createElement("div");
+        notesContainer.textContent = "Loading previous notes...";
+        card.appendChild(notesContainer);
 
-          const dateLabel = document.createElement("p");
-          dateLabel.textContent = "Follow-up date:";
-          card.appendChild(dateLabel);
+        async function loadPreviousNotes() {
+          notesContainer.replaceChildren();
 
-          const dateInput = document.createElement("input");
-          dateInput.type = "date";
-          dateInput.style.padding = "10px";
-          dateInput.style.maxWidth = "100%";
-          card.appendChild(dateInput);
+          try {
+            const notesResponse = await fetch(
+              "/api/admin/customer-notes?customerId=" +
+              encodeURIComponent(customer.id)
+            );
 
-          const saveButton = document.createElement("button");
-          saveButton.type = "button";
-          saveButton.className = "admin-button";
-          saveButton.textContent = "Save Note";
-          card.appendChild(saveButton);
+            const notesResult = await notesResponse.json();
 
-          const notesHeading2 = document.createElement("h3");
-          notesHeading2.textContent = "Previous Notes";
-          notesHeading2.style.marginTop = "22px";
-          card.appendChild(notesHeading2);
-
-          const notesContainer = document.createElement("div");
-          notesContainer.textContent = "Loading previous notes...";
-          card.appendChild(notesContainer);
-
-          async function loadPreviousNotes() {
-            notesContainer.replaceChildren();
-
-            try {
-              const notesResponse = await fetch(
-                "/api/admin/customer-notes?customerId=" +
-                encodeURIComponent(customer.id)
-              );
-
-              const notesResult = await notesResponse.json();
-
-              if (!notesResponse.ok || !notesResult.success) {
-                throw new Error("Unable to load previous notes.");
-              }
-
-              const notes = notesResult.notes || [];
-
-              if (notes.length === 0) {
-                notesContainer.textContent = "No previous notes.";
-                return;
-              }
-
-              notes.forEach(note => {
-                const noteCard = document.createElement("div");
-                noteCard.className = "enquiry-card";
-
-                const noteText = document.createElement("p");
-                noteText.textContent = note.note;
-                noteCard.appendChild(noteText);
-
-                const followUp = document.createElement("p");
-                followUp.textContent =
-                  "Follow-up date: " +
-                  (note.follow_up_date || "Not set");
-                noteCard.appendChild(followUp);
-
-                const created = document.createElement("p");
-                created.textContent =
-                  "Note created: " + note.created_at;
-                noteCard.appendChild(created);
-
-                notesContainer.appendChild(noteCard);
-              });
-
-            } catch (error) {
-              notesContainer.textContent = error.message;
+            if (!notesResponse.ok || !notesResult.success) {
+              throw new Error("Unable to load previous notes.");
             }
-          }
 
-          saveButton.addEventListener("click", async () => {
-            const note = noteInput.value.trim();
+            const notes = notesResult.notes || [];
 
-            if (!note) {
-              customerMessage.textContent =
-                "Please write a note before saving.";
+            if (notes.length === 0) {
+              notesContainer.textContent = "No previous notes.";
               return;
             }
 
-            saveButton.disabled = true;
-            saveButton.textContent = "Saving...";
-            customerMessage.textContent = "";
+            notes.forEach(note => {
+              const noteCard = document.createElement("div");
+              noteCard.className = "enquiry-card";
 
-            try {
-              const saveResponse = await fetch(
-                "/api/admin/customer-notes",
-                {
-                  method: "POST",
-                  headers: {
-                    "Content-Type": "application/json"
-                  },
-                  body: JSON.stringify({
-                    customerId: customer.id,
-                    note: note,
-                    followUpDate: dateInput.value
-                  })
-                }
-              );
+              const noteText = document.createElement("p");
+              noteText.textContent = note.note;
+              noteCard.appendChild(noteText);
 
-              const saveResult = await saveResponse.json();
+              const followUp = document.createElement("p");
+              followUp.textContent =
+                "Follow-up date: " +
+                (note.follow_up_date || "Not set");
+              noteCard.appendChild(followUp);
 
-              if (!saveResponse.ok || !saveResult.success) {
-                if (saveResponse.status === 401) {
-                  showLogin();
-                  loginMessage.textContent =
-                    "Your session has expired. Please sign in again.";
-                  return;
-                }
+              const created = document.createElement("p");
+              created.textContent =
+                "Note created: " + note.created_at;
+              noteCard.appendChild(created);
 
-                throw new Error(
-                  saveResult.message || "Unable to save note."
-                );
+              notesContainer.appendChild(noteCard);
+            });
+
+          } catch (error) {
+            notesContainer.textContent = error.message;
+          }
+        }
+
+        saveButton.addEventListener("click", async () => {
+          const note = noteInput.value.trim();
+
+          if (!note) {
+            customerMessage.textContent =
+              "Please write a note before saving.";
+            return;
+          }
+
+          saveButton.disabled = true;
+          saveButton.textContent = "Saving...";
+          customerMessage.textContent = "";
+
+          try {
+            const saveResponse = await fetch(
+              "/api/admin/customer-notes",
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                  customerId: customer.id,
+                  note: note,
+                  followUpDate: dateInput.value
+                })
+              }
+            );
+
+            const saveResult = await saveResponse.json();
+
+            if (!saveResponse.ok || !saveResult.success) {
+              if (saveResponse.status === 401) {
+                showLogin();
+                loginMessage.textContent =
+                  "Your session has expired. Please sign in again.";
+                return;
               }
 
-              noteInput.value = "";
-              dateInput.value = "";
-
-              customerMessage.textContent =
-                "Customer note saved successfully.";
-
-              await loadPreviousNotes();
-
-            } catch (error) {
-              customerMessage.textContent =
-                error.message || "Unable to save note.";
-            } finally {
-              saveButton.disabled = false;
-              saveButton.textContent = "Save Note";
+              throw new Error(
+                saveResult.message || "Unable to save note."
+              );
             }
-          });
 
-          customerList.appendChild(card);
-          loadPreviousNotes();
+            noteInput.value = "";
+            dateInput.value = "";
+
+            customerMessage.textContent =
+              "Customer note saved successfully.";
+
+            await loadPreviousNotes();
+
+          } catch (error) {
+            customerMessage.textContent =
+              error.message || "Unable to save note.";
+          } finally {
+            saveButton.disabled = false;
+            saveButton.textContent = "Save Note";
+          }
         });
 
-      } catch (error) {
-        customerMessage.textContent =
-          error.message || "Unable to load customers.";
-      }
+        customerList.appendChild(card);
+        loadPreviousNotes();
+      });
     }
+
+    customerSearch.oninput = () => {
+      renderCustomers(customerSearch.value);
+    };
+
+    renderCustomers(customerSearch.value);
+
+  } catch (error) {
+    customerMessage.textContent =
+      error.message || "Unable to load customers.";
+  }
+}
+
     function showDashboard(email) {
       loginSection.classList.add("hidden");
       dashboardSection.classList.remove("hidden");
