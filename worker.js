@@ -215,6 +215,15 @@ export default {
       }
     }
 
+    // Temporary admin configuration check
+    if (url.pathname === "/api/admin/config-check") {
+      return json({
+        emailConfigured: Boolean(env.ADMIN_EMAIL),
+        passwordConfigured: Boolean(env.ADMIN_PASSWORD),
+        sessionConfigured: Boolean(env.SESSION_SECRET)
+      });
+    }
+
     // Admin login
     if (url.pathname === "/api/admin/login") {
       if (request.method !== "POST") {
