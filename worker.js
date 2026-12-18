@@ -693,7 +693,6 @@ export default {
         }, 500);
       }
     }
-
     // Protected customer notes and follow-ups
     if (url.pathname === "/api/admin/customer-notes") {
       const session = await verifySession(
@@ -709,6 +708,7 @@ export default {
       }
 
       try {
+        // GET: Load customer notes
         if (request.method === "GET") {
           const customerId = Number(
             url.searchParams.get("customerId")
@@ -742,6 +742,7 @@ export default {
           });
         }
 
+        // POST: Create a new customer note
         if (request.method === "POST") {
           if (!sameOrigin(request)) {
             return json({
@@ -762,10 +763,8 @@ export default {
           }
 
           const data = parsed.data;
-
           const customerId = Number(data.customerId);
           const note = String(data.note || "").trim();
-
           const followUpDate = String(
             data.followUpDate || ""
           ).trim();
@@ -782,6 +781,16 @@ export default {
             }, 400);
           }
 
+          if (
+            followUpDate &&
+            !/^\d{4}-\d{2}-\d{2}$/.test(followUpDate)
+          ) {
+            return json({
+              success: false,
+              message: "Invalid follow-up date."
+            }, 400);
+          }
+
           const customer = await env.DB.prepare(`
             SELECT id FROM customers WHERE id = ?
           `).bind(customerId).first();
@@ -791,16 +800,6 @@ export default {
               success: false,
               message: "Customer not found."
             }, 404);
-          }
-
-          if (
-            followUpDate &&
-            !/^\d{4}-\d{2}-\d{2}$/.test(followUpDate)
-          ) {
-            return json({
-              success: false,
-              message: "Invalid follow-up date."
-            }, 400);
           }
 
           await env.DB.prepare(`
@@ -819,6 +818,148 @@ export default {
           return json({
             success: true,
             message: "Customer note saved successfully."
+          });
+        }
+
+        // PUT: Edit an existing customer note
+        if (request.method === "PUT") {
+          if (!sameOrigin(request)) {
+            return json({
+              success: false,
+              message: "Request not allowed."
+            }, 403);
+          }
+
+          const parsed = await readJson(request, 8192);
+
+          if (!parsed.success) {
+            return json({
+              success: false,
+              message: parsed.status === 413
+                ? "Request data is too large."
+                : "Invalid request data."
+            }, parsed.status);
+          }
+
+          const data = parsed.data;
+          const noteId = Number(data.noteId);
+          const customerId = Number(data.customerId);
+          const note = String(data.note || "").trim();
+          const followUpDate = String(
+            data.followUpDate || ""
+          ).trim();
+
+          if (
+            !Number.isInteger(noteId) ||
+            noteId < 1 ||
+            !Number.isInteger(customerId) ||
+            customerId < 1 ||
+            !note ||
+            note.length > 5000
+          ) {
+            return json({
+              success: false,
+              message: "Please provide valid note details."
+            }, 400);
+          }
+
+          if (
+            followUpDate &&
+            !/^\d{4}-\d{2}-\d{2}$/.test(followUpDate)
+          ) {
+            return json({
+              success: false,
+              message: "Invalid follow-up date."
+            }, 400);
+          }
+
+          const existingNote = await env.DB.prepare(`
+            SELECT id
+            FROM customer_notes
+            WHERE id = ? AND customer_id = ?
+          `).bind(noteId, customerId).first();
+
+          if (!existingNote) {
+            return json({
+              success: false,
+              message: "Customer note not found."
+            }, 404);
+          }
+
+          await env.DB.prepare(`
+            UPDATE customer_notes
+            SET note = ?, follow_up_date = ?
+            WHERE id = ? AND customer_id = ?
+          `).bind(
+            note,
+            followUpDate || null,
+            noteId,
+            customerId
+          ).run();
+
+          return json({
+            success: true,
+            message: "Customer note updated successfully."
+          });
+        }
+
+        // DELETE: Remove an existing customer note
+        if (request.method === "DELETE") {
+          if (!sameOrigin(request)) {
+            return json({
+              success: false,
+              message: "Request not allowed."
+            }, 403);
+          }
+
+          const parsed = await readJson(request, 8192);
+
+          if (!parsed.success) {
+            return json({
+              success: false,
+              message: parsed.status === 413
+                ? "Request data is too large."
+                : "Invalid request data."
+            }, parsed.status);
+          }
+
+          const data = parsed.data;
+          const noteId = Number(data.noteId);
+          const customerId = Number(data.customerId);
+
+          if (
+            !Number.isInteger(noteId) ||
+            noteId < 1 ||
+            !Number.isInteger(customerId) ||
+            customerId < 1
+          ) {
+            return json({
+              success: false,
+              message: "Invalid note details."
+            }, 400);
+          }
+
+          const existingNote = await env.DB.prepare(`
+            SELECT id
+            FROM customer_notes
+            WHERE id = ? AND customer_id = ?
+          `).bind(noteId, customerId).first();
+
+          if (!existingNote) {
+            return json({
+              success: false,
+              message: "Customer note not found."
+            }, 404);
+          }
+
+          await env.DB.prepare(`
+            DELETE FROM customer_notes
+            WHERE id = ? AND customer_id = ?
+          `).bind(noteId, customerId).run();
+
+          return json({
+            success: true,
+            message: "Customer note deleted successfully."
           });
         }
 
