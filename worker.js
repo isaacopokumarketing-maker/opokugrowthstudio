@@ -229,6 +229,18 @@ export default {
       if (!sameOrigin(request)) {
         return json({ success: false, message: "Request not allowed." }, 403);
       }
+        const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+
+  const { success } = await env.LOGIN_LIMITER.limit({
+    key: ip
+  });
+
+  if (!success) {
+    return json({
+      success: false,
+      message: "Too many login attempts. Please wait 60 seconds and try again."
+    }, 429);
+  }
 
       try {
         if (!env.ADMIN_EMAIL || !env.ADMIN_PASSWORD || !env.SESSION_SECRET) {
