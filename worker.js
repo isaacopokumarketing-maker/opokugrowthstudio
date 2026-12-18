@@ -181,20 +181,27 @@ export default {
             message: "Please provide your name, service, project details and at least one contact method."
           }, 400);
         }
-
-        if (
-          fullName.length > 150 ||
+                if (
+          fullName.length > 100 ||
           phone.length > 30 ||
           email.length > 254 ||
           businessType.length > 100 ||
-          service.length > 150 ||
-          projectDetails.length > 5000
+          service.length > 100 ||
+          projectDetails.length > 3000
         ) {
           return json({
             success: false,
-            message: "One or more fields are too long."
+            message: "Some fields are too long. Please shorten your information."
           }, 400);
         }
+
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          return json({
+            success: false,
+            message: "Please provide a valid email address."
+          }, 400);
+        }
+    
 
         const customer = await env.DB.prepare(`
           INSERT INTO customers
