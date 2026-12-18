@@ -528,6 +528,7 @@ async function loadCustomers() {
           card.appendChild(paragraph);
         });
 
+      
         const notesHeading = document.createElement("h3");
         notesHeading.textContent = "Customer Notes";
         card.appendChild(notesHeading);
@@ -551,11 +552,28 @@ async function loadCustomers() {
         dateInput.style.maxWidth = "100%";
         card.appendChild(dateInput);
 
+        let editingNoteId = null;
+
         const saveButton = document.createElement("button");
         saveButton.type = "button";
         saveButton.className = "admin-button";
         saveButton.textContent = "Save Note";
         card.appendChild(saveButton);
+
+        const cancelEditButton = document.createElement("button");
+        cancelEditButton.type = "button";
+        cancelEditButton.textContent = "Cancel Edit";
+        cancelEditButton.style.display = "none";
+        card.appendChild(cancelEditButton);
+
+        cancelEditButton.addEventListener("click", () => {
+          editingNoteId = null;
+          noteInput.value = "";
+          dateInput.value = "";
+          saveButton.textContent = "Save Note";
+          cancelEditButton.style.display = "none";
+          customerMessage.textContent = "Editing cancelled.";
+        });
 
         const notesHeading2 = document.createElement("h3");
         notesHeading2.textContent = "Previous Notes";
@@ -578,7 +596,17 @@ async function loadCustomers() {
             const notesResult = await notesResponse.json();
 
             if (!notesResponse.ok || !notesResult.success) {
-              throw new Error("Unable to load previous notes.");
+              if (notesResponse.status === 401) {
+                showLogin();
+                loginMessage.textContent =
+                  "Your session has expired. Please sign in again.";
+                return;
+              }
+
+              throw new Error(
+                notesResult.message ||
+                "Unable to load previous notes."
+              );
             }
 
             const notes = notesResult.notes || [];
@@ -607,6 +635,101 @@ async function loadCustomers() {
                 "Note created: " + note.created_at;
               noteCard.appendChild(created);
 
+              const editButton = document.createElement("button");
+              editButton.type = "button";
+              editButton.textContent = "Edit Note";
+              editButton.className = "admin-button";
+
+              editButton.addEventListener("click", () => {
+                editingNoteId = note.id;
+                noteInput.value = note.note || "";
+                dateInput.value = note.follow_up_date || "";
+                saveButton.textContent = "Update Note";
+                cancelEditButton.style.display = "inline-block";
+                customerMessage.textContent =
+                  "You are editing a customer note.";
+
+                noteInput.focus();
+              });
+
+              noteCard.appendChild(editButton);
+
+              const deleteButton = document.createElement("button");
+              deleteButton.type = "button";
+              deleteButton.textContent = "Delete Note";
+
+              deleteButton.addEventListener("click", async () => {
+                const confirmed = window.confirm(
+                  "Are you sure you want to delete this customer note?"
+                );
+
+                if (!confirmed) {
+                  return;
+                }
+
+                deleteButton.disabled = true;
+                deleteButton.textContent = "Deleting...";
+
+                try {
+                  const deleteResponse = await fetch(
+                    "/api/admin/customer-notes",
+                    {
+                      method: "DELETE",
+                      headers: {
+                        "Content-Type": "application/json"
+                      },
+                      body: JSON.stringify({
+                        noteId: Number(note.id),
+                        customerId: Number(customer.id)
+                      })
+                    }
+                  );
+
+                  const deleteResult =
+                    await deleteResponse.json();
+
+                  if (
+                    !deleteResponse.ok ||
+                    !deleteResult.success
+                  ) {
+                    if (deleteResponse.status === 401) {
+                      showLogin();
+                      loginMessage.textContent =
+                        "Your session has expired. Please sign in again.";
+                      return;
+                    }
+
+                    throw new Error(
+                      deleteResult.message ||
+                      "Unable to delete note."
+                    );
+                  }
+
+                  if (
+                    Number(editingNoteId) === Number(note.id)
+                  ) {
+                    editingNoteId = null;
+                    noteInput.value = "";
+                    dateInput.value = "";
+                    saveButton.textContent = "Save Note";
+                    cancelEditButton.style.display = "none";
+                  }
+
+                  customerMessage.textContent =
+                    "Customer note deleted successfully.";
+
+                  await loadPreviousNotes();
+
+                } catch (error) {
+                  customerMessage.textContent =
+                    error.message || "Unable to delete note.";
+
+                  deleteButton.disabled = false;
+                  deleteButton.textContent = "Delete Note";
+                }
+              });
+
+              noteCard.appendChild(deleteButton);
               notesContainer.appendChild(noteCard);
             });
 
@@ -625,19 +748,24 @@ async function loadCustomers() {
           }
 
           saveButton.disabled = true;
-          saveButton.textContent = "Saving...";
+          saveButton.textContent =
+            editingNoteId ? "Updating..." : "Saving...";
+
           customerMessage.textContent = "";
 
           try {
+            const isEditing = editingNoteId !== null;
+
             const saveResponse = await fetch(
               "/api/admin/customer-notes",
               {
-                method: "POST",
+                method: isEditing ? "PUT" : "POST",
                 headers: {
                   "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                  customerId: customer.id,
+                  noteId: editingNoteId,
+                  customerId: Number(customer.id),
                   note: note,
                   followUpDate: dateInput.value
                 })
@@ -659,11 +787,16 @@ async function loadCustomers() {
               );
             }
 
+            editingNoteId = null;
             noteInput.value = "";
             dateInput.value = "";
+            saveButton.textContent = "Save Note";
+            cancelEditButton.style.display = "none";
 
             customerMessage.textContent =
-              "Customer note saved successfully.";
+              isEditing
+                ? "Customer note updated successfully."
+                : "Customer note saved successfully.";
 
             await loadPreviousNotes();
 
@@ -672,7 +805,10 @@ async function loadCustomers() {
               error.message || "Unable to save note.";
           } finally {
             saveButton.disabled = false;
-            saveButton.textContent = "Save Note";
+            saveButton.textContent =
+              editingNoteId !== null
+                ? "Update Note"
+                : "Save Note";
           }
         });
 
