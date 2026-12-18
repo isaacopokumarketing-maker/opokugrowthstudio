@@ -692,7 +692,18 @@ export default {
             }, 403);
           }
 
-          const data = await readJson(request, 8192);
+          const parsed = await readJson(request, 8192);
+
+if (!parsed.success) {
+  return json({
+    success: false,
+    message: parsed.status === 413
+      ? "Request data is too large."
+      : "Invalid request data."
+  }, parsed.status);
+}
+
+const data = parsed.data;
 
           const customerId = Number(data.customerId);
           const fullName = String(data.full_name || "").trim();
@@ -769,7 +780,18 @@ export default {
             }, 403);
           }
 
-          const data = await readJson(request, 8192);
+          const parsed = await readJson(request, 8192);
+
+if (!parsed.success) {
+  return json({
+    success: false,
+    message: parsed.status === 413
+      ? "Request data is too large."
+      : "Invalid request data."
+  }, parsed.status);
+}
+
+const data = parsed.data;
           const customerId = Number(data.customerId);
 
           if (!Number.isInteger(customerId) || customerId < 1) {
