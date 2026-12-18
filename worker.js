@@ -307,6 +307,83 @@ export default {
       });
     }
 
+    // Update enquiry status
+    if (url.pathname === "/api/admin/enquiries/status") {
+      if (request.method !== "POST") {
+        return json({
+          success: false,
+          message: "Method not allowed."
+        }, 405);
+      }
+
+      if (!sameOrigin(request)) {
+        return json({
+          success: false,
+          message: "Request not allowed."
+        }, 403);
+      }
+
+      const session = await verifySession(
+        request,
+        env.SESSION_SECRET || ""
+      );
+
+      if (!session) {
+        return json({
+          success: false,
+          message: "Please log in."
+        }, 401);
+      }
+
+      try {
+        const data = await request.json();
+        const enquiryId = Number(data.enquiryId);
+        const status = String(data.status || "").trim();
+
+        const allowedStatuses = [
+          "New",
+          "Contacted",
+          "In Progress",
+          "Completed"
+        ];
+
+        if (
+          !Number.isInteger(enquiryId) ||
+          enquiryId < 1 ||
+          !allowedStatuses.includes(status)
+        ) {
+          return json({
+            success: false,
+            message: "Invalid enquiry ID or status."
+          }, 400);
+        }
+
+        const result = await env.DB.prepare(`
+          UPDATE enquiries
+          SET status = ?
+          WHERE id = ?
+        `).bind(status, enquiryId).run();
+
+        if (!result.meta.changes) {
+          return json({
+            success: false,
+            message: "Enquiry not found."
+          }, 404);
+        }
+
+        return json({
+          success: true,
+          message: "Enquiry status updated."
+        });
+
+      } catch {
+        return json({
+          success: false,
+          message: "Unable to update enquiry status."
+        }, 500);
+      }
+    }
+
     // Protected CRM enquiries
     if (url.pathname === "/api/admin/enquiries") {
       if (request.method !== "GET") {
