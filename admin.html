@@ -527,6 +527,176 @@ async function loadCustomers() {
             label + ": " + (value || "Not provided");
           card.appendChild(paragraph);
         });
+        
+        // Customer Edit and Delete Controls
+
+        const customerActions = document.createElement("div");
+        customerActions.style.marginBottom = "20px";
+
+        const editCustomerButton = document.createElement("button");
+        editCustomerButton.type = "button";
+        editCustomerButton.className = "admin-button";
+        editCustomerButton.textContent = "Edit Customer";
+        customerActions.appendChild(editCustomerButton);
+
+        const deleteCustomerButton = document.createElement("button");
+        deleteCustomerButton.type = "button";
+        deleteCustomerButton.textContent = "Delete Customer";
+        deleteCustomerButton.style.marginLeft = "8px";
+        customerActions.appendChild(deleteCustomerButton);
+
+        card.appendChild(customerActions);
+
+        const editCustomerForm = document.createElement("div");
+        editCustomerForm.style.display = "none";
+        editCustomerForm.style.marginBottom = "20px";
+        card.appendChild(editCustomerForm);
+
+        const customerInputs = {};
+
+        [
+          ["full_name", "Customer name", customer.full_name],
+          ["phone", "Phone", customer.phone],
+          ["email", "Email", customer.email],
+          ["business_type", "Business type", customer.business_type]
+        ].forEach(([key, placeholder, value]) => {
+          const fieldInput = document.createElement("input");
+          fieldInput.type = "text";
+          fieldInput.placeholder = placeholder;
+          fieldInput.value = value || "";
+          fieldInput.style.width = "100%";
+          fieldInput.style.boxSizing = "border-box";
+          fieldInput.style.padding = "12px";
+          fieldInput.style.marginBottom = "10px";
+
+          customerInputs[key] = fieldInput;
+          editCustomerForm.appendChild(fieldInput);
+        });
+
+        const updateCustomerButton = document.createElement("button");
+        updateCustomerButton.type = "button";
+        updateCustomerButton.className = "admin-button";
+        updateCustomerButton.textContent = "Update Customer";
+        editCustomerForm.appendChild(updateCustomerButton);
+
+        const cancelCustomerEdit = document.createElement("button");
+        cancelCustomerEdit.type = "button";
+        cancelCustomerEdit.textContent = "Cancel";
+        cancelCustomerEdit.style.marginLeft = "8px";
+        editCustomerForm.appendChild(cancelCustomerEdit);
+
+        editCustomerButton.addEventListener("click", () => {
+          editCustomerForm.style.display = "block";
+          editCustomerButton.style.display = "none";
+          customerMessage.textContent = "Editing customer details.";
+        });
+
+        cancelCustomerEdit.addEventListener("click", () => {
+          editCustomerForm.style.display = "none";
+          editCustomerButton.style.display = "inline-block";
+          customerMessage.textContent = "Customer editing cancelled.";
+        });
+
+        updateCustomerButton.addEventListener("click", async () => {
+          updateCustomerButton.disabled = true;
+          updateCustomerButton.textContent = "Updating...";
+
+          try {
+            const response = await fetch("/api/admin/customers", {
+              method: "PUT",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({
+                customerId: Number(customer.id),
+                full_name: customerInputs.full_name.value,
+                phone: customerInputs.phone.value,
+                email: customerInputs.email.value,
+                business_type: customerInputs.business_type.value
+              })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+              if (response.status === 401) {
+                showLogin();
+                loginMessage.textContent =
+                  "Your session has expired. Please sign in again.";
+                return;
+              }
+
+              throw new Error(
+                result.message || "Unable to update customer."
+              );
+            }
+
+            customerMessage.textContent =
+              "Customer updated successfully.";
+
+            await loadCustomers();
+
+          } catch (error) {
+            customerMessage.textContent =
+              error.message || "Unable to update customer.";
+          } finally {
+            updateCustomerButton.disabled = false;
+            updateCustomerButton.textContent = "Update Customer";
+          }
+        });
+
+        deleteCustomerButton.addEventListener("click", async () => {
+          const confirmed = window.confirm(
+            "Are you sure you want to delete this customer? This action cannot be undone."
+          );
+
+          if (!confirmed) {
+            return;
+          }
+
+          deleteCustomerButton.disabled = true;
+          deleteCustomerButton.textContent = "Deleting...";
+
+          try {
+            const response = await fetch("/api/admin/customers", {
+              method: "DELETE",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({
+                customerId: Number(customer.id)
+              })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+              if (response.status === 401) {
+                showLogin();
+                loginMessage.textContent =
+                  "Your session has expired. Please sign in again.";
+                return;
+              }
+
+              throw new Error(
+                result.message || "Unable to delete customer."
+              );
+            }
+
+            customerMessage.textContent =
+              "Customer deleted successfully.";
+
+            await loadCustomers();
+
+          } catch (error) {
+            customerMessage.textContent =
+              error.message || "Unable to delete customer.";
+          } finally {
+            deleteCustomerButton.disabled = false;
+            deleteCustomerButton.textContent = "Delete Customer";
+          }
+        });
+
 
       
         const notesHeading = document.createElement("h3");
