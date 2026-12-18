@@ -863,6 +863,7 @@ const data = parsed.data;
           message: "Unable to process customer request."
         }, 500);
       }
+    }
 
     
     // Protected customer notes and follow-ups
