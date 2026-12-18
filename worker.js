@@ -645,6 +645,7 @@ export default {
           message: "Unable to load enquiries."
         }, 500);
       }
+    }
       
 
     // Protected CRM customers
