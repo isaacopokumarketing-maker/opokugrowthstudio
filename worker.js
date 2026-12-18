@@ -599,6 +599,130 @@ export default {
         }, 500);
       }
     }
+    
+    // Protected CRM project management
+    if (url.pathname === "/api/admin/projects") {
+      const session = await verifySession(
+        request,
+        env.SESSION_SECRET || ""
+      );
+
+      if (!session) {
+        return json({
+          success: false,
+          message: "Please log in to manage projects."
+        }, 401);
+      }
+
+      try {
+        if (request.method === "GET") {
+          const result = await env.DB.prepare(`
+            SELECT
+              projects.id,
+              projects.customer_id,
+              projects.project_name,
+              projects.status,
+              projects.notes,
+              projects.created_at,
+              customers.full_name,
+              customers.phone
+            FROM projects
+            LEFT JOIN customers
+              ON projects.customer_id = customers.id
+            ORDER BY projects.id DESC
+          `).all();
+
+          return json({
+            success: true,
+            projects: result.results || []
+          });
+        }
+
+        if (request.method === "POST") {
+          if (!sameOrigin(request)) {
+            return json({
+              success: false,
+              message: "Request not allowed."
+            }, 403);
+          }
+
+          const data = await request.json();
+
+          const customerId = Number(data.customerId);
+          const projectName = String(
+            data.projectName || ""
+          ).trim();
+          const status = String(
+            data.status || "Planning"
+          ).trim();
+          const notes = String(data.notes || "").trim();
+
+          const allowedProjectStatuses = [
+            "Planning",
+            "In Progress",
+            "On Hold",
+            "Completed"
+          ];
+
+          if (
+            !Number.isInteger(customerId) ||
+            customerId < 1 ||
+            !projectName ||
+            projectName.length > 200 ||
+            notes.length > 5000 ||
+            !allowedProjectStatuses.includes(status)
+          ) {
+            return json({
+              success: false,
+              message: "Please provide valid project details."
+            }, 400);
+          }
+
+          const customer = await env.DB.prepare(`
+            SELECT id FROM customers WHERE id = ?
+          `).bind(customerId).first();
+
+          if (!customer) {
+            return json({
+              success: false,
+              message: "Customer not found."
+            }, 404);
+          }
+
+          await env.DB.prepare(`
+            INSERT INTO projects (
+              customer_id,
+              project_name,
+              status,
+              notes
+            )
+            VALUES (?, ?, ?, ?)
+          `).bind(
+            customerId,
+            projectName,
+            status,
+            notes
+          ).run();
+
+          return json({
+            success: true,
+            message: "Project created successfully."
+          });
+        }
+
+        return json({
+          success: false,
+          message: "Method not allowed."
+        }, 405);
+
+      } catch {
+        return json({
+          success: false,
+          message: "Unable to process projects."
+        }, 500);
+      }
+    }
+
     // Continue serving the public website
     return env.ASSETS.fetch(request);
   }
