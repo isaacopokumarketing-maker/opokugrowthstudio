@@ -1,17 +1,91 @@
 
+
 function json(data, status = 200, extraHeaders = {}) {
   return Response.json(data, {
     status,
     headers: {
       "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
       ...extraHeaders
     }
   });
 }
 
+// Safely read JSON with a request body size limit
+async function readJson(request, maxBytes = 16384) {
+  try {
+    const contentLength = Number(
+      request.headers.get("Content-Length")
+    );
+
+    if (
+      Number.isFinite(contentLength) &&
+      contentLength > maxBytes
+    ) {
+      return { success: false, status: 413 };
+    }
+
+    if (!request.body) {
+      return { success: false, status: 400 };
+    }
+
+    const reader = request.body.getReader();
+    const chunks = [];
+    let totalBytes = 0;
+
+    while (true) {
+      const { done, value } = await reader.read();
+
+      if (done) break;
+
+      totalBytes += value.byteLength;
+
+      if (totalBytes > maxBytes) {
+        await reader.cancel();
+        return { success: false, status: 413 };
+      }
+
+      chunks.push(value);
+    }
+
+    const body = new Uint8Array(totalBytes);
+    let offset = 0;
+
+    for (const chunk of chunks) {
+      body.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+
+    const text = new TextDecoder("utf-8", {
+      fatal: true
+    }).decode(body);
+
+    const data = JSON.parse(text);
+
+    if (
+      !data ||
+      typeof data !== "object" ||
+      Array.isArray(data)
+    ) {
+      return { success: false, status: 400 };
+    }
+
+    return {
+      success: true,
+      data
+    };
+
+  } catch {
+    return { success: false, status: 400 };
+  }
+}
+
 function base64UrlEncode(bytes) {
   let binary = "";
-  for (const byte of bytes) binary += String.fromCharCode(byte);
+
+  for (const byte of bytes) {
+    binary += String.fromCharCode(byte);
+  }
 
   return btoa(binary)
     .replace(/\+/g, "-")
@@ -20,11 +94,19 @@ function base64UrlEncode(bytes) {
 }
 
 function base64UrlDecode(value) {
-  const normal = value.replace(/-/g, "+").replace(/_/g, "/");
-  const padded = normal + "=".repeat((4 - normal.length % 4) % 4);
+  const normal = value
+    .replace(/-/g, "+")
+    .replace(/_/g, "/");
+
+  const padded = normal +
+    "=".repeat((4 - normal.length % 4) % 4);
+
   const binary = atob(padded);
 
-  return Uint8Array.from(binary, char => char.charCodeAt(0));
+  return Uint8Array.from(
+    binary,
+    char => char.charCodeAt(0)
+  );
 }
 
 function constantTimeEqual(a, b) {
@@ -35,7 +117,8 @@ function constantTimeEqual(a, b) {
   const length = Math.max(first.length, second.length);
 
   for (let i = 0; i < length; i++) {
-    difference |= (first[i] || 0) ^ (second[i] || 0);
+    difference |=
+      (first[i] || 0) ^ (second[i] || 0);
   }
 
   return difference === 0;
@@ -60,13 +143,15 @@ async function createSession(email, secret) {
   );
 
   const key = await getSigningKey(secret);
+
   const signature = await crypto.subtle.sign(
     "HMAC",
     key,
     new TextEncoder().encode(payload)
   );
 
-  return payload + "." + base64UrlEncode(new Uint8Array(signature));
+  return payload + "." +
+    base64UrlEncode(new Uint8Array(signature));
 }
 
 async function verifySession(request, secret) {
@@ -74,11 +159,15 @@ async function verifySession(request, secret) {
     if (!secret) return null;
 
     const cookie = request.headers.get("Cookie") || "";
-    const match = cookie.match(/(?:^|;\s*)ogs_session=([^;]+)/);
+
+    const match = cookie.match(
+      /(?:^|;\s*)ogs_session=([^;]+)/
+    );
 
     if (!match) return null;
 
     const parts = match[1].split(".");
+
     if (parts.length !== 2) return null;
 
     const key = await getSigningKey(secret);
@@ -93,7 +182,9 @@ async function verifySession(request, secret) {
     if (!valid) return null;
 
     const payload = JSON.parse(
-      new TextDecoder().decode(base64UrlDecode(parts[0]))
+      new TextDecoder().decode(
+        base64UrlDecode(parts[0])
+      )
     );
 
     if (
@@ -123,6 +214,7 @@ function expiredCookie() {
 
 function sameOrigin(request) {
   const origin = request.headers.get("Origin");
+
   return origin === new URL(request.url).origin;
 }
 
@@ -132,6 +224,13 @@ export default {
 
     // Database health check
     if (url.pathname === "/api/health") {
+      if (request.method !== "GET") {
+        return json({
+          success: false,
+          message: "Method not allowed."
+        }, 405);
+      }
+
       try {
         await env.DB.prepare("SELECT 1").first();
 
@@ -139,6 +238,7 @@ export default {
           success: true,
           message: "Database connected."
         });
+
       } catch {
         return json({
           success: false,
@@ -155,7 +255,9 @@ export default {
           message: "Method not allowed."
         }, 405);
       }
-            const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+
+      const ip =
+        request.headers.get("CF-Connecting-IP") || "unknown";
 
       const { success } = await env.ENQUIRY_LIMITER.limit({
         key: ip
@@ -169,7 +271,18 @@ export default {
       }
 
       try {
-        const data = await request.json();
+        const parsed = await readJson(request, 8192);
+
+        if (!parsed.success) {
+          return json({
+            success: false,
+            message: parsed.status === 413
+              ? "Request data is too large."
+              : "Invalid request data."
+          }, parsed.status);
+        }
+
+        const data = parsed.data;
 
         const fullName = String(data.fullName || "").trim();
         const phone = String(data.phone || "").trim();
@@ -189,7 +302,8 @@ export default {
             message: "Please provide your name, service, project details and at least one contact method."
           }, 400);
         }
-                if (
+
+        if (
           fullName.length > 100 ||
           phone.length > 30 ||
           email.length > 254 ||
@@ -203,13 +317,15 @@ export default {
           }, 400);
         }
 
-        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (
+          email &&
+          !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+        ) {
           return json({
             success: false,
             message: "Please provide a valid email address."
           }, 400);
         }
-    
 
         const customer = await env.DB.prepare(`
           INSERT INTO customers
@@ -250,35 +366,62 @@ export default {
     // Admin login
     if (url.pathname === "/api/admin/login") {
       if (request.method !== "POST") {
-        return json({ success: false, message: "Method not allowed." }, 405);
+        return json({
+          success: false,
+          message: "Method not allowed."
+        }, 405);
       }
 
       if (!sameOrigin(request)) {
-        return json({ success: false, message: "Request not allowed." }, 403);
+        return json({
+          success: false,
+          message: "Request not allowed."
+        }, 403);
       }
-        const ip = request.headers.get("CF-Connecting-IP") || "unknown";
 
-  const { success } = await env.LOGIN_LIMITER.limit({
-    key: ip
-  });
+      const ip =
+        request.headers.get("CF-Connecting-IP") || "unknown";
 
-  if (!success) {
-    return json({
-      success: false,
-      message: "Too many login attempts. Please wait 60 seconds and try again."
-    }, 429);
-  }
+      const { success } = await env.LOGIN_LIMITER.limit({
+        key: ip
+      });
+
+      if (!success) {
+        return json({
+          success: false,
+          message: "Too many login attempts. Please wait 60 seconds and try again."
+        }, 429);
+      }
 
       try {
-        if (!env.ADMIN_EMAIL || !env.ADMIN_PASSWORD || !env.SESSION_SECRET) {
+        if (
+          !env.ADMIN_EMAIL ||
+          !env.ADMIN_PASSWORD ||
+          !env.SESSION_SECRET
+        ) {
           return json({
             success: false,
             message: "Admin login is not configured."
           }, 500);
         }
 
-        const data = await request.json();
-        const email = String(data.email || "").trim().toLowerCase();
+        const parsed = await readJson(request, 4096);
+
+        if (!parsed.success) {
+          return json({
+            success: false,
+            message: parsed.status === 413
+              ? "Login data is too large."
+              : "Invalid login data."
+          }, parsed.status);
+        }
+
+        const data = parsed.data;
+
+        const email = String(data.email || "")
+          .trim()
+          .toLowerCase();
+
         const password = String(data.password || "");
 
         const correctEmail = constantTimeEqual(
@@ -298,7 +441,10 @@ export default {
           }, 401);
         }
 
-        const token = await createSession(email, env.SESSION_SECRET);
+        const token = await createSession(
+          email,
+          env.SESSION_SECRET
+        );
 
         return json({
           success: true,
@@ -318,10 +464,16 @@ export default {
     // Check admin login status
     if (url.pathname === "/api/admin/session") {
       if (request.method !== "GET") {
-        return json({ success: false, message: "Method not allowed." }, 405);
+        return json({
+          success: false,
+          message: "Method not allowed."
+        }, 405);
       }
 
-      const session = await verifySession(request, env.SESSION_SECRET || "");
+      const session = await verifySession(
+        request,
+        env.SESSION_SECRET || ""
+      );
 
       return json({
         authenticated: Boolean(session),
@@ -332,11 +484,17 @@ export default {
     // Admin logout
     if (url.pathname === "/api/admin/logout") {
       if (request.method !== "POST") {
-        return json({ success: false, message: "Method not allowed." }, 405);
+        return json({
+          success: false,
+          message: "Method not allowed."
+        }, 405);
       }
 
       if (!sameOrigin(request)) {
-        return json({ success: false, message: "Request not allowed." }, 403);
+        return json({
+          success: false,
+          message: "Request not allowed."
+        }, 403);
       }
 
       return json({
@@ -376,7 +534,19 @@ export default {
       }
 
       try {
-        const data = await request.json();
+        const parsed = await readJson(request, 4096);
+
+        if (!parsed.success) {
+          return json({
+            success: false,
+            message: parsed.status === 413
+              ? "Request data is too large."
+              : "Invalid request data."
+          }, parsed.status);
+        }
+
+        const data = parsed.data;
+
         const enquiryId = Number(data.enquiryId);
         const status = String(data.status || "").trim();
 
@@ -427,7 +597,10 @@ export default {
     // Protected CRM enquiries
     if (url.pathname === "/api/admin/enquiries") {
       if (request.method !== "GET") {
-        return json({ success: false, message: "Method not allowed." }, 405);
+        return json({
+          success: false,
+          message: "Method not allowed."
+        }, 405);
       }
 
       const session = await verifySession(
@@ -472,7 +645,9 @@ export default {
           message: "Unable to load enquiries."
         }, 500);
       }
-    }    // Protected CRM customers
+    }
+
+    // Protected CRM customers
     if (url.pathname === "/api/admin/customers") {
       if (request.method !== "GET") {
         return json({
@@ -518,6 +693,7 @@ export default {
         }, 500);
       }
     }
+
     // Protected customer notes and follow-ups
     if (url.pathname === "/api/admin/customer-notes") {
       const session = await verifySession(
@@ -538,7 +714,10 @@ export default {
             url.searchParams.get("customerId")
           );
 
-          if (!Number.isInteger(customerId) || customerId < 1) {
+          if (
+            !Number.isInteger(customerId) ||
+            customerId < 1
+          ) {
             return json({
               success: false,
               message: "Invalid customer ID."
@@ -571,9 +750,22 @@ export default {
             }, 403);
           }
 
-          const data = await request.json();
+          const parsed = await readJson(request, 8192);
+
+          if (!parsed.success) {
+            return json({
+              success: false,
+              message: parsed.status === 413
+                ? "Request data is too large."
+                : "Invalid request data."
+            }, parsed.status);
+          }
+
+          const data = parsed.data;
+
           const customerId = Number(data.customerId);
           const note = String(data.note || "").trim();
+
           const followUpDate = String(
             data.followUpDate || ""
           ).trim();
@@ -601,7 +793,10 @@ export default {
             }, 404);
           }
 
-          if (followUpDate && !/^\d{4}-\d{2}-\d{2}$/.test(followUpDate)) {
+          if (
+            followUpDate &&
+            !/^\d{4}-\d{2}-\d{2}$/.test(followUpDate)
+          ) {
             return json({
               success: false,
               message: "Invalid follow-up date."
@@ -639,9 +834,7 @@ export default {
         }, 500);
       }
     }
-    
-    // Protected CRM project management
-  
+
     // Protected CRM project management
     if (url.pathname === "/api/admin/projects") {
       const session = await verifySession(
@@ -697,15 +890,29 @@ export default {
             }, 403);
           }
 
-          const data = await request.json();
+          const parsed = await readJson(request, 16384);
+
+          if (!parsed.success) {
+            return json({
+              success: false,
+              message: parsed.status === 413
+                ? "Project data is too large."
+                : "Invalid project data."
+            }, parsed.status);
+          }
+
+          const data = parsed.data;
 
           const customerId = Number(data.customerId);
+
           const projectName = String(
             data.projectName || ""
           ).trim();
+
           const status = String(
             data.status || "Planning"
           ).trim();
+
           const notes = String(data.notes || "").trim();
 
           if (
@@ -763,15 +970,33 @@ export default {
             }, 403);
           }
 
-          const data = await request.json();
+          const parsed = await readJson(request, 16384);
+
+          if (!parsed.success) {
+            return json({
+              success: false,
+              message: parsed.status === 413
+                ? "Project data is too large."
+                : "Invalid project data."
+            }, parsed.status);
+          }
+
+          const data = parsed.data;
 
           const projectId = Number(data.projectId);
           const customerId = Number(data.customerId);
+
           const projectName = String(
             data.projectName || ""
           ).trim();
-          const status = String(data.status || "").trim();
-          const notes = String(data.notes || "").trim();
+
+          const status = String(
+            data.status || ""
+          ).trim();
+
+          const notes = String(
+            data.notes || ""
+          ).trim();
 
           if (
             !Number.isInteger(projectId) ||
@@ -838,7 +1063,18 @@ export default {
             }, 403);
           }
 
-          const data = await request.json();
+          const parsed = await readJson(request, 4096);
+
+          if (!parsed.success) {
+            return json({
+              success: false,
+              message: parsed.status === 413
+                ? "Request data is too large."
+                : "Invalid request data."
+            }, parsed.status);
+          }
+
+          const data = parsed.data;
           const projectId = Number(data.projectId);
 
           if (
@@ -881,7 +1117,6 @@ export default {
         }, 500);
       }
     }
-
 
     // Continue serving the public website
     return env.ASSETS.fetch(request);
