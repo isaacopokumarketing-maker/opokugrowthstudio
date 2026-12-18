@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Admin Login | Opoku Digital Growth Studio</title>
+  <title>Admin Dashboard | Opoku Digital Growth Studio</title>
   <link rel="stylesheet" href="style.css">
 
   <style>
@@ -119,6 +119,27 @@
       padding: 5px 10px;
       border-radius: 20px;
       font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .status-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 15px;
+    }
+
+    .status-controls select {
+      padding: 12px;
+      border: 1px solid #ccd2dc;
+      border-radius: 7px;
+      font-size: 15px;
+      max-width: 100%;
+    }
+
+    .status-controls .admin-button {
+      margin-top: 0;
     }
 
     .hidden {
@@ -142,7 +163,6 @@
 </head>
 
 <body>
-
   <main class="admin-wrapper">
 
     <header class="admin-header">
@@ -156,20 +176,12 @@
 
       <form id="login-form">
         <label for="admin-email">Email Address</label>
-        <input
-          type="email"
-          id="admin-email"
-          autocomplete="username"
-          required
-        >
+        <input type="email" id="admin-email"
+          autocomplete="username" required>
 
         <label for="admin-password">Password</label>
-        <input
-          type="password"
-          id="admin-password"
-          autocomplete="current-password"
-          required
-        >
+        <input type="password" id="admin-password"
+          autocomplete="current-password" required>
 
         <button class="admin-button" id="login-button" type="submit">
           Sign In
@@ -202,7 +214,6 @@
       </div>
 
     </section>
-
   </main>
 
   <script>
@@ -213,6 +224,21 @@
     const loginMessage = document.getElementById("login-message");
     const dashboardMessage = document.getElementById("dashboard-message");
     const enquiryList = document.getElementById("enquiry-list");
+
+    const allowedStatuses = [
+      "New",
+      "Contacted",
+      "In Progress",
+      "Completed"
+    ];
+
+    function normalizeStatus(value) {
+      const match = allowedStatuses.find(
+        status => status.toLowerCase() ===
+          String(value || "").toLowerCase()
+      );
+      return match || "New";
+    }
 
     function showDashboard(email) {
       loginSection.classList.add("hidden");
@@ -283,6 +309,53 @@
       }
     });
 
+    async function updateEnquiryStatus(
+      enquiryId, newStatus, button, badge
+    ) {
+      button.disabled = true;
+      button.textContent = "Updating...";
+      dashboardMessage.textContent = "";
+
+      try {
+        const response = await fetch("/api/admin/enquiries/status", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            enquiryId: enquiryId,
+            status: newStatus
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          if (response.status === 401) {
+            showLogin();
+            loginMessage.textContent =
+              "Your session has expired. Please sign in again.";
+            return;
+          }
+
+          throw new Error(
+            result.message || "Unable to update status."
+          );
+        }
+
+        badge.textContent = "Status: " + newStatus;
+        dashboardMessage.textContent =
+          "Enquiry status updated successfully.";
+
+      } catch (error) {
+        dashboardMessage.textContent =
+          error.message || "Unable to update status.";
+      } finally {
+        button.disabled = false;
+        button.textContent = "Update Status";
+      }
+    }
+
     async function loadEnquiries() {
       enquiryList.replaceChildren();
       document.getElementById("enquiry-count").textContent =
@@ -301,7 +374,9 @@
             return;
           }
 
-          throw new Error(result.message || "Unable to load enquiries.");
+          throw new Error(
+            result.message || "Unable to load enquiries."
+          );
         }
 
         const enquiries = result.enquiries || [];
@@ -310,7 +385,8 @@
           enquiries.length + " enquiry record(s)";
 
         if (enquiries.length === 0) {
-          enquiryList.textContent = "No enquiries have been received yet.";
+          enquiryList.textContent =
+            "No enquiries have been received yet.";
           return;
         }
 
@@ -319,7 +395,8 @@
           card.className = "enquiry-card";
 
           const heading = document.createElement("h3");
-          heading.textContent = enquiry.full_name || "Unnamed customer";
+          heading.textContent =
+            enquiry.full_name || "Unnamed customer";
           card.appendChild(heading);
 
           const fields = [
@@ -333,14 +410,54 @@
 
           fields.forEach(([label, value]) => {
             const paragraph = document.createElement("p");
-            paragraph.textContent = label + ": " + (value || "Not provided");
+            paragraph.textContent =
+              label + ": " + (value || "Not provided");
             card.appendChild(paragraph);
           });
 
+          const currentStatus = normalizeStatus(enquiry.status);
+
           const status = document.createElement("span");
           status.className = "status-label";
-          status.textContent = "Status: " + (enquiry.status || "new");
+          status.textContent = "Status: " + currentStatus;
           card.appendChild(status);
+
+          const controls = document.createElement("div");
+          controls.className = "status-controls";
+
+          const select = document.createElement("select");
+          select.setAttribute(
+            "aria-label",
+            "Change status for " +
+              (enquiry.full_name || "this enquiry")
+          );
+
+          allowedStatuses.forEach(statusOption => {
+            const option = document.createElement("option");
+            option.value = statusOption;
+            option.textContent = statusOption;
+            select.appendChild(option);
+          });
+
+          select.value = currentStatus;
+
+          const updateButton = document.createElement("button");
+          updateButton.type = "button";
+          updateButton.className = "admin-button";
+          updateButton.textContent = "Update Status";
+
+          updateButton.addEventListener("click", () => {
+            updateEnquiryStatus(
+              enquiry.id,
+              select.value,
+              updateButton,
+              status
+            );
+          });
+
+          controls.appendChild(select);
+          controls.appendChild(updateButton);
+          card.appendChild(controls);
 
           enquiryList.appendChild(card);
         });
@@ -351,8 +468,8 @@
       }
     }
 
-    document.getElementById("logout-button").addEventListener("click",
-      async () => {
+    document.getElementById("logout-button").addEventListener(
+      "click", async () => {
         try {
           await fetch("/api/admin/logout", {
             method: "POST"
@@ -366,6 +483,5 @@
 
     checkSession();
   </script>
-
 </body>
 </html>
