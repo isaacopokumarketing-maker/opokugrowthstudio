@@ -212,7 +212,17 @@
         <div id="enquiry-list" aria-live="polite"></div>
         <p id="dashboard-message" class="admin-message" role="status"></p>
       </div>
+      </div>
 
+      <div class="admin-card">
+        <h2>Customer Management</h2>
+        <p id="customer-count">Loading customers...</p>
+        <div id="customer-list" aria-live="polite"></div>
+        <p id="customer-message" class="admin-message"
+          role="status"></p>
+      </div>
+
+    </section>
     </section>
   </main>
 
@@ -224,7 +234,8 @@
     const loginMessage = document.getElementById("login-message");
     const dashboardMessage = document.getElementById("dashboard-message");
     const enquiryList = document.getElementById("enquiry-list");
-
+    const customerList = document.getElementById("customer-list");
+    const customerMessage = document.getElementById("customer-message");
     const allowedStatuses = [
       "New",
       "Contacted",
@@ -239,13 +250,77 @@
       );
       return match || "New";
     }
+    async function loadCustomers() {
+      customerList.replaceChildren();
+      document.getElementById("customer-count").textContent =
+        "Loading customers...";
+      customerMessage.textContent = "";
 
+      try {
+        const response = await fetch("/api/admin/customers");
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          if (response.status === 401) {
+            showLogin();
+            loginMessage.textContent =
+              "Your session has expired. Please sign in again.";
+            return;
+          }
+
+          throw new Error(
+            result.message || "Unable to load customers."
+          );
+        }
+
+        const customers = result.customers || [];
+
+        document.getElementById("customer-count").textContent =
+          customers.length + " customer record(s)";
+
+        if (customers.length === 0) {
+          customerList.textContent = "No customers found.";
+          return;
+        }
+
+        customers.forEach(customer => {
+          const card = document.createElement("article");
+          card.className = "enquiry-card";
+
+          const heading = document.createElement("h3");
+          heading.textContent =
+            customer.full_name || "Unnamed customer";
+          card.appendChild(heading);
+
+          const fields = [
+            ["Phone", customer.phone],
+            ["Email", customer.email],
+            ["Business type", customer.business_type],
+            ["Date registered", customer.created_at]
+          ];
+
+          fields.forEach(([label, value]) => {
+            const paragraph = document.createElement("p");
+            paragraph.textContent =
+              label + ": " + (value || "Not provided");
+            card.appendChild(paragraph);
+          });
+
+          customerList.appendChild(card);
+        });
+
+      } catch (error) {
+        customerMessage.textContent =
+          error.message || "Unable to load customers.";
+      }
+    }
     function showDashboard(email) {
       loginSection.classList.add("hidden");
       dashboardSection.classList.remove("hidden");
       document.getElementById("admin-welcome").textContent =
         "Signed in as " + email;
       loadEnquiries();
+      loadCustomers();
     }
 
     function showLogin() {
