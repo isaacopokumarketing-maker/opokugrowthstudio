@@ -10,21 +10,22 @@
 
  
 
+
 <style>
   :root {
-    --navy: #101827;
-    --navy-light: #1A2436;
+    --navy: #142B25;
+    --navy-light: #203D34;
     --green: #10B981;
-    --green-dark: #059669;
-    --green-light: #ECFDF5;
-    --gold: #F59E0B;
-    --gold-light: #FFFBEB;
+    --green-dark: #07845B;
+    --green-light: #E8F7F0;
+    --gold: #D6A33D;
+    --gold-light: #FBF4E5;
     --white: #FFFFFF;
-    --background: #F3F6FA;
-    --text: #263548;
-    --muted: #718096;
-    --border: #DCE3EB;
-    --success: #059669;
+    --background: #F5F7F6;
+    --text: #293B35;
+    --muted: #718078;
+    --border: #E1E8E4;
+    --success: #07845B;
     --danger: #BD3C3C;
   }
 
@@ -37,7 +38,7 @@
     color: var(--text);
     font-family: Arial, sans-serif;
     margin: 0;
-    line-height: 1.6;
+    line-height: 1.65;
   }
 
   .admin-wrapper {
@@ -58,15 +59,16 @@
 
   .admin-header h1 {
     color: var(--navy);
+    font-weight: 700;
   }
 
   .admin-card {
     background: var(--white);
     padding: 28px;
     border: 1px solid var(--border);
-    border-top: 4px solid var(--green);
+    border-top: 3px solid var(--gold);
     border-radius: 14px;
-    box-shadow: 0 8px 25px rgba(16, 24, 39, .06);
+    box-shadow: 0 5px 20px rgba(20, 43, 37, .045);
     margin-bottom: 25px;
   }
 
@@ -74,6 +76,7 @@
   .admin-card h2 {
     color: var(--navy);
     margin-top: 0;
+    font-weight: 700;
   }
 
   .admin-card h2 {
@@ -105,11 +108,10 @@
     display: block;
     width: 100%;
     max-width: 100%;
-    box-sizing: border-box;
     padding: 13px;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: #fff;
+    background: #FFFFFF;
     color: var(--text);
     font-family: inherit;
     font-size: 15px;
@@ -128,7 +130,7 @@
   .admin-card input:focus,
   .admin-card select:focus,
   .admin-card textarea:focus {
-    outline: 2px solid var(--green);
+    outline: 2px solid rgba(16, 185, 129, .2);
     border-color: var(--green);
   }
 
@@ -137,19 +139,19 @@
     display: inline-block;
     border: 0;
     border-radius: 8px;
-    padding: 12px 18px;
+    padding: 12px 19px;
     background: var(--green-dark);
     color: white;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     margin-top: 14px;
-    transition: background .2s ease, transform .2s ease;
+    transition: background .2s ease;
   }
 
   .admin-button:hover,
   .admin-card button:hover {
-    background: var(--navy);
+    background: var(--navy-light);
   }
 
   .admin-button:disabled,
@@ -176,14 +178,14 @@
   }
 
   .enquiry-card {
-    background: #fff;
+    background: #FFFFFF;
     border: 1px solid var(--border);
-    border-left: 4px solid var(--green);
+    border-left: 4px solid var(--gold);
     border-radius: 12px;
     padding: 22px;
     margin-top: 18px;
     overflow-wrap: anywhere;
-    box-shadow: 0 3px 12px rgba(16, 24, 39, .04);
+    box-shadow: 0 3px 12px rgba(20, 43, 37, .035);
   }
 
   .enquiry-card h3 {
@@ -207,13 +209,14 @@
 
   .status-label {
     display: inline-block;
-    background: var(--green-light);
-    color: var(--green-dark);
-    padding: 5px 10px;
+    background: var(--gold-light);
+    color: #76520D;
+    padding: 5px 11px;
     border-radius: 20px;
     font-size: 13px;
     margin-top: 12px;
     font-weight: 600;
+    border: 1px solid #F0DFB8;
   }
 
   .status-controls {
@@ -242,7 +245,7 @@
 
   .admin-card p,
   .enquiry-card p {
-    color: #263548;
+    color: var(--text);
     opacity: 1;
   }
 
