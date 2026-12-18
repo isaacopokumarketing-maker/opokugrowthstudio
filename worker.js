@@ -71,6 +71,7 @@ async function createSession(email, secret) {
 
 async function verifySession(request, secret) {
   try {
+    if (!secret) return null;
     const cookie = request.headers.get("Cookie") || "";
     const match = cookie.match(/(?:^|;\s*)ogs_session=([^;]+)/);
 
