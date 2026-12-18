@@ -8,158 +8,260 @@
   <title>Admin Dashboard | Opoku Digital Growth Studio</title>
   <link rel="stylesheet" href="style.css">
 
-  <style>
-    body {
-      background: #f4f6f9;
-      color: #172033;
-      font-family: Arial, sans-serif;
-      margin: 0;
-    }
+ 
+<style>
+  :root {
+    --navy: #10243a;
+    --navy-light: #193b5b;
+    --gold: #c49a45;
+    --gold-light: #f7f0e2;
+    --white: #ffffff;
+    --background: #f3f6fa;
+    --text: #263548;
+    --muted: #718096;
+    --border: #dce3eb;
+    --success: #16845b;
+    --danger: #bd3c3c;
+  }
 
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .admin-wrapper {
+    width: min(100% - 32px, 1100px);
+    margin: 35px auto;
+  }
+
+  .admin-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .admin-header img {
+    width: 150px;
+    max-height: 90px;
+    object-fit: contain;
+  }
+
+  .admin-header h1 {
+    color: var(--navy);
+  }
+
+  .admin-card {
+    background: var(--white);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(16,36,58,.06);
+    margin-bottom: 25px;
+  }
+
+  .admin-card h1,
+  .admin-card h2 {
+    color: var(--navy);
+    margin-top: 0;
+  }
+
+  .admin-card h2 {
+    font-size: 23px;
+    margin-bottom: 12px;
+  }
+
+  .admin-card h3 {
+    color: var(--navy);
+  }
+
+  .admin-form {
+    max-width: 480px;
+    margin: auto;
+  }
+
+  .admin-form label,
+  .admin-card label {
+    display: block;
+    margin: 16px 0 7px;
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .admin-form input,
+  .admin-card input,
+  .admin-card select,
+  .admin-card textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    margin-top: 9px;
+  }
+
+  .admin-form input {
+    margin-top: 0;
+  }
+
+  .admin-card textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  .admin-card input:focus,
+  .admin-card select:focus,
+  .admin-card textarea:focus {
+    outline: 2px solid var(--gold);
+    border-color: var(--gold);
+  }
+
+  .admin-button,
+  .admin-card button {
+    display: inline-block;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 18px;
+    background: var(--navy);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 14px;
+  }
+
+  .admin-button:hover,
+  .admin-card button:hover {
+    background: var(--navy-light);
+  }
+
+  .admin-button:disabled,
+  .admin-card button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+  }
+
+  .admin-card button:last-of-type {
+    margin-left: 8px;
+  }
+
+  .admin-message {
+    margin-top: 15px;
+    line-height: 1.5;
+  }
+
+  .admin-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .enquiry-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 18px;
+    overflow-wrap: anywhere;
+    box-shadow: 0 3px 12px rgba(16,36,58,.04);
+  }
+
+  .enquiry-card h3 {
+    color: var(--navy);
+    font-size: 19px;
+    margin: 0 0 12px;
+  }
+
+  .enquiry-card p {
+    margin: 9px 0;
+    line-height: 1.6;
+  }
+
+  .enquiry-card progress {
+    display: block;
+    width: 100%;
+    height: 12px;
+    margin: 10px 0 18px;
+    accent-color: var(--gold);
+  }
+
+  .status-label {
+    display: inline-block;
+    background: var(--gold-light);
+    color: var(--navy);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-top: 12px;
+  }
+
+  .status-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 15px;
+  }
+
+  .status-controls select {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 15px;
+    max-width: 100%;
+  }
+
+  .status-controls .admin-button {
+    margin-top: 0;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media (max-width: 600px) {
     .admin-wrapper {
-      width: min(100% - 32px, 1000px);
-      margin: 45px auto;
-    }
-
-    .admin-header {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .admin-header img {
-      width: 150px;
-      max-height: 90px;
-      object-fit: contain;
+      width: min(100% - 22px, 1100px);
+      margin: 20px auto;
     }
 
     .admin-card {
-      background: white;
-      padding: 28px;
-      border-radius: 14px;
-      box-shadow: 0 5px 25px rgba(0,0,0,.07);
-      margin-bottom: 22px;
+      padding: 18px;
     }
 
-    .admin-card h1,
     .admin-card h2 {
-      margin-top: 0;
-    }
-
-    .admin-form {
-      max-width: 480px;
-      margin: auto;
-    }
-
-    .admin-form label {
-      display: block;
-      margin: 16px 0 7px;
-      font-weight: 600;
-    }
-
-    .admin-form input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 13px;
-      border: 1px solid #ccd2dc;
-      border-radius: 7px;
-      font-size: 16px;
-    }
-
-    .admin-button {
-      display: inline-block;
-      border: 0;
-      border-radius: 7px;
-      padding: 13px 20px;
-      background: #101827;
-      color: white;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 18px;
-    }
-
-    .admin-button:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-    }
-
-    .admin-message {
-      margin-top: 15px;
-      line-height: 1.5;
+      font-size: 21px;
     }
 
     .admin-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      flex-wrap: wrap;
+      align-items: flex-start;
     }
 
     .enquiry-card {
-      border: 1px solid #e1e5eb;
-      border-radius: 10px;
-      padding: 18px;
-      margin-top: 15px;
-      overflow-wrap: anywhere;
+      padding: 16px;
     }
 
-    .enquiry-card h3 {
-      margin: 0 0 10px;
+    .enquiry-card button {
+      width: 100%;
+      margin-left: 0 !important;
     }
+  }
+</style>
 
-    .enquiry-card p {
-      margin: 8px 0;
-      line-height: 1.5;
-    }
-
-    .status-label {
-      display: inline-block;
-      background: #edf1f6;
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 13px;
-      margin-top: 12px;
-    }
-
-    .status-controls {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-top: 15px;
-    }
-
-    .status-controls select {
-      padding: 12px;
-      border: 1px solid #ccd2dc;
-      border-radius: 7px;
-      font-size: 15px;
-      max-width: 100%;
-    }
-
-    .status-controls .admin-button {
-      margin-top: 0;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    @media (max-width: 600px) {
-      .admin-wrapper {
-        margin: 22px auto;
-      }
-
-      .admin-card {
-        padding: 20px;
-      }
-
-      .admin-toolbar {
-        align-items: flex-start;
-      }
-    }
-  </style>
 </head>
 
 <body>
