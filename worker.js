@@ -855,13 +855,14 @@ const data = parsed.data;
           message: "Method not allowed."
         }, 405);
 
-      } catch (error) {
+        } catch (error) {
+        console.error("Customer request error:", error);
+
         return json({
           success: false,
           message: "Unable to process customer request."
         }, 500);
       }
-    }
 
     
     // Protected customer notes and follow-ups
