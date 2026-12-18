@@ -505,6 +505,96 @@ export default {
       });
     }
 
+    // Edit an existing enquiry
+    if (url.pathname === "/api/admin/enquiries/edit") {
+      if (request.method !== "POST") {
+        return json({
+          success: false,
+          message: "Method not allowed."
+        }, 405);
+      }
+
+      if (!sameOrigin(request)) {
+        return json({
+          success: false,
+          message: "Request not allowed."
+        }, 403);
+      }
+
+      const session = await verifySession(
+        request,
+        env.SESSION_SECRET || ""
+      );
+
+      if (!session) {
+        return json({
+          success: false,
+          message: "Please log in."
+        }, 401);
+      }
+
+      try {
+        const parsed = await readJson(request, 4096);
+
+        if (!parsed.success) {
+          return json({
+            success: false,
+            message: parsed.status === 413
+              ? "Request data is too large."
+              : "Invalid request data."
+          }, parsed.status);
+        }
+
+        const data = parsed.data;
+        const enquiryId = Number(data.enquiryId);
+        const service = String(data.service || "").trim();
+        const projectDetails = String(
+          data.projectDetails || ""
+        ).trim();
+
+        if (
+          !Number.isInteger(enquiryId) ||
+          enquiryId < 1 ||
+          !service ||
+          service.length > 150 ||
+          projectDetails.length > 5000
+        ) {
+          return json({
+            success: false,
+            message: "Invalid enquiry details."
+          }, 400);
+        }
+
+        const result = await env.DB.prepare(`
+          UPDATE enquiries
+          SET service = ?, project_details = ?
+          WHERE id = ?
+        `).bind(
+          service,
+          projectDetails || null,
+          enquiryId
+        ).run();
+
+        if (!result.meta.changes) {
+          return json({
+            success: false,
+            message: "Enquiry not found."
+          }, 404);
+        }
+
+        return json({
+          success: true,
+          message: "Enquiry updated successfully."
+        });
+
+      } catch {
+        return json({
+          success: false,
+          message: "Unable to edit enquiry."
+        }, 500);
+      }
+    }
+
     // Update enquiry status
     if (url.pathname === "/api/admin/enquiries/status") {
       if (request.method !== "POST") {
