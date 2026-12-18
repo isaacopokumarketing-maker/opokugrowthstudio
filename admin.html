@@ -250,7 +250,7 @@
       );
       return match || "New";
     }
-    async function loadCustomers() {
+        async function loadCustomers() {
       customerList.replaceChildren();
       document.getElementById("customer-count").textContent =
         "Loading customers...";
@@ -306,7 +306,156 @@
             card.appendChild(paragraph);
           });
 
+          const notesHeading = document.createElement("h3");
+          notesHeading.textContent = "Customer Notes";
+          card.appendChild(notesHeading);
+
+          const noteInput = document.createElement("textarea");
+          noteInput.placeholder = "Write a note about this customer...";
+          noteInput.rows = 4;
+          noteInput.maxLength = 5000;
+          noteInput.style.width = "100%";
+          noteInput.style.boxSizing = "border-box";
+          noteInput.style.padding = "12px";
+          card.appendChild(noteInput);
+
+          const dateLabel = document.createElement("p");
+          dateLabel.textContent = "Follow-up date:";
+          card.appendChild(dateLabel);
+
+          const dateInput = document.createElement("input");
+          dateInput.type = "date";
+          dateInput.style.padding = "10px";
+          dateInput.style.maxWidth = "100%";
+          card.appendChild(dateInput);
+
+          const saveButton = document.createElement("button");
+          saveButton.type = "button";
+          saveButton.className = "admin-button";
+          saveButton.textContent = "Save Note";
+          card.appendChild(saveButton);
+
+          const notesHeading2 = document.createElement("h3");
+          notesHeading2.textContent = "Previous Notes";
+          notesHeading2.style.marginTop = "22px";
+          card.appendChild(notesHeading2);
+
+          const notesContainer = document.createElement("div");
+          notesContainer.textContent = "Loading previous notes...";
+          card.appendChild(notesContainer);
+
+          async function loadPreviousNotes() {
+            notesContainer.replaceChildren();
+
+            try {
+              const notesResponse = await fetch(
+                "/api/admin/customer-notes?customerId=" +
+                encodeURIComponent(customer.id)
+              );
+
+              const notesResult = await notesResponse.json();
+
+              if (!notesResponse.ok || !notesResult.success) {
+                throw new Error("Unable to load previous notes.");
+              }
+
+              const notes = notesResult.notes || [];
+
+              if (notes.length === 0) {
+                notesContainer.textContent = "No previous notes.";
+                return;
+              }
+
+              notes.forEach(note => {
+                const noteCard = document.createElement("div");
+                noteCard.className = "enquiry-card";
+
+                const noteText = document.createElement("p");
+                noteText.textContent = note.note;
+                noteCard.appendChild(noteText);
+
+                const followUp = document.createElement("p");
+                followUp.textContent =
+                  "Follow-up date: " +
+                  (note.follow_up_date || "Not set");
+                noteCard.appendChild(followUp);
+
+                const created = document.createElement("p");
+                created.textContent =
+                  "Note created: " + note.created_at;
+                noteCard.appendChild(created);
+
+                notesContainer.appendChild(noteCard);
+              });
+
+            } catch (error) {
+              notesContainer.textContent = error.message;
+            }
+          }
+
+          saveButton.addEventListener("click", async () => {
+            const note = noteInput.value.trim();
+
+            if (!note) {
+              customerMessage.textContent =
+                "Please write a note before saving.";
+              return;
+            }
+
+            saveButton.disabled = true;
+            saveButton.textContent = "Saving...";
+            customerMessage.textContent = "";
+
+            try {
+              const saveResponse = await fetch(
+                "/api/admin/customer-notes",
+                {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json"
+                  },
+                  body: JSON.stringify({
+                    customerId: customer.id,
+                    note: note,
+                    followUpDate: dateInput.value
+                  })
+                }
+              );
+
+              const saveResult = await saveResponse.json();
+
+              if (!saveResponse.ok || !saveResult.success) {
+                if (saveResponse.status === 401) {
+                  showLogin();
+                  loginMessage.textContent =
+                    "Your session has expired. Please sign in again.";
+                  return;
+                }
+
+                throw new Error(
+                  saveResult.message || "Unable to save note."
+                );
+              }
+
+              noteInput.value = "";
+              dateInput.value = "";
+
+              customerMessage.textContent =
+                "Customer note saved successfully.";
+
+              await loadPreviousNotes();
+
+            } catch (error) {
+              customerMessage.textContent =
+                error.message || "Unable to save note.";
+            } finally {
+              saveButton.disabled = false;
+              saveButton.textContent = "Save Note";
+            }
+          });
+
           customerList.appendChild(card);
+          loadPreviousNotes();
         });
 
       } catch (error) {
