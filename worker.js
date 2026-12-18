@@ -601,6 +601,8 @@ export default {
     }
     
     // Protected CRM project management
+  
+    // Protected CRM project management
     if (url.pathname === "/api/admin/projects") {
       const session = await verifySession(
         request,
@@ -615,6 +617,14 @@ export default {
       }
 
       try {
+        const allowedStatuses = [
+          "Planning",
+          "In Progress",
+          "On Hold",
+          "Completed"
+        ];
+
+        // Load projects
         if (request.method === "GET") {
           const result = await env.DB.prepare(`
             SELECT
@@ -638,6 +648,7 @@ export default {
           });
         }
 
+        // Create a project
         if (request.method === "POST") {
           if (!sameOrigin(request)) {
             return json({
@@ -657,20 +668,13 @@ export default {
           ).trim();
           const notes = String(data.notes || "").trim();
 
-          const allowedProjectStatuses = [
-            "Planning",
-            "In Progress",
-            "On Hold",
-            "Completed"
-          ];
-
           if (
             !Number.isInteger(customerId) ||
             customerId < 1 ||
             !projectName ||
             projectName.length > 200 ||
             notes.length > 5000 ||
-            !allowedProjectStatuses.includes(status)
+            !allowedStatuses.includes(status)
           ) {
             return json({
               success: false,
@@ -710,6 +714,121 @@ export default {
           });
         }
 
+        // Update an existing project
+        if (request.method === "PUT") {
+          if (!sameOrigin(request)) {
+            return json({
+              success: false,
+              message: "Request not allowed."
+            }, 403);
+          }
+
+          const data = await request.json();
+
+          const projectId = Number(data.projectId);
+          const customerId = Number(data.customerId);
+          const projectName = String(
+            data.projectName || ""
+          ).trim();
+          const status = String(data.status || "").trim();
+          const notes = String(data.notes || "").trim();
+
+          if (
+            !Number.isInteger(projectId) ||
+            projectId < 1 ||
+            !Number.isInteger(customerId) ||
+            customerId < 1 ||
+            !projectName ||
+            projectName.length > 200 ||
+            notes.length > 5000 ||
+            !allowedStatuses.includes(status)
+          ) {
+            return json({
+              success: false,
+              message: "Please provide valid project details."
+            }, 400);
+          }
+
+          const customer = await env.DB.prepare(`
+            SELECT id FROM customers WHERE id = ?
+          `).bind(customerId).first();
+
+          if (!customer) {
+            return json({
+              success: false,
+              message: "Customer not found."
+            }, 404);
+          }
+
+          const result = await env.DB.prepare(`
+            UPDATE projects
+            SET
+              customer_id = ?,
+              project_name = ?,
+              status = ?,
+              notes = ?
+            WHERE id = ?
+          `).bind(
+            customerId,
+            projectName,
+            status,
+            notes,
+            projectId
+          ).run();
+
+          if (!result.meta.changes) {
+            return json({
+              success: false,
+              message: "Project not found."
+            }, 404);
+          }
+
+          return json({
+            success: true,
+            message: "Project updated successfully."
+          });
+        }
+
+        // Delete a project
+        if (request.method === "DELETE") {
+          if (!sameOrigin(request)) {
+            return json({
+              success: false,
+              message: "Request not allowed."
+            }, 403);
+          }
+
+          const data = await request.json();
+          const projectId = Number(data.projectId);
+
+          if (
+            !Number.isInteger(projectId) ||
+            projectId < 1
+          ) {
+            return json({
+              success: false,
+              message: "Invalid project ID."
+            }, 400);
+          }
+
+          const result = await env.DB.prepare(`
+            DELETE FROM projects
+            WHERE id = ?
+          `).bind(projectId).run();
+
+          if (!result.meta.changes) {
+            return json({
+              success: false,
+              message: "Project not found."
+            }, 404);
+          }
+
+          return json({
+            success: true,
+            message: "Project deleted successfully."
+          });
+        }
+
         return json({
           success: false,
           message: "Method not allowed."
@@ -722,6 +841,7 @@ export default {
         }, 500);
       }
     }
+
 
     // Continue serving the public website
     return env.ASSETS.fetch(request);
