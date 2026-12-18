@@ -147,6 +147,18 @@ export default {
           message: "Method not allowed."
         }, 405);
       }
+            const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+
+      const { success } = await env.ENQUIRY_LIMITER.limit({
+        key: ip
+      });
+
+      if (!success) {
+        return json({
+          success: false,
+          message: "Too many enquiries. Please wait a minute before trying again."
+        }, 429);
+      }
 
       try {
         const data = await request.json();
