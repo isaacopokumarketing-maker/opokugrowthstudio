@@ -72,6 +72,7 @@ async function createSession(email, secret) {
 async function verifySession(request, secret) {
   try {
     if (!secret) return null;
+
     const cookie = request.headers.get("Cookie") || "";
     const match = cookie.match(/(?:^|;\s*)ogs_session=([^;]+)/);
 
@@ -81,6 +82,7 @@ async function verifySession(request, secret) {
     if (parts.length !== 2) return null;
 
     const key = await getSigningKey(secret);
+
     const valid = await crypto.subtle.verify(
       "HMAC",
       key,
@@ -94,11 +96,17 @@ async function verifySession(request, secret) {
       new TextDecoder().decode(base64UrlDecode(parts[0]))
     );
 
-    if (!payload.email || payload.exp < Math.floor(Date.now() / 1000)) {
+    if (
+      typeof payload.email !== "string" ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) ||
+      !Number.isInteger(payload.exp) ||
+      payload.exp <= Math.floor(Date.now() / 1000)
+    ) {
       return null;
     }
 
     return payload;
+
   } catch {
     return null;
   }
