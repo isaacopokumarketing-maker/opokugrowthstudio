@@ -227,7 +227,45 @@
         <p id="customer-message" class="admin-message"
           role="status"></p>
       </div>
+<div class="admin-card">
+  <h2>Project Management</h2>
 
+  <p>Create and track customer projects.</p>
+
+  <input
+    type="text"
+    id="project-name"
+    placeholder="Project name"
+    required
+  />
+
+  <select id="project-customer">
+    <option value="">Select customer</option>
+  </select>
+
+  <select id="project-status">
+    <option value="Planning">Planning</option>
+    <option value="In Progress">In Progress</option>
+    <option value="On Hold">On Hold</option>
+    <option value="Completed">Completed</option>
+  </select>
+
+  <textarea
+    id="project-notes"
+    placeholder="Project details or notes..."
+    rows="4"
+  ></textarea>
+
+  <button type="button" id="create-project">
+    Create Project
+  </button>
+
+  <p id="project-message" class="admin-message"
+    role="status"></p>
+
+  <h3>Customer Projects</h3>
+  <div id="project-list"></div>
+</div>
     </section>
     </section>
   </main>
@@ -243,6 +281,13 @@
     const customerList = document.getElementById("customer-list");
     const customerMessage = document.getElementById("customer-message");
     const customerSearch = document.getElementById("customer-search");
+    const projectName = document.getElementById("project-name");
+const projectCustomer = document.getElementById("project-customer");
+const projectStatus = document.getElementById("project-status");
+const projectNotes = document.getElementById("project-notes");
+const createProjectButton = document.getElementById("create-project");
+const projectMessage = document.getElementById("project-message");
+const projectList = document.getElementById("project-list");
     const allowedStatuses = [
       "New",
       "Contacted",
