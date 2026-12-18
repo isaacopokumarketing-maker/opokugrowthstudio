@@ -478,7 +478,127 @@ export default {
         }, 500);
       }
     }
+    // Protected customer notes and follow-ups
+    if (url.pathname === "/api/admin/customer-notes") {
+      const session = await verifySession(
+        request,
+        env.SESSION_SECRET || ""
+      );
 
+      if (!session) {
+        return json({
+          success: false,
+          message: "Please log in."
+        }, 401);
+      }
+
+      try {
+        if (request.method === "GET") {
+          const customerId = Number(
+            url.searchParams.get("customerId")
+          );
+
+          if (!Number.isInteger(customerId) || customerId < 1) {
+            return json({
+              success: false,
+              message: "Invalid customer ID."
+            }, 400);
+          }
+
+          const result = await env.DB.prepare(`
+            SELECT
+              id,
+              customer_id,
+              note,
+              follow_up_date,
+              created_at
+            FROM customer_notes
+            WHERE customer_id = ?
+            ORDER BY id DESC
+          `).bind(customerId).all();
+
+          return json({
+            success: true,
+            notes: result.results || []
+          });
+        }
+
+        if (request.method === "POST") {
+          if (!sameOrigin(request)) {
+            return json({
+              success: false,
+              message: "Request not allowed."
+            }, 403);
+          }
+
+          const data = await request.json();
+          const customerId = Number(data.customerId);
+          const note = String(data.note || "").trim();
+          const followUpDate = String(
+            data.followUpDate || ""
+          ).trim();
+
+          if (
+            !Number.isInteger(customerId) ||
+            customerId < 1 ||
+            !note ||
+            note.length > 5000
+          ) {
+            return json({
+              success: false,
+              message: "Please provide a valid customer and note."
+            }, 400);
+          }
+
+          const customer = await env.DB.prepare(`
+            SELECT id FROM customers WHERE id = ?
+          `).bind(customerId).first();
+
+          if (!customer) {
+            return json({
+              success: false,
+              message: "Customer not found."
+            }, 404);
+          }
+
+          if (followUpDate && !/^\d{4}-\d{2}-\d{2}$/.test(followUpDate)) {
+            return json({
+              success: false,
+              message: "Invalid follow-up date."
+            }, 400);
+          }
+
+          await env.DB.prepare(`
+            INSERT INTO customer_notes (
+              customer_id,
+              note,
+              follow_up_date
+            )
+            VALUES (?, ?, ?)
+          `).bind(
+            customerId,
+            note,
+            followUpDate || null
+          ).run();
+
+          return json({
+            success: true,
+            message: "Customer note saved successfully."
+          });
+        }
+
+        return json({
+          success: false,
+          message: "Method not allowed."
+        }, 405);
+
+      } catch {
+        return json({
+          success: false,
+          message: "Unable to process customer notes."
+        }, 500);
+      }
+    }
     // Continue serving the public website
     return env.ASSETS.fetch(request);
   }
