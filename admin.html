@@ -293,88 +293,114 @@
       </form>
     </section>
 
-    <section id="dashboard-section" class="hidden">
 
-      <div class="admin-card">
-        <div class="admin-toolbar">
-          <div>
-            <h1>CRM Dashboard</h1>
-            <p id="admin-welcome">Welcome back.</p>
-          </div>
+<section id="dashboard-section" class="hidden">
 
-          <button class="admin-button" id="logout-button" type="button">
-            Log Out
-          </button>
-        </div>
+  <!-- Dashboard Header -->
+  <div class="admin-card">
+    <div class="admin-toolbar">
+      <div>
+        <h1>CRM Dashboard</h1>
+        <p id="admin-welcome">Welcome back.</p>
       </div>
 
-      <div class="admin-card">
-        <h2>Customer Enquiries</h2>
-        <p id="enquiry-count">Loading enquiries...</p>
-        <div id="enquiry-list" aria-live="polite"></div>
-        <p id="dashboard-message" class="admin-message" role="status"></p>
-      </div>
-      </div>
+      <button class="admin-button" id="logout-button" type="button">
+        Log Out
+      </button>
+    </div>
+  </div>
 
-   
-<div class="admin-card">
-  <h2>Project Management</h2>
+  <!-- Customer Enquiries -->
+  <div class="admin-card">
+    <h2>Customer Enquiries</h2>
+    <p id="enquiry-count">Loading enquiries...</p>
+    <div id="enquiry-list" aria-live="polite"></div>
+    <p id="dashboard-message" class="admin-message" role="status"></p>
+  </div>
 
-  <p>Create and track customer projects.</p>
+  <!-- Customer Management -->
+  <div class="admin-card">
+    <h2>Customer Management</h2>
+    <p>View customer records, search customers, manage notes and plan follow-ups.</p>
 
-  <input
-    type="text"
-    id="project-name"
-    placeholder="Project name"
-    required
-  />
+    <p id="customer-count">Loading customers...</p>
 
-  <select id="project-customer">
-    <option value="">Select customer</option>
-  </select>
+    <input
+      type="search"
+      id="customer-search"
+      placeholder="Search by customer name, phone or business..."
+      aria-label="Search customers"
+    />
 
-  <select id="project-status">
-    <option value="Planning">Planning</option>
-    <option value="In Progress">In Progress</option>
-    <option value="On Hold">On Hold</option>
-    <option value="Completed">Completed</option>
-  </select>
+    <p id="customer-message" class="admin-message" role="status"></p>
 
-  <textarea
-    id="project-notes"
-    placeholder="Project details or notes..."
-    rows="4"
-  ></textarea>
+    <div id="customer-list" aria-live="polite"></div>
+  </div>
 
-  <button type="button" id="create-project">
-    Create Project
-  </button>
+  <!-- Project Management -->
+  <div class="admin-card">
+    <h2>Project Management</h2>
+    <p>Create and track customer projects.</p>
 
-  <p id="project-message" class="admin-message"
-    role="status"></p>
+    <label for="project-name">Project name</label>
+    <input
+      type="text"
+      id="project-name"
+      placeholder="Project name"
+      maxlength="200"
+      required
+    />
 
-  <h3>Customer Projects</h3>
+    <label for="project-customer">Select customer</label>
+    <select id="project-customer">
+      <option value="">Select customer</option>
+    </select>
 
-  <input
-    type="search"
-    id="project-search"
-    placeholder="Search by project or customer..."
-    aria-label="Search projects"
-  />
+    <label for="project-status">Project status</label>
+    <select id="project-status">
+      <option value="Planning">Planning</option>
+      <option value="In Progress">In Progress</option>
+      <option value="On Hold">On Hold</option>
+      <option value="Completed">Completed</option>
+    </select>
 
-  <select id="project-filter">
-    <option value="">All project statuses</option>
-    <option value="Planning">Planning</option>
-    <option value="In Progress">In Progress</option>
-    <option value="On Hold">On Hold</option>
-    <option value="Completed">Completed</option>
-  </select>
+    <label for="project-notes">Project details or notes</label>
+    <textarea
+      id="project-notes"
+      placeholder="Project details or notes..."
+      rows="4"
+    ></textarea>
 
-  <div id="project-list"></div>
-</div>
+    <button type="button" id="create-project">
+      Create Project
+    </button>
 
-    </section>
-    </section>
+    <p id="project-message" class="admin-message" role="status"></p>
+
+    <h3>Customer Projects</h3>
+
+    <label for="project-search">Search projects</label>
+    <input
+      type="search"
+      id="project-search"
+      placeholder="Search by project or customer..."
+      aria-label="Search projects"
+    />
+
+    <label for="project-filter">Filter by status</label>
+    <select id="project-filter">
+      <option value="">All project statuses</option>
+      <option value="Planning">Planning</option>
+      <option value="In Progress">In Progress</option>
+      <option value="On Hold">On Hold</option>
+      <option value="Completed">Completed</option>
+    </select>
+
+    <div id="project-list"></div>
+  </div>
+
+</section>
+
   </main>
 
   <script>
