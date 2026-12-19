@@ -2377,3 +2377,29 @@ button:focus-visible {
     gap: 18px;
   }
 }
+/* CONTACT PAGE — GOLD BRAND ACCENTS */
+
+.contact-page .section-tag {
+  color: var(--accent-gold);
+}
+
+.contact-page .contact-icon {
+  color: var(--accent-gold);
+}
+
+.contact-page .contact-note {
+  border-top: 2px solid var(--accent-gold);
+}
+
+.contact-page .contact-form-wrapper {
+  border-top: 2px solid var(--accent-green);
+}
+
+.contact-page .contact-information h2,
+.contact-page .contact-form-heading h2 {
+  color: var(--text-white);
+}
+
+.contact-page #contact-form label {
+  color: var(--accent-gold);
+}
