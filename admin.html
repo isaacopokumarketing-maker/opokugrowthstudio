@@ -1474,7 +1474,7 @@ createProjectButton.addEventListener("click", async () => {
         }
 
         loginForm.reset();
-        showDashboard(email);
+        await checkSession();
 
       } catch {
         loginMessage.textContent =
