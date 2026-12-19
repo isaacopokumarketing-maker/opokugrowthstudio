@@ -223,3 +223,85 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 });
+  // 6. PORTFOLIO WEBSITE PREVIEW
+  const previewModal = document.querySelector("#preview-modal");
+  const previewFrame = document.querySelector("#preview-frame");
+  const previewTitle = document.querySelector("#preview-title");
+  const previewClose = document.querySelector("#preview-close");
+  const previewFullLink = document.querySelector("#preview-full-link");
+
+  if (
+    previewModal &&
+    previewFrame &&
+    previewTitle &&
+    previewClose &&
+    previewFullLink
+  ) {
+    let previousFocus = null;
+
+    const openPreview = card => {
+      const previewPage = card.dataset.preview;
+      const title = card.dataset.previewTitle;
+
+      if (!previewPage || !title) return;
+
+      previousFocus = document.activeElement;
+
+      previewTitle.textContent = title;
+      previewFrame.src = previewPage;
+      previewFullLink.href = previewPage;
+
+      previewModal.classList.add("active");
+      previewModal.setAttribute("aria-hidden", "false");
+
+      document.body.style.overflow = "hidden";
+      previewClose.focus();
+    };
+
+    const closePreview = () => {
+      previewModal.classList.remove("active");
+      previewModal.setAttribute("aria-hidden", "true");
+
+      previewFrame.src = "about:blank";
+      document.body.style.overflow = "";
+
+      if (previousFocus) {
+        previousFocus.focus();
+      }
+    };
+
+    document.querySelectorAll(".concept-card[data-preview]").forEach(card => {
+      card.addEventListener("click", event => {
+        if (event.target.closest("a, button")) return;
+
+        openPreview(card);
+      });
+
+      card.addEventListener("keydown", event => {
+        if (event.target !== card) return;
+
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openPreview(card);
+        }
+      });
+    });
+
+    previewClose.addEventListener("click", closePreview);
+
+    previewModal.addEventListener("click", event => {
+      if (event.target === previewModal) {
+        closePreview();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (
+        event.key === "Escape" &&
+        previewModal.classList.contains("active")
+      ) {
+        closePreview();
+      }
+    });
+  }
+});
