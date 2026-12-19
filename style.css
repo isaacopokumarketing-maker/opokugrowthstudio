@@ -2060,3 +2060,98 @@ button:focus-visible {
   }
 
 }
+/* =========================================
+   SERVICES PAGE — PREMIUM LAUNCH PACKAGES
+========================================= */
+
+.services-page .packages-section {
+  background: #131E2F;
+}
+
+.services-page .packages-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+.services-page .package-card {
+  display: flex;
+  flex-direction: column;
+  padding: 27px 23px;
+  background: linear-gradient(
+    145deg,
+    #1A2436,
+    #111B2B
+  );
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-large);
+  transition: transform var(--transition),
+              border-color var(--transition);
+}
+
+.services-page .package-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.services-page .package-label {
+  align-self: flex-start;
+  margin-bottom: 17px;
+  padding: 6px 10px;
+  color: var(--accent-gold);
+  background: rgba(245, 158, 11, 0.08);
+  border-radius: 5px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.services-page .package-card h3 {
+  margin-bottom: 13px;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.services-page .package-card > p {
+  margin-bottom: 23px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.services-page .package-card h4 {
+  margin-bottom: 15px;
+  color: var(--accent-gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.5px;
+}
+
+.services-page .package-card .service-feature-list {
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.services-page .package-card .service-feature-list li {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.services-page .package-card .btn {
+  width: 100%;
+  margin-top: auto;
+  font-size: 0.8rem;
+}
+
+@media (min-width: 600px) {
+  .services-page .packages-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .services-page .packages-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+  }
+}
