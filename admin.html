@@ -1479,7 +1479,66 @@ createProjectButton.addEventListener("click", async () => {
         loginButton.textContent = "Sign In";
       }
     });
+async function editEnquiry(enquiry) {
+  const service = prompt(
+    "Edit service:",
+    enquiry.service || ""
+  );
 
+  if (service === null) return;
+
+  const trimmedService = service.trim();
+
+  if (!trimmedService || trimmedService.length > 150) {
+    dashboardMessage.textContent =
+      "Service is required and must be 150 characters or fewer.";
+    return;
+  }
+
+  const projectDetails = prompt(
+    "Edit project details:",
+    enquiry.project_details || ""
+  );
+
+  if (projectDetails === null) return;
+
+  if (projectDetails.length > 5000) {
+    dashboardMessage.textContent =
+      "Project details must be 5000 characters or fewer.";
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/admin/enquiries/edit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        enquiryId: enquiry.enquiry_id,
+        service: trimmedService,
+        projectDetails: projectDetails.trim()
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.message || "Unable to edit enquiry."
+      );
+    }
+
+    dashboardMessage.textContent =
+      result.message || "Enquiry updated successfully.";
+
+    await loadEnquiries();
+
+  } catch (error) {
+    dashboardMessage.textContent =
+      error.message || "Unable to edit enquiry.";
+  }
+}
     async function updateEnquiryStatus(
       enquiryId, newStatus, button, badge
     ) {
@@ -1625,9 +1684,18 @@ createProjectButton.addEventListener("click", async () => {
               status
             );
           });
+                    const editButton = document.createElement("button");
+          editButton.type = "button";
+          editButton.className = "admin-button";
+          editButton.textContent = "Edit Enquiry";
+
+          editButton.addEventListener("click", () => {
+            editEnquiry(enquiry);
+          });
 
           controls.appendChild(select);
           controls.appendChild(updateButton);
+                    controls.appendChild(editButton);
           card.appendChild(controls);
 
           enquiryList.appendChild(card);
