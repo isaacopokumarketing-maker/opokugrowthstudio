@@ -1539,6 +1539,47 @@ async function editEnquiry(enquiry) {
       error.message || "Unable to edit enquiry.";
   }
 }
+    async function deleteEnquiry(enquiry, button) {
+  const confirmed = confirm(
+    "Are you sure you want to delete this enquiry? The customer record will remain."
+  );
+
+  if (!confirmed) return;
+
+  button.disabled = true;
+  button.textContent = "Deleting...";
+
+  try {
+    const response = await fetch("/api/admin/enquiries/delete", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        enquiryId: enquiry.enquiry_id
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.message || "Unable to delete enquiry."
+      );
+    }
+
+    dashboardMessage.textContent =
+      result.message || "Enquiry deleted successfully.";
+
+    await loadEnquiries();
+
+  } catch (error) {
+    dashboardMessage.textContent =
+      error.message || "Unable to delete enquiry.";
+    button.disabled = false;
+    button.textContent = "Delete Enquiry";
+  }
+}
     async function updateEnquiryStatus(
       enquiryId, newStatus, button, badge
     ) {
@@ -1693,11 +1734,21 @@ async function editEnquiry(enquiry) {
             editEnquiry(enquiry);
           });
 
-          controls.appendChild(select);
+                  controls.appendChild(select);
           controls.appendChild(updateButton);
-                    controls.appendChild(editButton);
-          card.appendChild(controls);
+          controls.appendChild(editButton);
 
+          const deleteButton = document.createElement("button");
+          deleteButton.type = "button";
+          deleteButton.className = "admin-button";
+          deleteButton.textContent = "Delete Enquiry";
+
+          deleteButton.addEventListener("click", () => {
+            deleteEnquiry(enquiry, deleteButton);
+          });
+
+          controls.appendChild(deleteButton);
+          card.appendChild(controls);
           enquiryList.appendChild(card);
         });
 
