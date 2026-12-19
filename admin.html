@@ -1762,19 +1762,26 @@ async function editEnquiry(enquiry) {
           error.message || "Unable to load enquiries.";
       }
     }
+document.getElementById("logout-button").addEventListener(
+  "click", async () => {
+    try {
+      const response = await fetch("/api/admin/logout", {
+        method: "POST"
+      });
 
-    document.getElementById("logout-button").addEventListener(
-      "click", async () => {
-        try {
-          await fetch("/api/admin/logout", {
-            method: "POST"
-          });
-        } finally {
-          showLogin();
-          loginMessage.textContent = "You have been logged out.";
-        }
+      if (!response.ok) {
+        throw new Error("Logout failed. Please try again.");
       }
-    );
+
+      showLogin();
+      loginMessage.textContent = "You have been logged out.";
+
+    } catch {
+      loginMessage.textContent =
+        "Unable to log out. Please try again.";
+    }
+  }
+);
 
     checkSession();
   </script>
