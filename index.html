@@ -330,7 +330,7 @@ and digital solutions tailored to different industries.
 
         <div class="concepts-grid">
 
-          <article class="concept-card">
+          <article class="concept-card" data-preview="demo-clinic.html" data-preview-title="GraceCare Medical & Dental Clinic" tabindex="0">
 
             <div class="concept-image">
               <img
@@ -356,7 +356,7 @@ and digital solutions tailored to different industries.
           </article>
 
 
-          <article class="concept-card">
+          <article class="concept-card" data-preview="demo-school.html" data-preview-title="Starlight Heights Academy" tabindex="0">
 
             <div class="concept-image">
               <img
@@ -382,7 +382,7 @@ and digital solutions tailored to different industries.
           </article>
 
 
-          <article class="concept-card">
+          <article class="concept-card" data-preview="demo-salon.html" data-preview-title="Crown & Glow Luxury Salon" tabindex="0">
 
             <div class="concept-image">
               <img
@@ -406,7 +406,7 @@ and digital solutions tailored to different industries.
             </div>
 
           </article>
-          <article class="concept-card">
+          <article class="concept-card" data-preview="demo-church.html" data-preview-title="Grace Temple International Church" tabindex="0">
 
             <div class="concept-image">
               <img
@@ -430,7 +430,7 @@ and digital solutions tailored to different industries.
             </div>
 
           </article>
-          <article class="concept-card">
+          <article class="concept-card" data-preview="demo-real-estate.html" data-preview-title="Havenstone Properties" tabindex="0">     
 
             <div class="concept-image">
               <img
@@ -680,7 +680,46 @@ your next project.
     </section>
 
   </main>
+<!-- PORTFOLIO PREVIEW MODAL -->
+<div class="preview-modal" id="preview-modal" aria-hidden="true">
 
+  <div class="preview-modal-content" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+
+    <div class="preview-modal-header">
+
+      <h2 id="preview-title">Website Preview</h2>
+
+      <div class="preview-modal-actions">
+
+        <a
+          href="#"
+          id="preview-full-link"
+          target="_blank"
+          rel="noopener noreferrer">
+          Open Full Website ↗
+        </a>
+
+        <button
+          type="button"
+          class="preview-close"
+          id="preview-close"
+          aria-label="Close preview">
+          &times;
+        </button>
+
+      </div>
+
+    </div>
+
+    <iframe
+      id="preview-frame"
+      src="about:blank"
+      title="Website concept preview">
+    </iframe>
+
+  </div>
+
+</div>
 
   <!-- FOOTER -->
   <footer class="site-footer">
