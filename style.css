@@ -370,11 +370,22 @@ p {
   align-items: center;
   gap: 55px;
 }
+/* SERVICES PAGE HERO */
 
+.services-page .hero-content {
+  max-width: 760px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
 .hero-content {
   max-width: 680px;
 }
-
+.services-page .hero-content h1 {
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  letter-spacing: -2px;
+  line-height: 1.12;
+  margin-bottom: 24px;
+}
 .hero-content h1 {
   font-size: clamp(2.35rem, 8vw, 3.5rem);
   letter-spacing: -1.8px;
@@ -385,7 +396,13 @@ p {
 .section-heading h2 span {
   color: var(--accent-green);
 }
-
+.services-page .hero-description {
+  max-width: 650px;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--text-gray);
+  margin-bottom: 34px;
+}
 .hero-description {
   max-width: 600px;
   color: var(--text-gray);
@@ -399,6 +416,10 @@ p {
   flex-direction: column;
   align-items: stretch;
   gap: 13px;
+}
+.services-page .hero-actions {
+  max-width: 520px;
+  gap: 16px;
 }
 
 .hero-trust {
@@ -1199,7 +1220,15 @@ button:focus-visible {
   .hero-content h1 {
     font-size: clamp(3rem, 4.2vw, 4.2rem);
   }
+  .services-page .hero-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
 
+  .services-page .hero-actions .btn {
+    width: auto;
+  }
   .hero-visual-card {
     padding: 35px;
   }
