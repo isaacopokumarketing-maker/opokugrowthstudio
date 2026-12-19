@@ -520,12 +520,23 @@ p {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin-top: 22px;
-  padding: 12px 20px;
+  padding: 13px 20px;
   border-radius: 8px;
+  background: var(--accent-green);
+  color: var(--bg-primary);
+  border: 1px solid var(--accent-green);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.2);
   font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.visual-cta:hover {
+  background: #34D399;
+  border-color: #34D399;
+  box-shadow: 0 9px 26px rgba(16, 185, 129, 0.3);
+  transform: translateY(-2px);
 }
 
 .visual-cta svg {
