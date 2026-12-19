@@ -222,7 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-});
+
   // 6. PORTFOLIO WEBSITE PREVIEW
   const previewModal = document.querySelector("#preview-modal");
   const previewFrame = document.querySelector("#preview-frame");
