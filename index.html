@@ -258,53 +258,75 @@ business objectives, customer expectations and growth ambitions.
           </p>
         </div>
 
-        <div class="industries-grid">
+    
+<div class="industries-grid">
 
-          <div class="industry-card">
-            <span class="industry-number">01</span>
-            <h3>Clinics</h3>
-            <p>Appointment enquiries, service information and patient trust.</p>
-          </div>
+  <div class="industry-card" role="button" tabindex="0"
+       data-info-title="Digital Solutions for Clinics"
+       data-info-challenge="Clinics need to communicate their services clearly, build patient confidence and make it easier for people to request appointments."
+       data-info-solution="We can create professional clinic websites with service information, appointment enquiry forms, contact details, location information and search engine optimisation.">
+    <span class="industry-number">01</span>
+    <h3>Clinics</h3>
+    <p>Appointment enquiries, service information and patient trust.</p>
+  </div>
 
-          <div class="industry-card">
-            <span class="industry-number">02</span>
-            <h3>Schools</h3>
-            <p>Admissions information, school programmes and parent enquiries.</p>
-          </div>
+  <div class="industry-card" role="button" tabindex="0"
+       data-info-title="Digital Solutions for Schools"
+       data-info-challenge="Parents and students need easy access to admission information, programmes, school activities and important announcements."
+       data-info-solution="We can build school websites featuring admission information, academic programmes, enquiry forms, announcements and mobile-friendly layouts.">
+    <span class="industry-number">02</span>
+    <h3>Schools</h3>
+    <p>Admissions information, school programmes and parent enquiries.</p>
+  </div>
 
-          <div class="industry-card">
-            <span class="industry-number">03</span>
-            <h3>Churches</h3>
-            <p>Church information, service schedules and community updates.</p>
-          </div>
+  <div class="industry-card" role="button" tabindex="0"
+       data-info-title="Digital Solutions for Churches"
+       data-info-challenge="Churches need an accessible way to share service schedules, ministry information, events and community updates."
+       data-info-solution="We can develop church websites with service schedules, ministry pages, event information, contact details and online enquiry options.">
+    <span class="industry-number">03</span>
+    <h3>Churches</h3>
+    <p>Church information, service schedules and community updates.</p>
+  </div>
 
-          <div class="industry-card">
-            <span class="industry-number">04</span>
-            <h3>Restaurants</h3>
-            <p>Menus, location details, reservations and customer enquiries.</p>
-          </div>
+  <div class="industry-card" role="button" tabindex="0"
+       data-info-title="Digital Solutions for Restaurants"
+       data-info-challenge="Customers want to view menus, find restaurant locations, understand available services and make enquiries easily."
+       data-info-solution="We can create restaurant websites with digital menus, location details, reservation enquiry options, attractive food displays and clear contact information.">
+    <span class="industry-number">04</span>
+    <h3>Restaurants</h3>
+    <p>Menus, location details, reservations and customer enquiries.</p>
+  </div>
 
-          <div class="industry-card">
-            <span class="industry-number">05</span>
-            <h3>Salons</h3>
-            <p>Service menus, pricing, appointment requests and bookings.</p>
-          </div>
+  <div class="industry-card" role="button" tabindex="0"
+       data-info-title="Digital Solutions for Salons"
+       data-info-challenge="Potential customers need to understand available services, compare prices and know how to request appointments."
+       data-info-solution="We can build salon websites with service menus, pricing information, photo galleries, appointment enquiry options and WhatsApp contact links.">
+    <span class="industry-number">05</span>
+    <h3>Salons</h3>
+    <p>Service menus, pricing, appointment requests and bookings.</p>
+  </div>
 
-          <div class="industry-card">
-            <span class="industry-number">06</span>
-            <h3>Growing Businesses</h3>
-            <p>Professional websites and digital tools that support business goals.</p>
-          </div>
+  <div class="industry-card" role="button" tabindex="0"
+       data-info-title="Digital Solutions for Growing Businesses"
+       data-info-challenge="Growing businesses need a professional online presence to explain their services, build credibility and attract potential customers."
+       data-info-solution="We can develop business websites, improve online visibility through SEO and support customer acquisition with digital marketing strategies.">
+    <span class="industry-number">06</span>
+    <h3>Growing Businesses</h3>
+    <p>Professional websites and digital tools that support business goals.</p>
+  </div>
 
-          <div class="industry-card">
-            <span class="industry-number">07</span>
-            <h3>Real Estate</h3>
-            <p>Property listings, search options, property details and buyer enquiries.</p>
-          </div>
+  <div class="industry-card" role="button" tabindex="0"
+       data-info-title="Digital Solutions for Real Estate"
+       data-info-challenge="Property businesses need to present listings clearly, share property details and make it easy for buyers to enquire."
+       data-info-solution="We can create real estate websites with property listings, search features, property details, image galleries and buyer enquiry options.">
+    <span class="industry-number">07</span>
+    <h3>Real Estate</h3>
+    <p>Property listings, search options, property details and buyer enquiries.</p>
+  </div>
 
-        </div>
-      </div>
-    </section>
+</div>
+</div>
+</section>
 
     <!-- STUDIO SAMPLE CONCEPTS -->
     <section class="section concepts-section" id="concepts">
@@ -680,6 +702,44 @@ your next project.
     </section>
 
   </main>
+    
+<!-- INDUSTRY INFORMATION MODAL -->
+<div class="industry-modal" id="industry-modal" aria-hidden="true">
+
+  <div class="industry-modal-content"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="industry-modal-title">
+
+    <button type="button"
+            class="industry-modal-close"
+            id="industry-modal-close"
+            aria-label="Close information">
+      &times;
+    </button>
+
+    <span class="industry-modal-label">OUR INDUSTRY SOLUTIONS</span>
+
+    <h2 id="industry-modal-title">Digital Solutions</h2>
+
+    <div class="industry-modal-section">
+      <h3>The Challenge</h3>
+      <p id="industry-modal-challenge"></p>
+    </div>
+
+    <div class="industry-modal-section">
+      <h3>How We Can Help</h3>
+      <p id="industry-modal-solution"></p>
+    </div>
+
+    <a href="#contact" class="industry-modal-cta">
+      Discuss Your Project
+    </a>
+
+  </div>
+
+</div>
+
 <!-- PORTFOLIO PREVIEW MODAL -->
 <div class="preview-modal" id="preview-modal" aria-hidden="true">
 
