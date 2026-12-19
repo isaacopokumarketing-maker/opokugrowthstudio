@@ -2169,5 +2169,40 @@ button:focus-visible {
   line-height: 1.8;
   text-align: center;
 }
+/* =========================================
+   PREMIUM SCROLL REVEAL ANIMATIONS
+========================================= */
 
+.service-card,
+.industry-card,
+.concept-card,
+.process-card {
+  opacity: 0;
+  transform: translateY(25px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.service-card.visible,
+.industry-card.visible,
+.concept-card.visible,
+.process-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ACCESSIBILITY — REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .industry-card,
+  .concept-card,
+  .process-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 
