@@ -1020,6 +1020,8 @@ p {
   font-size: clamp(1.8rem, 6vw, 2.5rem);
   letter-spacing: -1px;
   margin-bottom: 17px;
+   line-height: 1.25;
+word-spacing: normal;
 }
 
 .quick-cta-content p {
