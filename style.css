@@ -515,6 +515,13 @@ p {
   font-size: 0.68rem;
   font-weight: 600;
 }
+.visual-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
 .visual-cta {
   display: inline-flex;
   align-items: center;
