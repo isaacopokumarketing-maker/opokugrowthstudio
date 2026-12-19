@@ -478,6 +478,10 @@ p {
   padding: 34px 0;
 }
 
+.visual-cta-actions {
+  margin-top: 38px;
+}
+
 .visual-label {
   display: inline-block;
   color: var(--accent-gold);
@@ -520,7 +524,7 @@ p {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin-top: 30px;
+  margin-top: 42px;
 }
 .visual-cta {
   display: inline-flex;
