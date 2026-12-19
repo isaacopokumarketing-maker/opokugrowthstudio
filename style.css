@@ -2047,3 +2047,16 @@ button:focus-visible {
 .services-page .detail-service-content .text-link {
   font-size: 0.88rem;
 }
+@media (min-width: 900px) {
+
+  .services-page .detail-service-card {
+    grid-template-columns: 100px 1fr;
+    gap: 35px;
+    padding: 42px;
+  }
+
+  .services-page .detail-service-number {
+    font-size: 3.5rem;
+  }
+
+}
