@@ -594,7 +594,80 @@ export default {
         }, 500);
       }
     }
+    // Delete an existing enquiry
+    if (url.pathname === "/api/admin/enquiries/delete") {
+      if (request.method !== "POST") {
+        return json({
+          success: false,
+          message: "Method not allowed."
+        }, 405);
+      }
 
+      if (!sameOrigin(request)) {
+        return json({
+          success: false,
+          message: "Request not allowed."
+        }, 403);
+      }
+
+      const session = await verifySession(
+        request,
+        env.SESSION_SECRET || ""
+      );
+
+      if (!session) {
+        return json({
+          success: false,
+          message: "Please log in."
+        }, 401);
+      }
+
+      try {
+        const parsed = await readJson(request, 1024);
+
+        if (!parsed.success) {
+          return json({
+            success: false,
+            message: "Invalid request data."
+          }, parsed.status);
+        }
+
+        const enquiryId = Number(parsed.data.enquiryId);
+
+        if (
+          !Number.isInteger(enquiryId) ||
+          enquiryId < 1
+        ) {
+          return json({
+            success: false,
+            message: "Invalid enquiry ID."
+          }, 400);
+        }
+
+        const result = await env.DB.prepare(`
+          DELETE FROM enquiries
+          WHERE id = ?
+        `).bind(enquiryId).run();
+
+        if (!result.meta.changes) {
+          return json({
+            success: false,
+            message: "Enquiry not found."
+          }, 404);
+        }
+
+        return json({
+          success: true,
+          message: "Enquiry deleted successfully."
+        });
+
+      } catch {
+        return json({
+          success: false,
+          message: "Unable to delete enquiry."
+        }, 500);
+      }
+    }
     // Update enquiry status
     if (url.pathname === "/api/admin/enquiries/status") {
       if (request.method !== "POST") {
