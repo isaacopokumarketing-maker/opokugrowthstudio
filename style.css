@@ -354,7 +354,7 @@ p {
 .hero-section {
   position: relative;
   overflow: hidden;
-  padding: 85px 0 95px;
+  padding: 70px 0 65px;
   background:
     radial-gradient(
       circle at 85% 25%,
@@ -515,7 +515,27 @@ p {
   font-size: 0.68rem;
   font-weight: 600;
 }
+.visual-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
 
+.visual-cta svg {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.visual-cta:hover svg {
+  transform: translateX(4px);
+}
 .visual-bottom {
   display: flex;
   justify-content: space-between;
@@ -527,10 +547,21 @@ p {
 }
 
 .visual-arrow {
-  color: var(--accent-green);
-  font-size: 1.5rem;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-gold);
+  transition: transform 0.3s ease, color 0.3s ease;
 }
+
+.hero-visual-card:hover .visual-arrow {
+  color: var(--accent-green);
+  transform: translate(3px, -3px);
+}
+  
+  
+  
+
 
 
 /* 6. SECTION HEADINGS */
@@ -560,7 +591,10 @@ p {
 
 .services-section {
   background: #131E2F;
+  padding-top: 55px;
 }
+  
+
 
 .services-grid {
   display: grid;
@@ -631,7 +665,7 @@ p {
 }
 
 .section-bottom-link {
-  margin-top: 35px;
+  margin-top: 20px;
   text-align: center;
 }
 
@@ -919,7 +953,7 @@ p {
 /* 12. QUICK CTA SECTION */
 
 .quick-cta-section {
-  padding: 75px 0;
+  padding: 55px 0;
   background:
     radial-gradient(
       circle at 90% 50%,
