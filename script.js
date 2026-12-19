@@ -304,4 +304,75 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+    // 7. INDUSTRY INFORMATION POPUP
+  const industryModal = document.querySelector("#industry-modal");
+  const industryModalTitle = document.querySelector("#industry-modal-title");
+  const industryModalChallenge = document.querySelector("#industry-modal-challenge");
+  const industryModalSolution = document.querySelector("#industry-modal-solution");
+  const industryModalClose = document.querySelector("#industry-modal-close");
+
+  if (
+    industryModal &&
+    industryModalTitle &&
+    industryModalChallenge &&
+    industryModalSolution &&
+    industryModalClose
+  ) {
+    let previousIndustryFocus = null;
+
+    const openIndustryModal = card => {
+      previousIndustryFocus = document.activeElement;
+
+      industryModalTitle.textContent = card.dataset.infoTitle || "Digital Solutions";
+      industryModalChallenge.textContent = card.dataset.infoChallenge || "";
+      industryModalSolution.textContent = card.dataset.infoSolution || "";
+
+      industryModal.classList.add("active");
+      industryModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      industryModalClose.focus();
+    };
+
+    const closeIndustryModal = () => {
+      industryModal.classList.remove("active");
+      industryModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+
+      if (previousIndustryFocus) {
+        previousIndustryFocus.focus();
+      }
+    };
+
+    document.querySelectorAll(".industry-card[data-info-title]").forEach(card => {
+      card.addEventListener("click", () => {
+        openIndustryModal(card);
+      });
+
+      card.addEventListener("keydown", event => {
+        if (event.target !== card) return;
+
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openIndustryModal(card);
+        }
+      });
+    });
+
+    industryModalClose.addEventListener("click", closeIndustryModal);
+
+    industryModal.addEventListener("click", event => {
+      if (event.target === industryModal) {
+        closeIndustryModal();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (
+        event.key === "Escape" &&
+        industryModal.classList.contains("active")
+      ) {
+        closeIndustryModal();
+      }
+    });
+  }
 });
