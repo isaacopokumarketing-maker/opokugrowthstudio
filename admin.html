@@ -486,10 +486,15 @@ async function loadCustomers() {
 
       const filteredCustomers = customers.filter(customer => {
         const searchableText = [
-          customer.full_name,
-          customer.phone,
-          customer.business_type
-        ].join(" ").toLowerCase();
+  customer.full_name,
+  customer.phone,
+  customer.email,
+  customer.business_type
+].join(" ").toLowerCase();
+          
+          
+          
+        
 
         return searchableText.includes(query);
       });
