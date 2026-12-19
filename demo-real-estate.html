@@ -1,0 +1,1267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore quality houses, apartments and commercial properties for sale and rent with Havenstone Properties. Find your next property in Ghana.">
+
+    <meta name="theme-color" content="#101C2C">
+
+    <title>Havenstone Properties | Find Your Place</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101C2C;
+            --navy-light: #1C2D42;
+            --gold: #C9A66B;
+            --gold-light: #E4CCA2;
+            --white: #FFFFFF;
+            --cream: #F7F6F2;
+            --text: #273344;
+            --muted: #77808C;
+            --border: #E8E7E2;
+            --heading: 'Playfair Display', serif;
+            --body: 'DM Sans', sans-serif;
+            --shadow: 0 12px 35px rgba(16, 28, 44, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            color: var(--text);
+            background: var(--white);
+            font-family: var(--body);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .container {
+            width: min(1160px, 90%);
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            max-width: 680px;
+            margin: 0 auto 42px;
+            text-align: center;
+        }
+
+        .section-tag {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: #A77F43;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 12px;
+            color: var(--navy);
+            font-family: var(--heading);
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            line-height: 1.25;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* DEMO BANNER */
+
+        .demo-banner {
+            padding: 9px 12px;
+            color: var(--white);
+            background: var(--navy);
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .demo-banner a {
+            margin-left: 8px;
+            color: var(--gold-light);
+            text-decoration: underline;
+        }
+
+        /* HEADER */
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-height: 82px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--navy);
+            font-family: var(--heading);
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 43px;
+            height: 43px;
+            color: var(--navy);
+            background: var(--gold);
+            border-radius: 4px;
+            font-size: 1.35rem;
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 27px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #A77F43;
+        }
+
+        .header-contact {
+            display: none;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 49px;
+            padding: 12px 22px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-gold {
+            color: var(--navy);
+            background: var(--gold);
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+        }
+
+        .btn-outline {
+            color: var(--white);
+            background: transparent;
+            border-color: rgba(255,255,255,0.7);
+        }
+
+        .btn-dark {
+            color: var(--white);
+            background: var(--navy);
+        }
+
+        /* HERO */
+
+        .hero {
+            display: flex;
+            align-items: center;
+            min-height: 650px;
+            padding: 90px 0;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(8, 19, 33, 0.92),
+                    rgba(8, 19, 33, 0.65),
+                    rgba(8, 19, 33, 0.12)
+                ),
+                url("real-estate-hero.jpg") center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 690px;
+            color: var(--white);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 13px;
+            color: var(--gold-light);
+            background: rgba(201, 166, 107, 0.15);
+            border: 1px solid rgba(201, 166, 107, 0.5);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.7px;
+        }
+
+        .hero h1 {
+            margin-bottom: 20px;
+            font-family: var(--heading);
+            font-size: clamp(2.6rem, 7vw, 4.6rem);
+            line-height: 1.12;
+        }
+
+        .hero h1 span {
+            color: var(--gold-light);
+        }
+
+        .hero p {
+            max-width: 550px;
+            margin-bottom: 30px;
+            color: #E1E5EA;
+            font-size: 0.95rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        /* PROPERTY SEARCH */
+
+        .search-section {
+            position: relative;
+            z-index: 2;
+            margin-top: -45px;
+        }
+
+        .search-box {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            padding: 25px;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-field label {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--navy);
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .search-field input,
+        .search-field select {
+            width: 100%;
+            min-height: 47px;
+            padding: 10px 12px;
+            color: var(--text);
+            background: #FAFAF8;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            outline-color: var(--gold);
+            font-size: 0.82rem;
+        }
+
+        .search-box .btn {
+            width: 100%;
+            align-self: end;
+        }
+
+        /* PROPERTY LISTINGS */
+
+        .properties-section {
+            background: var(--cream);
+        }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .property-card {
+            overflow: hidden;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            box-shadow: var(--shadow);
+            transition: transform 0.25s ease;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .property-image {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .property-image img {
+            height: 100%;
+            transition: transform 0.4s ease;
+        }
+
+        .property-card:hover .property-image img {
+            transform: scale(1.04);
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 7px 12px;
+            color: var(--navy);
+            background: var(--gold-light);
+            border-radius: 3px;
+            font-size: 0.69rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .property-content {
+            padding: 21px;
+        }
+
+        .property-price {
+            margin-bottom: 7px;
+            color: #A77F43;
+            font-size: 1.12rem;
+            font-weight: 800;
+        }
+
+        .property-content h3 {
+            margin-bottom: 8px;
+            color: var(--navy);
+            font-family: var(--heading);
+            font-size: 1.2rem;
+        }
+
+        .property-location {
+            margin-bottom: 17px;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        .property-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 15px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.75rem;
+        }
+
+        .property-link {
+            display: block;
+            margin-top: 16px;
+            color: #98703A;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        .property-link:hover {
+            color: var(--navy);
+        }
+
+        .no-results {
+            display: none;
+            padding: 30px;
+            color: var(--muted);
+            background: var(--white);
+            text-align: center;
+        }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 38px;
+            align-items: center;
+        }
+
+        .about-image {
+            height: 350px;
+            overflow: hidden;
+            border-radius: 7px;
+        }
+
+        .about-image img {
+            height: 100%;
+        }
+
+        .about-content h2 {
+            margin-bottom: 18px;
+            color: var(--navy);
+            font-family: var(--heading);
+            font-size: clamp(2rem, 5vw, 2.7rem);
+            line-height: 1.25;
+        }
+
+        .about-content p {
+            margin-bottom: 18px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* SERVICES */
+
+        .services-section {
+            background: var(--navy);
+        }
+
+        .services-section .section-heading h2 {
+            color: var(--white);
+        }
+
+        .services-section .section-heading p {
+            color: #C5CED8;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .service-card {
+            padding: 28px 23px;
+            color: var(--white);
+            background: var(--navy-light);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+        }
+
+        .service-icon {
+            margin-bottom: 17px;
+            color: var(--gold);
+            font-size: 1.8rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+            font-family: var(--heading);
+            font-size: 1.15rem;
+        }
+
+        .service-card p {
+            color: #C5CED8;
+            font-size: 0.83rem;
+        }
+
+        /* CONTACT */
+
+        .contact-section {
+            background: var(--cream);
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .contact-content h2 {
+            margin-bottom: 15px;
+            color: var(--navy);
+            font-family: var(--heading);
+            font-size: clamp(2rem, 5vw, 2.7rem);
+        }
+
+        .contact-content p {
+            margin-bottom: 25px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* FOOTER */
+
+        .site-footer {
+            padding: 55px 0 20px;
+            color: var(--white);
+            background: #0A1421;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            padding-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 13px;
+            color: var(--gold);
+            font-family: var(--heading);
+            font-size: 1.1rem;
+        }
+
+        .footer-column p,
+        .footer-column a {
+            color: #C2CBD5;
+            font-size: 0.82rem;
+        }
+
+        .footer-column a {
+            display: block;
+            width: fit-content;
+            margin-bottom: 9px;
+        }
+
+        .footer-column a:hover {
+            color: var(--gold-light);
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            color: #C2CBD5;
+            font-size: 0.75rem;
+            text-align: center;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (min-width: 650px) {
+            .nav-links {
+                display: flex;
+            }
+
+            .header-contact {
+                display: inline-flex;
+            }
+
+            .search-box {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .property-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1.4fr 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 950px) {
+            .search-box {
+                grid-template-columns: 1.3fr 1fr 1fr 1fr auto;
+                align-items: end;
+            }
+
+            .search-box .btn {
+                width: auto;
+            }
+
+            .property-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 420px) {
+            .hero {
+                min-height: 570px;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- DEMO BANNER -->
+    <div class="demo-banner">
+        Illustrative Property Website Demo by Opoku Digital Growth Studio
+        <a href="index.html">Back to Studio</a>
+    </div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="#" class="brand">
+                <span class="brand-mark">H</span>
+                <span>HAVENSTONE<br>PROPERTIES</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#home">Home</a>
+                <a href="#properties">Properties</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+            </nav>
+
+            <a href="#contact" class="btn btn-gold header-contact">
+                Contact Us
+            </a>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+
+                    <span class="hero-tag">YOUR PROPERTY JOURNEY STARTS HERE</span>
+
+                    <h1>
+                        Find a Place<br>
+                        <span>To Call Home.</span>
+                    </h1>
+
+                    <p>
+                        Discover beautiful homes, modern apartments
+                        and valuable property opportunities.
+                        Let us help you find the right place for your future.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#properties" class="btn btn-gold">
+                            Explore Properties
+                        </a>
+
+                        <a href="#contact" class="btn btn-outline">
+                            Speak to Our Team
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROPERTY SEARCH -->
+        <section class="search-section">
+            <div class="container">
+
+                <form class="search-box" id="property-search">
+
+                    <div class="search-field">
+                        <label for="location">Location</label>
+                        <input
+                            type="search"
+                            id="location"
+                            placeholder="e.g. East Legon"
+                        >
+                    </div>
+
+                    <div class="search-field">
+                        <label for="property-type">Property Type</label>
+                        <select id="property-type">
+                            <option value="">All Properties</option>
+                            <option value="house">House</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="commercial">Commercial</option>
+                        </select>
+                    </div>
+
+                    <div class="search-field">
+                        <label for="purpose">Purpose</label>
+                        <select id="purpose">
+                            <option value="">Sale & Rent</option>
+                            <option value="sale">For Sale</option>
+                            <option value="rent">For Rent</option>
+                        </select>
+                    </div>
+
+                    <div class="search-field">
+                        <label for="max-price">Maximum Price (GHS)</label>
+                        <select id="max-price">
+                            <option value="">Any Price</option>
+                            <option value="2000">GHS 2,000</option>
+                            <option value="500000">GHS 500,000</option>
+                            <option value="1000000">GHS 1,000,000</option>
+                            <option value="2000000">GHS 2,000,000</option>
+                            <option value="5000000">GHS 5,000,000</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-dark">
+                        Search
+                    </button>
+
+                </form>
+
+            </div>
+        </section>
+
+        <!-- PROPERTY LISTINGS -->
+        <section class="section properties-section" id="properties">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-tag">EXPLORE OUR COLLECTION</span>
+                    <h2>Featured Properties</h2>
+                    <p>
+                        Discover a selection of sample properties
+                        available for sale and rent.
+                    </p>
+                </div>
+
+                <div class="property-grid" id="property-grid">
+
+                    <!-- PROPERTY 1 -->
+                    <article class="property-card"
+                        data-location="east legon accra"
+                        data-type="house"
+                        data-purpose="sale"
+                        data-price="1850000">
+
+                        <div class="property-image">
+                            <img src="property-house.jpg"
+                                 alt="Modern luxury house with landscaped garden"
+                                 loading="lazy">
+                            <span class="property-badge">For Sale</span>
+                        </div>
+
+                        <div class="property-content">
+                            <p class="property-price">GHS 1,850,000</p>
+                            <h3>Luxury Family Residence</h3>
+                            <p class="property-location">East Legon, Accra</p>
+
+                            <div class="property-features">
+                                <span>🛏 4 Bedrooms</span>
+                                <span>🛁 4 Bathrooms</span>
+                                <span>🚗 2 Parking</span>
+                            </div>
+
+                            <a href="https://wa.me/233595302576?text=Hello%2C%20I%20am%20interested%20in%20the%20sample%20Luxury%20Family%20Residence%20in%20East%20Legon."
+                               class="property-link"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Enquire About Property →
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- PROPERTY 2 -->
+                    <article class="property-card"
+                        data-location="airport residential accra"
+                        data-type="apartment"
+                        data-purpose="rent"
+                        data-price="8500">
+
+                        <div class="property-image">
+                            <img src="property-apartment.jpg"
+                                 alt="Contemporary apartment building"
+                                 loading="lazy">
+                            <span class="property-badge">For Rent</span>
+                        </div>
+
+                        <div class="property-content">
+                            <p class="property-price">GHS 8,500 / month</p>
+                            <h3>Modern Executive Apartment</h3>
+                            <p class="property-location">Airport Residential, Accra</p>
+
+                            <div class="property-features">
+                                <span>🛏 2 Bedrooms</span>
+                                <span>🛁 2 Bathrooms</span>
+                                <span>🏊 Pool</span>
+                            </div>
+
+                            <a href="https://wa.me/233595302576?text=Hello%2C%20I%20am%20interested%20in%20the%20sample%20Executive%20Apartment%20in%20Airport%20Residential."
+                               class="property-link"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Enquire About Property →
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- PROPERTY 3 -->
+                    <article class="property-card"
+                        data-location="adenta accra"
+                        data-type="house"
+                        data-purpose="sale"
+                        data-price="950000">
+
+                        <div class="property-image">
+                            <img src="property-villa.jpg"
+                                 alt="Modern contemporary villa exterior"
+                                 loading="lazy">
+                            <span class="property-badge">For Sale</span>
+                        </div>
+
+                        <div class="property-content">
+                            <p class="property-price">GHS 950,000</p>
+                            <h3>Contemporary Family Villa</h3>
+                            <p class="property-location">Adenta, Accra</p>
+
+                            <div class="property-features">
+                                <span>🛏 3 Bedrooms</span>
+                                <span>🛁 3 Bathrooms</span>
+                                <span>🚗 Parking</span>
+                            </div>
+
+                            <a href="https://wa.me/233595302576?text=Hello%2C%20I%20am%20interested%20in%20the%20sample%20Family%20Villa%20in%20Adenta."
+                               class="property-link"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Enquire About Property →
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- PROPERTY 4 -->
+                    <article class="property-card"
+                        data-location="kumasi ahodwo"
+                        data-type="apartment"
+                        data-purpose="rent"
+                        data-price="3500">
+
+                        <div class="property-image">
+                            <img src="property-kumasi.jpg"
+                                 alt="Modern apartment in Kumasi"
+                                 loading="lazy">
+                            <span class="property-badge">For Rent</span>
+                        </div>
+
+                        <div class="property-content">
+                            <p class="property-price">GHS 3,500 / month</p>
+                            <h3>Stylish City Apartment</h3>
+                            <p class="property-location">Ahodwo, Kumasi</p>
+
+                            <div class="property-features">
+                                <span>🛏 2 Bedrooms</span>
+                                <span>🛁 2 Bathrooms</span>
+                                <span>🏢 Modern Finish</span>
+                            </div>
+
+                            <a href="https://wa.me/233595302576?text=Hello%2C%20I%20am%20interested%20in%20the%20sample%20City%20Apartment%20in%20Ahodwo%2C%20Kumasi."
+                               class="property-link"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Enquire About Property →
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- PROPERTY 5 -->
+                    <article class="property-card"
+                        data-location="spintex accra"
+                        data-type="commercial"
+                        data-purpose="rent"
+                        data-price="12000">
+
+                        <div class="property-image">
+                            <img src="property-commercial.jpg"
+                                 alt="Modern commercial office building"
+                                 loading="lazy">
+                            <span class="property-badge">For Rent</span>
+                        </div>
+
+                        <div class="property-content">
+                            <p class="property-price">GHS 12,000 / month</p>
+                            <h3>Premium Office Space</h3>
+                            <p class="property-location">Spintex, Accra</p>
+
+                            <div class="property-features">
+                                <span>🏢 Office Space</span>
+                                <span>🚗 Parking</span>
+                                <span>📍 Main Road</span>
+                            </div>
+
+                            <a href="https://wa.me/233595302576?text=Hello%2C%20I%20am%20interested%20in%20the%20sample%20Office%20Space%20in%20Spintex."
+                               class="property-link"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Enquire About Property →
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- PROPERTY 6 -->
+                    <article class="property-card"
+                        data-location="kumasi ahodwo"
+                        data-type="house"
+                        data-purpose="sale"
+                        data-price="1250000">
+
+                        <div class="property-image">
+                            <img src="property-modern-home.jpg"
+                                 alt="Elegant modern residential home"
+                                 loading="lazy">
+                            <span class="property-badge">For Sale</span>
+                        </div>
+
+                        <div class="property-content">
+                            <p class="property-price">GHS 1,250,000</p>
+                            <h3>Elegant Modern Home</h3>
+                            <p class="property-location">Ahodwo, Kumasi</p>
+
+                            <div class="property-features">
+                                <span>🛏 4 Bedrooms</span>
+                                <span>🛁 3 Bathrooms</span>
+                                <span>🚗 Parking</span>
+                            </div>
+
+                            <a href="https://wa.me/233595302576?text=Hello%2C%20I%20am%20interested%20in%20the%20sample%20Modern%20Home%20in%20Ahodwo%2C%20Kumasi."
+                               class="property-link"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Enquire About Property →
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+
+                <p class="no-results" id="no-results">
+                    No matching sample properties found. Try changing your search.
+                </p>
+
+                <p style="margin-top: 25px; color: var(--muted); font-size: 0.76rem; text-align: center;">
+                    All property listings, locations and prices are fictional
+                    examples created for this website demonstration.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <div class="container about-grid">
+
+                <div class="about-image">
+                    <img src="real-estate-about.jpg"
+                         alt="Elegant modern residential property"
+                         loading="lazy">
+                </div>
+
+                <div class="about-content">
+                    <span class="section-tag">ABOUT HAVENSTONE</span>
+
+                    <h2>Helping You Find More Than Just a Property.</h2>
+
+                    <p>
+                        At Havenstone Properties, we believe finding
+                        the right property is about finding a place
+                        where your future can grow.
+                    </p>
+
+                    <p>
+                        Our concept real estate agency brings together
+                        property discovery, buyer support and rental
+                        assistance in one convenient experience.
+                    </p>
+
+                    <a href="#contact" class="btn btn-dark">
+                        Talk to Our Team
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="section services-section" id="services">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-tag">WHAT WE OFFER</span>
+                    <h2>Property Solutions Made Simple</h2>
+                    <p>
+                        Sample services designed to support different
+                        property needs.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+
+                    <article class="service-card">
+                        <div class="service-icon">⌂</div>
+                        <h3>Property Sales</h3>
+                        <p>
+                            Explore residential and commercial properties
+                            that match your preferences and budget.
+                        </p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon">⌑</div>
+                        <h3>Property Rentals</h3>
+                        <p>
+                            Discover apartments, houses and office spaces
+                            available for rental enquiries.
+                        </p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon">◇</div>
+                        <h3>Viewing Assistance</h3>
+                        <p>
+                            Request property information and arrange
+                            viewing discussions through our team.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section contact-section" id="contact">
+            <div class="container">
+
+                <div class="contact-content">
+
+                    <span class="section-tag">LET'S FIND YOUR NEXT PROPERTY</span>
+
+                    <h2>Ready to Take the Next Step?</h2>
+
+                    <p>
+                        Tell us what kind of property you are looking for.
+                        Send an enquiry through WhatsApp and start your
+                        property search.
+                    </p>
+
+                    <a href="https://wa.me/233595302576?text=Hello%20Havenstone%20Properties%2C%20I%20would%20like%20to%20make%20a%20property%20enquiry."
+                       class="btn btn-gold"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Make an Enquiry on WhatsApp
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-column">
+                    <h3>Havenstone Properties</h3>
+                    <p>
+                        Your next property journey starts with the
+                        right information and the right support.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <a href="#home">Home</a>
+                    <a href="#properties">Properties</a>
+                    <a href="#about">About Us</a>
+                    <a href="#services">Our Services</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <a href="https://wa.me/233595302576"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        WhatsApp Us
+                    </a>
+                    <p>Ghana</p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; <span id="current-year"></span>
+                    Havenstone Properties. All rights reserved.
+                </p>
+
+                <p style="margin-top: 7px;">
+                    Illustrative real estate website concept by
+                    Opoku Digital Growth Studio.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // AUTOMATIC COPYRIGHT YEAR
+
+        document.getElementById("current-year").textContent =
+            new Date().getFullYear();
+
+
+        // PROPERTY SEARCH AND FILTERING
+
+        const searchForm =
+            document.getElementById("property-search");
+
+        const propertyCards =
+            document.querySelectorAll(".property-card");
+
+        const noResults =
+            document.getElementById("no-results");
+
+
+        searchForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const location =
+                document.getElementById("location").value
+                    .trim().toLowerCase();
+
+            const type =
+                document.getElementById("property-type").value;
+
+            const purpose =
+                document.getElementById("purpose").value;
+
+            const maxPrice =
+                document.getElementById("max-price").value;
+
+            let visibleCount = 0;
+
+
+            propertyCards.forEach(function(card) {
+
+                const propertyLocation =
+                    card.dataset.location;
+
+                const propertyType =
+                    card.dataset.type;
+
+                const propertyPurpose =
+                    card.dataset.purpose;
+
+                const propertyPrice =
+                    Number(card.dataset.price);
+
+
+                const matchesLocation =
+                    !location ||
+                    propertyLocation.includes(location);
+
+                const matchesType =
+                    !type || propertyType === type;
+
+                const matchesPurpose =
+                    !purpose || propertyPurpose === purpose;
+
+                const matchesPrice =
+                    !maxPrice || propertyPrice <= Number(maxPrice);
+
+
+                const matches =
+                    matchesLocation &&
+                    matchesType &&
+                    matchesPurpose &&
+                    matchesPrice;
+
+
+                card.style.display =
+                    matches ? "" : "none";
+
+
+                if (matches) {
+                    visibleCount++;
+                }
+
+            });
+
+
+            noResults.style.display =
+                visibleCount === 0 ? "block" : "none";
+
+        });
+
+    </script>
+
+</body>
+</html>
