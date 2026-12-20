@@ -2511,3 +2511,45 @@ button:focus-visible {
     padding: 36px;
   }
 }
+/* FEATURED RESOURCES */
+
+.featured-resources {
+  margin-top: 100px;
+}
+
+.resources-coming-soon {
+  max-width: 850px;
+  margin: 45px auto 0;
+  padding: 45px 28px;
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(16, 185, 129, 0.12),
+      transparent 45%
+    ),
+    var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-large);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.16);
+}
+
+.resources-coming-soon h3 {
+  color: var(--text-light);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  margin: 18px 0 12px;
+}
+
+.resources-coming-soon p {
+  max-width: 570px;
+  margin: 0 auto;
+  color: var(--text-gray);
+  line-height: 1.9;
+  font-size: 0.95rem;
+}
+
+@media (min-width: 700px) {
+  .resources-coming-soon {
+    padding: 60px 45px;
+  }
+}
