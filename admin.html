@@ -479,6 +479,45 @@ textarea,
   margin-top: 28px;
   margin-bottom: 18px;
 }
+  /* Dashboard Summary Cards */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.summary-card {
+  background: #FFFFFF;
+  border: 1px solid #DCE5DF;
+  border-left: 4px solid #10B981;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 3px 12px rgba(16, 24, 39, 0.05);
+}
+
+.summary-card p {
+  margin: 0 0 12px;
+  color: #52635B;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.summary-card h2 {
+  margin: 0;
+  color: #101827;
+  font-size: 28px;
+}
+
+@media (max-width: 360px) {
+  .summary-grid {
+    gap: 10px;
+  }
+
+  .summary-card {
+    padding: 13px;
+  }
+}
 </style>
 
 </head>
@@ -539,7 +578,30 @@ textarea,
     </button>
   </div>
 </header>
+<!-- Dashboard Summary Cards -->
+<div class="summary-grid">
 
+  <div class="summary-card">
+    <p>Total Customers</p>
+    <h2 id="summary-customers">0</h2>
+  </div>
+
+  <div class="summary-card">
+    <p>Active Projects</p>
+    <h2 id="summary-active-projects">0</h2>
+  </div>
+
+  <div class="summary-card">
+    <p>Upcoming Follow-ups</p>
+    <h2 id="summary-followups">0</h2>
+  </div>
+
+  <div class="summary-card">
+    <p>Total Subscribers</p>
+    <h2 id="summary-subscribers">0</h2>
+  </div>
+
+</div>
   <!-- Customer Enquiries -->
   <div class="admin-card" id="enquiries-section">
     <h2>Customer Enquiries</h2>
