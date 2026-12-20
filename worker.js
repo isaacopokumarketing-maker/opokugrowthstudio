@@ -1,4 +1,4 @@
-huu
+
 
 function json(data, status = 200, extraHeaders = {}) {
   return Response.json(data, {
@@ -327,28 +327,27 @@ export default {
           }, 400);
         }
 
-        const customer = await env.DB.prepare(`
-          INSERT INTO customers
-          (full_name, phone, email, business_type)
-          VALUES (?, ?, ?, ?)
-        `).bind(
-          fullName,
-          phone || null,
-          email || null,
-          businessType || null
-        ).run();
+     await env.DB.batch([
+  env.DB.prepare(`
+    INSERT INTO customers
+    (full_name, phone, email, business_type)
+    VALUES (?, ?, ?, ?)
+  `).bind(
+    fullName,
+    phone || null,
+    email || null,
+    businessType || null
+  ),
 
-        const customerId = customer.meta.last_row_id;
-
-        await env.DB.prepare(`
-          INSERT INTO enquiries
-          (customer_id, service, project_details)
-          VALUES (?, ?, ?)
-        `).bind(
-          customerId,
-          service,
-          projectDetails
-        ).run();
+  env.DB.prepare(`
+    INSERT INTO enquiries
+    (customer_id, service, project_details)
+    VALUES (last_insert_rowid(), ?, ?)
+  `).bind(
+    service,
+    projectDetails
+  )
+]);
 
         return json({
           success: true,
