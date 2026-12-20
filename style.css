@@ -699,6 +699,7 @@ p {
 }
 
 .text-link {
+   margin-top: auto;
   display: inline-block;
   color: var(--accent-green);
   font-size: 0.82rem;
