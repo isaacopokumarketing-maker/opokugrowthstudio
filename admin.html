@@ -1160,6 +1160,8 @@ today.setHours(0, 0, 0, 0);
 const sevenDaysAhead = new Date(today);
 sevenDaysAhead.setDate(today.getDate() + 7);
 
+const customerFollowUps = new Set();
+
 notes.forEach(note => {
   if (!note.follow_up_date) return;
 
@@ -1173,10 +1175,11 @@ notes.forEach(note => {
     followUpDate >= today &&
     followUpDate <= sevenDaysAhead
   ) {
-    upcomingFollowUps.add(note.id);
+    customerFollowUps.add(note.id);
   }
 });
 
+upcomingFollowUps.set(customer.id, customerFollowUps);
 updateFollowUpSummary();
             if (notes.length === 0) {
               notesContainer.textContent = "No previous notes.";
