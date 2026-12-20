@@ -549,6 +549,7 @@ p {
 }
 .visual-cta {
   display: inline-flex;
+     margin-top: 22px;
   align-items: center;
   justify-content: center;
   gap: 10px;
@@ -2935,4 +2936,10 @@ button:focus-visible {
 .premium-footer .footer-social-links a[aria-label="Facebook"] svg {
   fill: currentColor;
   stroke: none;
+}
+@media (max-width: 599px) {
+  .visual-cta {
+    display: flex;
+    width: 100%;
+  }
 }
