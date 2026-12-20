@@ -157,8 +157,8 @@ p {
 }
 
 .brand img {
-  width: 43px;
-  height: 43px;
+  width: auto;
+  height: 48px;
   object-fit: contain;
   flex-shrink: 0;
 }
