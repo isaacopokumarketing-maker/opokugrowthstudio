@@ -1034,9 +1034,18 @@ async function loadProjectCustomers() {
     const response = await fetch("/api/admin/customers");
     const result = await response.json();
 
-    if (!response.ok || !result.success) {
-      throw new Error("Unable to load customers.");
-    }
+   if (!response.ok || !result.success) {
+  if (response.status === 401) {
+    showLogin();
+    loginMessage.textContent =
+      "Your session has expired. Please sign in again.";
+    return;
+  }
+
+  throw new Error(
+    result.message || "Unable to load customers."
+  );
+}
 
     projectCustomerRecords = result.customers || [];
 
@@ -1061,20 +1070,18 @@ async function loadProjects() {
   try {
     const response = await fetch("/api/admin/projects");
     const result = await response.json();
+if (!response.ok || !result.success) {
+  if (response.status === 401) {
+    showLogin();
+    loginMessage.textContent =
+      "Your session has expired. Please sign in again.";
+    return;
+  }
 
-    if (!response.ok || !result.success) {
-      if (response.status === 401) {
-        showLogin();
-        loginMessage.textContent =
-          "Your session has expired. Please sign in again.";
-        return;
-      }
-
-      throw new Error(
-        result.message || "Unable to load projects."
-      );
-    }
-
+  throw new Error(
+    result.message || "Unable to load projects."
+  );
+}
     const projects = result.projects || [];
     projectList.replaceChildren();
 
@@ -1423,12 +1430,38 @@ createProjectButton.addEventListener("click", async () => {
   }
 });
 
+function showLogin() {
+  dashboardSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
 
-    function showLogin() {
-      dashboardSection.classList.add("hidden");
-      loginSection.classList.remove("hidden");
-    }
+  enquiryList.replaceChildren();
+  customerList.replaceChildren();
+  projectList.replaceChildren();
 
+  document.getElementById("enquiry-count").textContent =
+    "Sign in to view enquiries.";
+
+  document.getElementById("customer-count").textContent =
+    "Sign in to view customers.";
+
+  dashboardMessage.textContent = "";
+  customerMessage.textContent = "";
+  projectMessage.textContent = "";
+
+  projectCustomer.replaceChildren();
+  projectCustomerRecords = [];
+  projectName.value = "";
+projectCustomer.value = "";
+projectStatus.value = "Planning";
+projectNotes.value = "";
+projectSearch.value = "";
+projectFilter.value = "";
+
+loginForm.reset();
+loginMessage.textContent = "";
+}
+
+  
     async function checkSession() {
       try {
         const response = await fetch("/api/admin/session");
@@ -1529,10 +1562,17 @@ async function editEnquiry(enquiry) {
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      throw new Error(
-        result.message || "Unable to edit enquiry."
-      );
-    }
+  if (response.status === 401) {
+    showLogin();
+    loginMessage.textContent =
+      "Your session has expired. Please sign in again.";
+    return;
+  }
+
+  throw new Error(
+    result.message || "Unable to edit enquiry."
+  );
+}
 
     dashboardMessage.textContent =
       result.message || "Enquiry updated successfully.";
@@ -1567,12 +1607,18 @@ async function editEnquiry(enquiry) {
 
     const result = await response.json();
 
-    if (!response.ok || !result.success) {
-      throw new Error(
-        result.message || "Unable to delete enquiry."
-      );
-    }
+ if (!response.ok || !result.success) {
+  if (response.status === 401) {
+    showLogin();
+    loginMessage.textContent =
+      "Your session has expired. Please sign in again.";
+    return;
+  }
 
+  throw new Error(
+    result.message || "Unable to delete enquiry."
+  );
+}
     dashboardMessage.textContent =
       result.message || "Enquiry deleted successfully.";
 
