@@ -1080,6 +1080,77 @@ const session = await verifySession(
       }
 
       try {
+                // POST: Create a customer manually
+        if (request.method === "POST") {
+          if (!sameOrigin(request)) {
+            return json({
+              success: false,
+              message: "Invalid request origin."
+            }, 403);
+          }
+
+          const parsed = await readJson(request, 8192);
+
+          if (!parsed.success) {
+            return json({
+              success: false,
+              message: parsed.status === 413
+                ? "Request data is too large."
+                : "Invalid request data."
+            }, parsed.status);
+          }
+
+          const data = parsed.data;
+
+          const fullName = String(data.full_name || "").trim();
+          const phone = String(data.phone || "").trim();
+          const email = String(data.email || "").trim();
+          const businessType = String(data.business_type || "").trim();
+
+          if (!fullName || fullName.length > 120) {
+            return json({
+              success: false,
+              message: "Enter a valid customer name."
+            }, 400);
+          }
+
+          if (
+            phone.length > 30 ||
+            email.length > 254 ||
+            businessType.length > 120
+          ) {
+            return json({
+              success: false,
+              message: "One or more customer fields are too long."
+            }, 400);
+          }
+
+          if (
+            email &&
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+          ) {
+            return json({
+              success: false,
+              message: "Enter a valid email address."
+            }, 400);
+          }
+
+          await env.DB.prepare(`
+            INSERT INTO customers
+            (full_name, phone, email, business_type)
+            VALUES (?, ?, ?, ?)
+          `).bind(
+            fullName,
+            phone || null,
+            email || null,
+            businessType || null
+          ).run();
+
+          return json({
+            success: true,
+            message: "Customer created successfully."
+          }, 201);
+        }
         // GET: Load customers
         if (request.method === "GET") {
           const result = await env.DB.prepare(`
