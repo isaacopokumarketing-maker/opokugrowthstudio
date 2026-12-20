@@ -897,7 +897,15 @@ const data = parsed.data;
               message: "One or more customer fields are too long."
             }, 400);
           }
-
+       if (
+            email &&
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+          ) {
+            return json({
+              success: false,
+              message: "Enter a valid email address."
+            }, 400);
+          }
           const existing = await env.DB.prepare(`
             SELECT id
             FROM customers
