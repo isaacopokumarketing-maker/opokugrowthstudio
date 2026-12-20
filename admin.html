@@ -827,7 +827,9 @@ async function loadCustomers() {
     }
 
     const customers = result.customers || [];
-
+// Update dashboard customer summary
+document.getElementById("summary-customers").textContent =
+  customers.length;
     function renderCustomers(searchTerm = "") {
       customerList.replaceChildren();
 
