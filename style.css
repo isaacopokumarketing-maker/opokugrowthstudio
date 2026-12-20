@@ -647,6 +647,8 @@ p {
 }
 
 .service-card {
+     display: flex;
+  flex-direction: column;
   position: relative;
   padding: 27px 23px;
   background: var(--bg-surface);
@@ -689,11 +691,11 @@ p {
 }
 
 .service-card p {
-  min-height: 105px;
+  min-height: 0;
   color: var(--text-muted);
   font-size: 0.87rem;
   line-height: 1.8;
-  margin-bottom: 21px;
+  margin-bottom: 22px;
 }
 
 .text-link {
