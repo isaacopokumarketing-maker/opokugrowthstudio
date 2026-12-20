@@ -375,4 +375,71 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+        
+  // 8. RESOURCES EMAIL WAITLIST
+  const resourceWaitlistForm = document.querySelector(
+    "#resource-waitlist-form"
+  );
+
+  const resourceWaitlistMessage = document.querySelector(
+    "#resource-waitlist-message"
+  );
+
+  if (resourceWaitlistForm && resourceWaitlistMessage) {
+    resourceWaitlistForm.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      if (!resourceWaitlistForm.checkValidity()) {
+        resourceWaitlistForm.reportValidity();
+        return;
+      }
+
+      const emailInput = resourceWaitlistForm.querySelector(
+        'input[name="email"]'
+      );
+
+      const submitButton = resourceWaitlistForm.querySelector(
+        'button[type="submit"]'
+      );
+
+      const email = emailInput.value.trim().toLowerCase();
+      const originalButtonText = submitButton.textContent;
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Please wait...";
+      resourceWaitlistMessage.textContent = "Submitting your email...";
+
+      try {
+        const response = await fetch("/api/resource-waitlist", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ email })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.message || "Unable to submit your email. Please try again."
+          );
+        }
+
+        resourceWaitlistMessage.textContent =
+          result.message || "Thank you! You'll hear from us when new resources arrive.";
+
+        resourceWaitlistForm.reset();
+
+      } catch (error) {
+        resourceWaitlistMessage.textContent =
+          error.message || "Something went wrong. Please try again.";
+
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+      }
+    });
+  }
+
 });
