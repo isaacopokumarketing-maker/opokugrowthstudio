@@ -2748,13 +2748,14 @@ button:focus-visible {
 
 .premium-footer .footer-logo img {
   display: block;
-  width: 58px;
-  height: 58px;
-  border-radius: 9px;
+  width: auto;
+  height: 64px;
+  max-width: 64px;
+  border-radius: 0;
   object-fit: contain;
-  background: #101827;
+  background: transparent;
+  flex-shrink: 0;
 }
-
 .premium-footer .footer-brand-name {
   display: flex;
   flex-direction: column;
