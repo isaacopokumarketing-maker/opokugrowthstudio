@@ -2052,6 +2052,9 @@ async function loadResourceSubscribers() {
     }
 
     resourceSubscriberRecords = result.subscribers || [];
+    // Update dashboard subscribers summary
+document.getElementById("summary-subscribers").textContent =
+  resourceSubscriberRecords.length;
 
     renderResourceSubscribers();
 
