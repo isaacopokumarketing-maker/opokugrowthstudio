@@ -830,11 +830,17 @@ async function loadCustomers() {
 // Update dashboard customer summary
 document.getElementById("summary-customers").textContent =
   customers.length;
-    let upcomingFollowUps = new Set();
-
+    let upcomingFollowUps = new Map();
+    
 function updateFollowUpSummary() {
+  let total = 0;
+
+  upcomingFollowUps.forEach(noteIds => {
+    total += noteIds.size;
+  });
+
   document.getElementById("summary-followups").textContent =
-    upcomingFollowUps.size;
+    total;
 }
     function renderCustomers(searchTerm = "") {
       
