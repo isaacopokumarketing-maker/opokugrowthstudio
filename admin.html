@@ -1005,17 +1005,17 @@ async function loadCustomers() {
 }
 
     
-function showDashboard(email) {
+async function showDashboard(email) {
   loginSection.classList.add("hidden");
   dashboardSection.classList.remove("hidden");
 
   document.getElementById("admin-welcome").textContent =
     "Signed in as " + email;
 
-  loadEnquiries();
+    loadEnquiries();
   loadCustomers();
-  loadProjectCustomers();
-  loadProjects();
+  await loadProjectCustomers();
+  await loadProjects();
 }
 
 
