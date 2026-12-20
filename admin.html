@@ -891,12 +891,17 @@ function updateFollowUpSummary() {
         "Showing " + filteredCustomers.length +
         " of " + customers.length + " customer record(s)";
 
-      if (filteredCustomers.length === 0) {
-        customerList.textContent =
-          query ? "No matching customers found." :
-          "No customers found.";
-        return;
-      }
+    if (filteredCustomers.length === 0) {
+  const emptyMessage = document.createElement("p");
+
+  emptyMessage.className = "empty-state";
+  emptyMessage.textContent =
+    query ? "No matching customers found." :
+    "No customers found.";
+
+  customerList.appendChild(emptyMessage);
+  return;
+}
 
       filteredCustomers.forEach(customer => {
         const card = document.createElement("article");
