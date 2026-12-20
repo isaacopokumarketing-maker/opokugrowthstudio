@@ -338,7 +338,46 @@
   <div class="admin-card">
     <h2>Customer Management</h2>
     <p>View customer records, search customers, manage notes and plan follow-ups.</p>
+<h3>Add New Customer</h3>
 
+<label for="new-customer-name">Customer name</label>
+<input
+  type="text"
+  id="new-customer-name"
+  placeholder="Enter customer name"
+  maxlength="120"
+  required
+/>
+
+<label for="new-customer-phone">Phone number</label>
+<input
+  type="tel"
+  id="new-customer-phone"
+  placeholder="Enter phone number"
+  maxlength="30"
+/>
+
+<label for="new-customer-email">Email address</label>
+<input
+  type="email"
+  id="new-customer-email"
+  placeholder="Enter email address"
+  maxlength="254"
+/>
+
+<label for="new-customer-business">Business type</label>
+<input
+  type="text"
+  id="new-customer-business"
+  placeholder="e.g. Retail, Education, Real Estate"
+  maxlength="120"
+/>
+
+<button type="button" id="add-customer">
+  Add Customer
+</button>
+
+<p id="add-customer-message" class="admin-message" role="status"></p>
     <p id="customer-count">Loading customers...</p>
 
     <input
