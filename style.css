@@ -2957,3 +2957,349 @@ button:focus-visible {
     width: 100%;
   }
 }
+
+/* =====================================================
+   OPOKU DIGITAL GROWTH STUDIO
+   RESOURCES PAGE — PREMIUM STYLES
+   Isolated styles to protect the main website
+===================================================== */
+
+/* Logo mark used on Resources page */
+.resources-logo-mark {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #10B981;
+  border-radius: 12px;
+  background: #1A2436;
+  color: #10B981;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+/* Resources hero spacing */
+.resources-hero {
+  padding-bottom: 65px;
+}
+
+/* Catalogue spacing */
+.resources-catalogue {
+  padding-top: 65px;
+  padding-bottom: 90px;
+}
+
+.resources-catalogue > .container > .section-heading {
+  margin-bottom: 45px;
+}
+
+/* Resource cards */
+.resources-catalogue .resource-category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.resources-catalogue .resource-category-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 250px;
+  padding: 32px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #E5EAF1;
+  background: #1A2436;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  transition: border-color 0.3s ease,
+              transform 0.3s ease,
+              background 0.3s ease;
+}
+
+.resources-catalogue .resource-category-card:hover,
+.resources-catalogue .resource-category-card:focus-visible,
+.resources-catalogue .resource-category-card:active {
+  border-color: #10B981;
+  background: #202D42;
+  transform: translateY(-4px);
+  outline: none;
+}
+
+.resources-catalogue .resource-category-number {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: #F59E0B;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.resources-catalogue .resource-category-card h3 {
+  margin: 0 0 14px;
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.resources-catalogue .resource-category-card p {
+  margin: 0;
+  color: #C5CCD6;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.resources-catalogue .resource-card-link {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 22px;
+  color: #10B981;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Waitlist section */
+.resources-waitlist {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 45px;
+  margin-top: 75px;
+  padding: 48px;
+  background: linear-gradient(135deg, #1A2436, #202D42);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 20px;
+}
+
+.resources-waitlist-content h2 {
+  margin: 15px 0;
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.3;
+}
+
+.resources-waitlist-content h2 span {
+  color: #10B981;
+}
+
+.resources-waitlist-content p {
+  color: #C5CCD6;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.resource-waitlist-form {
+  width: 100%;
+}
+
+.resource-waitlist-form label {
+  display: block;
+  margin-bottom: 12px;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.resource-waitlist-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resource-waitlist-input-group input {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  color: #FFFFFF;
+  background: #101827;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+}
+
+.resource-waitlist-input-group input::placeholder {
+  color: #AEB8C6;
+}
+
+.resource-waitlist-input-group input:focus {
+  outline: 2px solid #10B981;
+  outline-offset: 2px;
+}
+
+.resource-waitlist-input-group button {
+  width: 100%;
+  min-height: 52px;
+  cursor: pointer;
+}
+
+.resource-waitlist-input-group button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.resource-waitlist-message {
+  min-height: 22px;
+  margin: 12px 0 5px;
+  color: #10B981;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.resource-waitlist-form small {
+  display: block;
+  margin-top: 8px;
+  color: #B8C0CC;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Founder section */
+.resources-about {
+  padding: 90px 0;
+  background: #101827;
+}
+
+.resources-about-container {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.resources-founder-photo {
+  display: flex;
+  justify-content: center;
+}
+
+.resources-founder-photo-placeholder {
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #10B981;
+  border-radius: 50%;
+  background: #1A2436;
+  color: #10B981;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 55px;
+  font-weight: 800;
+}
+
+.resources-about-content h2 {
+  margin: 15px 0 20px;
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(25px, 4vw, 35px);
+  line-height: 1.4;
+}
+
+.resources-about-content > p {
+  color: #C5CCD6;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.resources-about-content .resources-founder-promise {
+  margin: 22px 0;
+  color: #10B981;
+  font-weight: 700;
+}
+
+/* Footer spacing — Resources page only */
+.resources-about + .site-footer .footer-container {
+  column-gap: 55px;
+  row-gap: 40px;
+}
+
+.resources-about + .site-footer .footer-brand p {
+  margin-top: 22px;
+  color: #C5CCD6;
+  line-height: 1.8;
+}
+
+.resources-about + .site-footer .footer-links h3 {
+  margin-bottom: 22px;
+}
+
+.resources-about + .site-footer .footer-links a {
+  display: block;
+  margin-bottom: 13px;
+  color: #C5CCD6;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+
+  .resources-hero {
+    padding-bottom: 40px;
+  }
+
+  .resources-catalogue {
+    padding-top: 40px;
+    padding-bottom: 60px;
+  }
+
+  .resources-catalogue .resource-category-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .resources-catalogue .resource-category-card {
+    min-height: 230px;
+    padding: 25px;
+  }
+
+  .resources-waitlist {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 50px;
+    padding: 28px 22px;
+  }
+
+  .resources-about {
+    padding: 65px 0;
+  }
+
+  .resources-about-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    text-align: center;
+  }
+
+  .resources-founder-photo-placeholder {
+    width: 220px;
+  }
+
+  .resources-about-content h2 {
+    font-size: 26px;
+  }
+
+  .resources-about-content .btn {
+    display: inline-flex;
+    justify-content: center;
+  }
+
+  .resources-about + .site-footer .footer-container {
+    row-gap: 35px;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .resources-waitlist {
+    padding: 23px 17px;
+  }
+
+  .resources-catalogue .resource-category-card {
+    padding: 22px;
+  }
+}
