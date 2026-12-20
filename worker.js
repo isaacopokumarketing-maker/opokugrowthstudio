@@ -134,11 +134,15 @@ async function getSigningKey(secret) {
   );
 }
 
-async function createSession(email, secret) {
+async function createSession(email, secret, db) {
+  const sessionId = crypto.randomUUID();
+  const expiresAt = Math.floor(Date.now() / 1000) + 8 * 60 * 60;
+
   const payload = base64UrlEncode(
     new TextEncoder().encode(JSON.stringify({
       email,
-      exp: Math.floor(Date.now() / 1000) + 8 * 60 * 60
+      sid: sessionId,
+      exp: expiresAt
     }))
   );
 
@@ -150,24 +154,32 @@ async function createSession(email, secret) {
     new TextEncoder().encode(payload)
   );
 
+  await db.prepare(`
+    INSERT INTO admin_sessions (
+      session_id,
+      email,
+      expires_at
+    )
+    VALUES (?, ?, ?)
+  `).bind(
+    sessionId,
+    email,
+    expiresAt
+  ).run();
+
   return payload + "." +
     base64UrlEncode(new Uint8Array(signature));
 }
-
-async function verifySession(request, secret) {
+async function verifySession(request, secret, db) {
   try {
-    if (!secret) return null;
+    if (!secret || !db) return null;
 
     const cookie = request.headers.get("Cookie") || "";
-
-    const match = cookie.match(
-      /(?:^|;\s*)ogs_session=([^;]+)/
-    );
+    const match = cookie.match(/(?:^|;\s*)ogs_session=([^;]+)/);
 
     if (!match) return null;
 
     const parts = match[1].split(".");
-
     if (parts.length !== 2) return null;
 
     const key = await getSigningKey(secret);
@@ -182,19 +194,35 @@ async function verifySession(request, secret) {
     if (!valid) return null;
 
     const payload = JSON.parse(
-      new TextDecoder().decode(
-        base64UrlDecode(parts[0])
-      )
+      new TextDecoder().decode(base64UrlDecode(parts[0]))
     );
 
     if (
       typeof payload.email !== "string" ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) ||
+      typeof payload.sid !== "string" ||
       !Number.isInteger(payload.exp) ||
       payload.exp <= Math.floor(Date.now() / 1000)
     ) {
       return null;
     }
+
+    const session = await db.prepare(`
+      SELECT session_id
+      FROM admin_sessions
+      WHERE session_id = ?
+        AND email = ?
+        AND expires_at = ?
+        AND revoked_at IS NULL
+        AND expires_at > ?
+    `).bind(
+      payload.sid,
+      payload.email,
+      payload.exp,
+      Math.floor(Date.now() / 1000)
+    ).first();
+
+    if (!session) return null;
 
     return payload;
 
@@ -202,7 +230,6 @@ async function verifySession(request, secret) {
     return null;
   }
 }
-
 function sessionCookie(value) {
   return "ogs_session=" + value +
     "; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=28800";
@@ -441,9 +468,10 @@ export default {
         }
 
         const token = await createSession(
-          email,
-          env.SESSION_SECRET
-        );
+  email,
+  env.SESSION_SECRET,
+  env.DB
+);
 
         return json({
           success: true,
@@ -469,11 +497,11 @@ export default {
         }, 405);
       }
 
-      const session = await verifySession(
-        request,
-        env.SESSION_SECRET || ""
-      );
-
+     const session = await verifySession(
+  request,
+  env.SESSION_SECRET || "",
+  env.DB
+);
       return json({
         authenticated: Boolean(session),
         email: session ? session.email : null
@@ -481,29 +509,54 @@ export default {
     }
 
     // Admin logout
-    if (url.pathname === "/api/admin/logout") {
-      if (request.method !== "POST") {
-        return json({
-          success: false,
-          message: "Method not allowed."
-        }, 405);
-      }
+if (url.pathname === "/api/admin/logout") {
+  if (request.method !== "POST") {
+    return json({
+      success: false,
+      message: "Method not allowed."
+    }, 405);
+  }
 
-      if (!sameOrigin(request)) {
-        return json({
-          success: false,
-          message: "Request not allowed."
-        }, 403);
-      }
+  if (!sameOrigin(request)) {
+    return json({
+      success: false,
+      message: "Request not allowed."
+    }, 403);
+  }
 
-      return json({
-        success: true,
-        message: "Logged out."
-      }, 200, {
-        "Set-Cookie": expiredCookie()
-      });
+  try {
+    const session = await verifySession(
+      request,
+      env.SESSION_SECRET || "",
+      env.DB
+    );
+
+    if (session) {
+      await env.DB.prepare(`
+        UPDATE admin_sessions
+        SET revoked_at = ?
+        WHERE session_id = ?
+          AND revoked_at IS NULL
+      `).bind(
+        Math.floor(Date.now() / 1000),
+        session.sid
+      ).run();
     }
 
+    return json({
+      success: true,
+      message: "Logged out."
+    }, 200, {
+      "Set-Cookie": expiredCookie()
+    });
+
+  } catch {
+    return json({
+      success: false,
+      message: "Could not revoke session. Please try again."
+    }, 500);
+  }
+}
     // Edit an existing enquiry
     if (url.pathname === "/api/admin/enquiries/edit") {
       if (request.method !== "POST") {
@@ -520,11 +573,11 @@ export default {
         }, 403);
       }
 
-      const session = await verifySession(
-        request,
-        env.SESSION_SECRET || ""
-      );
-
+   const session = await verifySession(
+  request,
+  env.SESSION_SECRET || "",
+  env.DB
+);
       if (!session) {
         return json({
           success: false,
@@ -609,10 +662,11 @@ export default {
         }, 403);
       }
 
-      const session = await verifySession(
-        request,
-        env.SESSION_SECRET || ""
-      );
+    const session = await verifySession(
+  request,
+  env.SESSION_SECRET || "",
+  env.DB
+);
 
       if (!session) {
         return json({
@@ -683,10 +737,11 @@ export default {
         }, 403);
       }
 
-      const session = await verifySession(
-        request,
-        env.SESSION_SECRET || ""
-      );
+    const session = await verifySession(
+  request,
+  env.SESSION_SECRET || "",
+  env.DB
+);
 
       if (!session) {
         return json({
@@ -766,9 +821,10 @@ export default {
       }
 
       const session = await verifySession(
-        request,
-        env.SESSION_SECRET || ""
-      );
+  request,
+  env.SESSION_SECRET || "",
+  env.DB
+);
 
       if (!session) {
         return json({
@@ -812,11 +868,11 @@ export default {
 
     // Protected CRM customers
     if (url.pathname === "/api/admin/customers") {
-      const session = await verifySession(
-        request,
-        env.SESSION_SECRET || ""
-      );
-
+const session = await verifySession(
+  request,
+  env.SESSION_SECRET || "",
+  env.DB
+);
       if (!session) {
         return json({
           success: false,
@@ -1038,11 +1094,11 @@ const data = parsed.data;
     
     // Protected customer notes and follow-ups
     if (url.pathname === "/api/admin/customer-notes") {
-      const session = await verifySession(
-        request,
-        env.SESSION_SECRET || ""
-      );
-
+    const session = await verifySession(
+  request,
+  env.SESSION_SECRET || "",
+  env.DB
+);
       if (!session) {
         return json({
           success: false,
@@ -1324,9 +1380,10 @@ const data = parsed.data;
     // Protected CRM project management
     if (url.pathname === "/api/admin/projects") {
       const session = await verifySession(
-        request,
-        env.SESSION_SECRET || ""
-      );
+  request,
+  env.SESSION_SECRET || "",
+  env.DB
+);
 
       if (!session) {
         return json({
