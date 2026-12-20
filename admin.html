@@ -1615,11 +1615,16 @@ document.getElementById("summary-active-projects").textContent =
     });
 
     if (filteredProjects.length === 0) {
-      projectList.textContent =
-        projects.length === 0
-          ? "No projects created yet."
-          : "No matching projects found.";
-      return;
+    const emptyMessage = document.createElement("p");
+
+emptyMessage.className = "empty-state";
+emptyMessage.textContent =
+  projects.length === 0
+    ? "No projects created yet."
+    : "No matching projects found.";
+
+projectList.appendChild(emptyMessage);
+return;
     }
 
     filteredProjects.forEach(project => {
