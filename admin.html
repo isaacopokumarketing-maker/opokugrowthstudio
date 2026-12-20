@@ -11,271 +11,279 @@
  
 
 
+
 <style>
-  :root {
-    --navy: #142B25;
-    --navy-light: #203D34;
-    --green: #10B981;
-    --green-dark: #07845B;
-    --green-light: #E8F7F0;
-    --gold: #D6A33D;
-    --gold-light: #FBF4E5;
-    --white: #FFFFFF;
-    --background: #F5F7F6;
-    --text: #293B35;
-    --muted: #718078;
-    --border: #E1E8E4;
-    --success: #07845B;
-    --danger: #BD3C3C;
-  }
+:root {
+  --navy: #101827;
+  --navy-light: #1A2940;
+  --green: #10B981;
+  --green-dark: #059669;
+  --green-light: #E8F8F1;
+  --gold: #D6A33D;
+  --white: #FFFFFF;
+  --background: #F4F7F5;
+  --text: #24332D;
+  --muted: #64756D;
+  --border: #E1E9E4;
+  --danger: #C93636;
+  --shadow: 0 8px 25px rgba(16, 24, 39, 0.07);
+}
 
-  * {
-    box-sizing: border-box;
-  }
+* {
+  box-sizing: border-box;
+}
 
-  body {
-    background: var(--background);
-    color: var(--text);
-    font-family: Arial, sans-serif;
-    margin: 0;
-    line-height: 1.65;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
 
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.admin-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 18px 50px;
+}
+
+.admin-header {
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  color: var(--white);
+  padding: 28px 24px;
+  border-radius: 18px;
+  margin-bottom: 28px;
+  border-bottom: 4px solid var(--gold);
+  box-shadow: var(--shadow);
+}
+
+.admin-header h1,
+.admin-header h2 {
+  color: var(--white);
+  margin: 0 0 8px;
+}
+
+.admin-header p {
+  color: #D8E5DE;
+  margin: 5px 0;
+}
+
+.admin-header a {
+  color: var(--green);
+}
+
+h1, h2, h3, h4 {
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+h2 {
+  margin-top: 32px;
+  margin-bottom: 16px;
+}
+
+h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+p {
+  color: var(--muted);
+}
+
+.admin-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+button,
+.admin-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--green-dark);
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover,
+.admin-button:hover {
+  background: #047A52;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: #FFFFFF !important;
+  color: var(--navy) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.btn-secondary:hover {
+  background: var(--green-light) !important;
+}
+
+.btn-danger {
+  background: var(--danger) !important;
+  color: #FFFFFF !important;
+}
+
+.btn-danger:hover {
+  background: #A92525 !important;
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.admin-toolbar input,
+.admin-toolbar select {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.enquiry-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--green);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+
+.status-label {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 30px;
+  background: var(--green-light);
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hidden {
+  display: none !important;
+}
+
+a {
+  color: var(--green-dark);
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  color: var(--navy);
+}
+
+progress {
+  width: 100%;
+  height: 12px;
+  accent-color: var(--green);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+
+@media (max-width: 600px) {
   .admin-wrapper {
-    width: min(100% - 32px, 1100px);
-    margin: 35px auto;
+    padding: 14px 12px 35px;
   }
 
   .admin-header {
-    text-align: center;
-    margin-bottom: 32px;
-  }
-
-  .admin-header img {
-    width: 150px;
-    max-height: 90px;
-    object-fit: contain;
-  }
-
-  .admin-header h1 {
-    color: var(--navy);
-    font-weight: 700;
+    padding: 22px 17px;
+    border-radius: 14px;
   }
 
   .admin-card {
-    background: var(--white);
-    padding: 28px;
-    border: 1px solid var(--border);
-    border-top: 3px solid var(--gold);
-    border-radius: 14px;
-    box-shadow: 0 5px 20px rgba(20, 43, 37, .045);
-    margin-bottom: 25px;
+    padding: 16px;
+    border-radius: 13px;
   }
 
-  .admin-card h1,
-  .admin-card h2 {
-    color: var(--navy);
-    margin-top: 0;
-    font-weight: 700;
+  h2 {
+    font-size: 21px;
+    margin-top: 27px;
   }
 
-  .admin-card h2 {
-    font-size: 23px;
-    margin-bottom: 12px;
-  }
-
-  .admin-card h3 {
-    color: var(--navy);
-  }
-
-  .admin-form {
-    max-width: 480px;
-    margin: auto;
-  }
-
-  .admin-form label,
-  .admin-card label {
-    display: block;
-    margin: 16px 0 7px;
-    color: var(--navy);
-    font-weight: 600;
-  }
-
-  .admin-form input,
-  .admin-card input,
-  .admin-card select,
-  .admin-card textarea {
-    display: block;
-    width: 100%;
+  button,
+  .admin-button {
     max-width: 100%;
-    padding: 13px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: #FFFFFF;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 15px;
-    margin-top: 9px;
-  }
-
-  .admin-form input {
-    margin-top: 0;
-  }
-
-  .admin-card textarea {
-    min-height: 100px;
-    resize: vertical;
-  }
-
-  .admin-card input:focus,
-  .admin-card select:focus,
-  .admin-card textarea:focus {
-    outline: 2px solid rgba(16, 185, 129, .2);
-    border-color: var(--green);
-  }
-
-  .admin-button,
-  .admin-card button {
-    display: inline-block;
-    border: 0;
-    border-radius: 8px;
-    padding: 12px 19px;
-    background: var(--green-dark);
-    color: white;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 14px;
-    transition: background .2s ease;
-  }
-
-  .admin-button:hover,
-  .admin-card button:hover {
-    background: var(--navy-light);
-  }
-
-  .admin-button:disabled,
-  .admin-card button:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-  }
-
-  .admin-card button:last-of-type {
-    margin-left: 8px;
-  }
-
-  .admin-message {
-    margin-top: 15px;
-    line-height: 1.5;
   }
 
   .admin-toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .enquiry-card {
-    background: #FFFFFF;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--gold);
-    border-radius: 12px;
-    padding: 22px;
-    margin-top: 18px;
-    overflow-wrap: anywhere;
-    box-shadow: 0 3px 12px rgba(20, 43, 37, .035);
-  }
-
-  .enquiry-card h3 {
-    color: var(--navy);
-    font-size: 19px;
-    margin: 0 0 12px;
-  }
-
-  .enquiry-card p {
-    margin: 9px 0;
-    line-height: 1.6;
-  }
-
-  .enquiry-card progress {
-    display: block;
+  .admin-toolbar input,
+  .admin-toolbar select {
     width: 100%;
-    height: 12px;
-    margin: 10px 0 18px;
-    accent-color: var(--green);
   }
-
-  .status-label {
-    display: inline-block;
-    background: var(--gold-light);
-    color: #76520D;
-    padding: 5px 11px;
-    border-radius: 20px;
-    font-size: 13px;
-    margin-top: 12px;
-    font-weight: 600;
-    border: 1px solid #F0DFB8;
-  }
-
-  .status-controls {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-top: 15px;
-  }
-
-  .status-controls select {
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    font-size: 15px;
-    max-width: 100%;
-  }
-
-  .status-controls .admin-button {
-    margin-top: 0;
-  }
-
-  .hidden {
-    display: none !important;
-  }
-
-  .admin-card p,
-  .enquiry-card p {
-    color: var(--text);
-    opacity: 1;
-  }
-
-  @media (max-width: 600px) {
-    .admin-wrapper {
-      width: min(100% - 22px, 1100px);
-      margin: 20px auto;
-    }
-
-    .admin-card {
-      padding: 18px;
-    }
-
-    .admin-card h2 {
-      font-size: 21px;
-    }
-
-    .admin-toolbar {
-      align-items: flex-start;
-    }
-
-    .enquiry-card {
-      padding: 16px;
-    }
-
-    .enquiry-card button {
-      width: 100%;
-      margin-left: 0 !important;
-    }
-  }
+}
 </style>
 
 </head>
