@@ -1052,14 +1052,18 @@ word-spacing: normal;
 }
 
 .footer-brand {
+  width: 100%;
   max-width: 350px;
+  margin: 0 auto;
+  text-align: center;
 }
 /* FOOTER BRAND LOGO */
 
 .footer-brand .brand {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   gap: 12px;
 }
 
