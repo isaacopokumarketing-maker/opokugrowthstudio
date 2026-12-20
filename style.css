@@ -2598,3 +2598,13 @@ button:focus-visible {
     padding: 60px 45px;
   }
 }
+/* FINAL FOOTER ADJUSTMENTS */
+
+.resources-catalogue {
+  padding-bottom: 45px;
+}
+
+.footer-brand .brand img {
+  width: 105px;
+  height: 105px;
+}
