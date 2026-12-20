@@ -1,4 +1,4 @@
-
+huu
 
 function json(data, status = 200, extraHeaders = {}) {
   return Response.json(data, {
@@ -1304,12 +1304,14 @@ const data = parsed.data;
           message: "Method not allowed."
         }, 405);
 
-      } catch {
-        return json({
-          success: false,
-          message: "Unable to process customer notes."
-        }, 500);
-      }
+     } catch (error) {
+  console.error("Customer notes request error:", error);
+
+  return json({
+    success: false,
+    message: "Unable to process customer notes."
+  }, 500);
+}
     }
 
     // Protected CRM project management
@@ -1587,14 +1589,15 @@ const data = parsed.data;
           message: "Method not allowed."
         }, 405);
 
-      } catch {
+       } catch (error) {
+        console.error("Projects request error:", error);
+
         return json({
           success: false,
           message: "Unable to process projects."
         }, 500);
       }
     }
-
     // Continue serving the public website
     return env.ASSETS.fetch(request);
   }
