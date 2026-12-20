@@ -1147,7 +1147,31 @@ function updateFollowUpSummary() {
             }
 
             const notes = notesResult.notes || [];
+// Count follow-ups due today through the next 7 days
+const today = new Date();
+today.setHours(0, 0, 0, 0);
 
+const sevenDaysAhead = new Date(today);
+sevenDaysAhead.setDate(today.getDate() + 7);
+
+notes.forEach(note => {
+  if (!note.follow_up_date) return;
+
+  const [year, month, day] = note.follow_up_date
+    .split("-")
+    .map(Number);
+
+  const followUpDate = new Date(year, month - 1, day);
+
+  if (
+    followUpDate >= today &&
+    followUpDate <= sevenDaysAhead
+  ) {
+    upcomingFollowUps.add(note.id);
+  }
+});
+
+updateFollowUpSummary();
             if (notes.length === 0) {
               notesContainer.textContent = "No previous notes.";
               return;
