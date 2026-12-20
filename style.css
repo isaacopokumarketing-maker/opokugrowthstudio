@@ -1054,6 +1054,24 @@ word-spacing: normal;
 .footer-brand {
   max-width: 350px;
 }
+/* FOOTER BRAND LOGO */
+
+.footer-brand .brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.footer-brand .brand img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+}
+
+.footer-brand .brand-text strong {
+  font-size: 1.35rem;
+}
 
 .footer-brand p {
   margin-top: 19px;
@@ -1102,8 +1120,30 @@ word-spacing: normal;
 .footer-bottom p {
   color: var(--text-muted);
 }
+.footer-links a[href*="wa.me"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 17px;
+  background: var(--accent-green);
+  color: #071A14;
+  border-radius: 7px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
 
-
+.footer-links a[href*="wa.me"]:hover {
+  background: #34D399;
+  color: #071A14;
+  transform: translateY(-2px);
+}
+@media (min-width: 800px) {
+  .footer-container {
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 45px;
+    align-items: start;
+  }
+}
 /* 14. ACCESSIBILITY AND INTERACTION */
 
 a:focus-visible,
