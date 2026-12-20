@@ -2034,13 +2034,14 @@ document.getElementById("logout-button").addEventListener(
       showLogin();
       loginMessage.textContent = "You have been logged out.";
 
-    } catch {
-      loginMessage.textContent =
-        "Unable to log out. Please try again.";
-    }
-  }
-);
+   } catch {
+  showLogin();
 
+  loginMessage.textContent =
+    "Logout could not be confirmed. Please try again and make sure you are connected.";
+}
+}
+);
     checkSession();
   </script>
 </body>
