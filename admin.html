@@ -566,7 +566,7 @@ async function loadCustomers() {
           ["business_type", "Business type", customer.business_type]
         ].forEach(([key, placeholder, value]) => {
           const fieldInput = document.createElement("input");
-          fieldInput.type = "text";
+        fieldInput.type = key === "email" ? "email" : "text";
           fieldInput.placeholder = placeholder;
           fieldInput.value = value || "";
           fieldInput.style.width = "100%";
