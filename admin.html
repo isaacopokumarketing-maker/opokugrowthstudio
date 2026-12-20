@@ -497,6 +497,12 @@
     const customerList = document.getElementById("customer-list");
     const customerMessage = document.getElementById("customer-message");
     const customerSearch = document.getElementById("customer-search");
+    const newCustomerName = document.getElementById("new-customer-name");
+const newCustomerPhone = document.getElementById("new-customer-phone");
+const newCustomerEmail = document.getElementById("new-customer-email");
+const newCustomerBusiness = document.getElementById("new-customer-business");
+const addCustomerButton = document.getElementById("add-customer");
+const addCustomerMessage = document.getElementById("add-customer-message");
     const projectName = document.getElementById("project-name");
 const projectCustomer = document.getElementById("project-customer");
 const projectStatus = document.getElementById("project-status");
@@ -1073,6 +1079,74 @@ async function loadCustomers() {
 
     
 
+
+
+// Add New Customer button handler
+addCustomerButton.addEventListener("click", async () => {
+  const fullName = newCustomerName.value.trim();
+  const phone = newCustomerPhone.value.trim();
+  const email = newCustomerEmail.value.trim();
+  const businessType = newCustomerBusiness.value.trim();
+
+  if (!fullName) {
+    addCustomerMessage.textContent =
+      "Please enter the customer name.";
+    newCustomerName.focus();
+    return;
+  }
+
+  addCustomerButton.disabled = true;
+  addCustomerButton.textContent = "Adding...";
+  addCustomerMessage.textContent = "";
+
+  try {
+    const response = await fetch("/api/admin/customers", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        full_name: fullName,
+        phone: phone,
+        email: email,
+        business_type: businessType
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      if (response.status === 401) {
+        showLogin();
+        loginMessage.textContent =
+          "Your session has expired. Please sign in again.";
+        return;
+      }
+
+      throw new Error(
+        result.message || "Unable to add customer."
+      );
+    }
+
+    addCustomerMessage.textContent =
+      result.message || "Customer created successfully.";
+
+    newCustomerName.value = "";
+    newCustomerPhone.value = "";
+    newCustomerEmail.value = "";
+    newCustomerBusiness.value = "";
+
+    await loadCustomers();
+
+  } catch (error) {
+    addCustomerMessage.textContent =
+      error.message || "Unable to add customer.";
+  } finally {
+    addCustomerButton.disabled = false;
+    addCustomerButton.textContent = "Add Customer";
+  }
+});
+    
 async function showDashboard(email) {
   loginSection.classList.add("hidden");
   dashboardSection.classList.remove("hidden");
