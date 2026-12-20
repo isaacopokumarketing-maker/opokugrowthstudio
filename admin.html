@@ -1502,6 +1502,13 @@ if (!response.ok || !result.success) {
   );
 }
     const projects = result.projects || [];
+    // Update active projects summary
+const activeProjects = projects.filter(
+  project => project.status !== "Completed"
+);
+
+document.getElementById("summary-active-projects").textContent =
+  activeProjects.length;
     projectList.replaceChildren();
 
     const searchTerm = projectSearch.value
