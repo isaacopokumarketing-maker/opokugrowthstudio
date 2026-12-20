@@ -1379,10 +1379,7 @@ const data = parsed.data;
             }, 400);
           }
 
-          if (
-            followUpDate &&
-            !/^\d{4}-\d{2}-\d{2}$/.test(followUpDate)
-          ) {
+      if (followUpDate && !isValidDate(followUpDate)) {
             return json({
               success: false,
               message: "Invalid follow-up date."
@@ -1461,10 +1458,7 @@ const data = parsed.data;
             }, 400);
           }
 
-          if (
-            followUpDate &&
-            !/^\d{4}-\d{2}-\d{2}$/.test(followUpDate)
-          ) {
+        if (followUpDate && !isValidDate(followUpDate)) {
             return json({
               success: false,
               message: "Invalid follow-up date."
