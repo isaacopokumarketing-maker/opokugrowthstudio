@@ -947,6 +947,101 @@ if (url.pathname === "/api/admin/logout") {
     }
       
 
+// Protected Resources subscribers
+if (url.pathname === "/api/admin/resource-waitlist") {
+  const session = await verifySession(
+    request,
+    env.SESSION_SECRET || "",
+    env.DB
+  );
+
+  if (!session) {
+    return json({
+      success: false,
+      message: "Please log in to access subscribers."
+    }, 401);
+  }
+
+  try {
+    // GET: Load Resources subscribers
+    if (request.method === "GET") {
+      const result = await env.DB.prepare(`
+        SELECT id, email, created_at
+        FROM resource_waitlist
+        ORDER BY created_at DESC
+      `).all();
+
+      return json({
+        success: true,
+        subscribers: result.results || []
+      });
+    }
+
+    // DELETE: Remove a subscriber
+    if (request.method === "DELETE") {
+      if (!sameOrigin(request)) {
+        return json({
+          success: false,
+          message: "Request not allowed."
+        }, 403);
+      }
+
+      const parsed = await readJson(request, 2048);
+
+      if (!parsed.success) {
+        return json({
+          success: false,
+          message: "Invalid request data."
+        }, parsed.status);
+      }
+
+      const subscriberId = Number(
+        parsed.data.subscriberId
+      );
+
+      if (
+        !Number.isSafeInteger(subscriberId) ||
+        subscriberId <= 0
+      ) {
+        return json({
+          success: false,
+          message: "Invalid subscriber ID."
+        }, 400);
+      }
+
+      const result = await env.DB.prepare(`
+        DELETE FROM resource_waitlist
+        WHERE id = ?
+      `).bind(subscriberId).run();
+
+      if (result.meta.changes === 0) {
+        return json({
+          success: false,
+          message: "Subscriber not found."
+        }, 404);
+      }
+
+      return json({
+        success: true,
+        message: "Subscriber deleted successfully."
+      });
+    }
+
+    return json({
+      success: false,
+      message: "Method not allowed."
+    }, 405);
+
+  } catch (error) {
+    console.error("Resources subscribers error:", error);
+
+    return json({
+      success: false,
+      message: "Unable to process subscribers request."
+    }, 500);
+  }
+}
+
     // Protected CRM customers
     if (url.pathname === "/api/admin/customers") {
 const session = await verifySession(
