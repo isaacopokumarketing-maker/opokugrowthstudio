@@ -9,6 +9,11 @@
 
   <meta name="theme-color" content="#101827">
 
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Digital Resources | Opoku Digital Growth Studio">
+  <meta property="og:description" content="Discover practical digital guides, business templates, e-books and learning resources for smarter business growth.">
+  <meta property="og:url" content="https://opokugrowthstudio.isaacopokumarketing.workers.dev/resources.html">
+
   <title>Digital Resources | Opoku Digital Growth Studio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +32,7 @@
     <div class="container nav-container">
 
       <a href="index.html" class="brand" aria-label="Opoku Digital Growth Studio home">
-        <img src="logo.png" alt="Opoku Digital Growth Studio logo">
+        <span class="resources-logo-mark" aria-hidden="true">OG</span>
 
         <span class="brand-text">
           <strong>OPOKU</strong>
@@ -79,7 +84,7 @@
         </a>
 
       </div>
-      </section>
+    </section>
 
     <!-- RESOURCE CATALOGUE -->
     <section class="section resources-catalogue" id="resource-catalogue">
@@ -102,84 +107,157 @@
 
         <div class="resource-category-grid">
 
-          <article class="resource-category-card">
+          <a href="#resource-waitlist" class="resource-category-card">
             <span class="resource-category-number">01</span>
             <h3>Digital Marketing</h3>
             <p>
               Practical marketing guides, social media strategies
               and resources for building a stronger online presence.
             </p>
-          </article>
+            <span class="resource-card-link">Explore resources →</span>
+          </a>
 
-          <article class="resource-category-card">
+          <a href="#resource-waitlist" class="resource-category-card">
             <span class="resource-category-number">02</span>
             <h3>Business Templates</h3>
             <p>
               Ready-to-customise business and marketing templates
               designed to make everyday work easier.
             </p>
-          </article>
+            <span class="resource-card-link">Explore resources →</span>
+          </a>
 
-          <article class="resource-category-card">
+          <a href="#resource-waitlist" class="resource-category-card">
             <span class="resource-category-number">03</span>
-            <h3>Website & SEO Resources</h3>
+            <h3>Website &amp; SEO Resources</h3>
             <p>
               Helpful website planning tools, SEO checklists
               and resources for improving online visibility.
             </p>
-          </article>
+            <span class="resource-card-link">Explore resources →</span>
+          </a>
 
-          <article class="resource-category-card">
+          <a href="#resource-waitlist" class="resource-category-card">
             <span class="resource-category-number">04</span>
-            <h3>E-books & Learning</h3>
+            <h3>E-books &amp; Learning</h3>
             <p>
               Digital books, practical workbooks and educational
               materials for continuous learning.
             </p>
-          </article>
+            <span class="resource-card-link">Explore resources →</span>
+          </a>
 
         </div>
-        <!-- FEATURED RESOURCES -->
-        <div class="featured-resources">
 
-          <div class="section-heading">
+        <!-- WAITLIST -->
+        <section class="resources-waitlist" id="resource-waitlist">
+
+          <div class="resources-waitlist-content">
             <span class="eyebrow">COMING SOON</span>
 
             <h2>
-              Resources to Help You
-              <span>Grow with Confidence.</span>
+              Something Valuable
+              <span>Is on the Way.</span>
             </h2>
 
             <p>
-              We're preparing practical digital products,
-              guides and learning materials to help you
-              take your next step in business and digital growth.
+              We're preparing practical digital products, guides,
+              templates and learning materials to help you take
+              your next step in business and digital growth.
             </p>
-          </div>
-
-          <div class="resources-coming-soon">
-            <span class="resource-category-number">NEW RESOURCES</span>
-
-            <h3>Something Valuable Is on the Way.</h3>
 
             <p>
-              Our digital resource collection is being prepared.
-              Check back soon for practical tools and learning materials.
+              Join the notification list and be among the first
+              to hear when our resources become available.
             </p>
           </div>
 
+          <form id="resource-waitlist-form"
+                class="resource-waitlist-form">
+
+            <label for="resource-waitlist-email">
+              Your email address
+            </label>
+
+            <div class="resource-waitlist-input-group">
+              <input
+                type="email"
+                id="resource-waitlist-email"
+                name="email"
+                placeholder="Enter your email address"
+                autocomplete="email"
+                required
+              >
+
+              <button type="submit" class="btn btn-primary">
+                Notify Me
+              </button>
+            </div>
+
+            <p id="resource-waitlist-message"
+               class="resource-waitlist-message"
+               role="status"
+               aria-live="polite"></p>
+
+            <small>
+              We'll only use your email to notify you about new resources.
+            </small>
+
+          </form>
+
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ABOUT THE FOUNDER -->
+    <section class="resources-about" id="about">
+      <div class="container resources-about-container">
+
+        <div class="resources-founder-photo">
+          <div class="resources-founder-photo-placeholder"
+               aria-label="Founder photo placeholder">
+            IO
+          </div>
         </div>
+
+        <div class="resources-about-content">
+          <span class="eyebrow">THE PERSON BEHIND THE STUDIO</span>
+
+          <h2>Meet the Person Behind Opoku Digital Growth Studio</h2>
+
+          <p>
+            I'm Isaac Opoku, the founder of Opoku Digital Growth Studio.
+            My work is driven by a passion for digital innovation,
+            website development, and strategic online marketing.
+            I established the studio with a clear vision: to help
+            businesses strengthen their digital presence, connect
+            with the right audiences, and create meaningful
+            opportunities for growth.
+          </p>
+
+          <p class="resources-founder-promise">
+            Thoughtful digital solutions. Meaningful growth. Lasting impact.
+          </p>
+
+          <a href="#contact" class="btn btn-primary">
+            Message Me on WhatsApp →
+          </a>
+        </div>
+
       </div>
     </section>
 
   </main>
+
   <!-- FOOTER -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="contact">
     <div class="container footer-container">
 
       <div class="footer-brand">
         <a href="index.html" class="brand">
-          <img src="logo.png" alt="Opoku Digital Growth Studio logo">
+          <span class="resources-logo-mark" aria-hidden="true">OG</span>
+
           <span class="brand-text">
             <strong>OPOKU</strong>
             <small>DIGITAL GROWTH STUDIO</small>
@@ -198,21 +276,32 @@
         <a href="services.html">Services</a>
         <a href="resources.html">Resources</a>
         <a href="contact.html">Contact</a>
+        <a href="#about">About</a>
       </div>
 
       <div class="footer-links">
         <h3>Get in Touch</h3>
-        <a href="https://wa.me/233595302576">WhatsApp Us</a>
-        <a href="mailto:isaacopokumarketing@gmail.com">Email Us</a>
+        <a href="https://wa.me/233595302576"
+           target="_blank"
+           rel="noopener noreferrer">
+          WhatsApp Us
+        </a>
+
+        <a href="mailto:isaacopokumarketing@gmail.com">
+          Email Us
+        </a>
       </div>
 
     </div>
 
     <div class="container footer-bottom">
       <p>
-        © 2026 Opoku Digital Growth Studio. All rights reserved.
+        © <span id="current-year">2026</span>
+        Opoku Digital Growth Studio. All rights reserved.
       </p>
     </div>
   </footer>
+
 </body>
 </html>
+
