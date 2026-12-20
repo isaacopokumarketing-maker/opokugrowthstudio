@@ -425,6 +425,41 @@ textarea,
   display: block;
   margin: 0 auto 8px;
 }
+  /* Dashboard Navigation */
+.admin-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px;
+  margin-bottom: 20px;
+  background: #FFFFFF;
+  border: 1px solid #DCE5DF;
+  border-radius: 12px;
+}
+
+.admin-nav a {
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #14513B;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.admin-nav a:hover {
+  background: #E8F8F1;
+}
+
+/* Keep section headings visible after navigation */
+#enquiries-section,
+#customers-section,
+#projects-section,
+#resource-subscribers-section {
+  scroll-margin-top: 90px;
+}
 </style>
 
 </head>
@@ -461,7 +496,13 @@ textarea,
 
 <section id="dashboard-section" class="hidden">
 
-
+<!-- Dashboard Navigation -->
+<nav class="admin-nav" aria-label="Admin sections">
+  <a href="#enquiries-section">Enquiries</a>
+  <a href="#customers-section">Customers</a>
+  <a href="#projects-section">Projects</a>
+  <a href="#resource-subscribers-section">Subscribers</a>
+</nav>
 <!-- Dashboard Header -->
 <header class="admin-header dashboard-header">
   <div class="header-brand">
@@ -481,7 +522,7 @@ textarea,
 </header>
 
   <!-- Customer Enquiries -->
-  <div class="admin-card">
+  <div class="admin-card" id="enquiries-section">
     <h2>Customer Enquiries</h2>
     <p id="enquiry-count">Loading enquiries...</p>
     <div id="enquiry-list" aria-live="polite"></div>
@@ -489,7 +530,7 @@ textarea,
   </div>
 
   <!-- Customer Management -->
-  <div class="admin-card">
+  <div class="admin-card" id="customers-section">
     <h2>Customer Management</h2>
     <p>View customer records, search customers, manage notes and plan follow-ups.</p>
 <h3>Add New Customer</h3>
@@ -547,7 +588,7 @@ textarea,
   </div>
 
   <!-- Project Management -->
-  <div class="admin-card">
+  <div class="admin-card" id="projects-section">
     <h2>Project Management</h2>
     <p>Create and track customer projects.</p>
 
