@@ -389,6 +389,87 @@ export default {
       }
     }
 
+    // Save Resources email waitlist subscriptions
+    if (url.pathname === "/api/resource-waitlist") {
+      if (request.method !== "POST") {
+        return json({
+          success: false,
+          message: "Method not allowed."
+        }, 405);
+      }
+
+      if (!sameOrigin(request)) {
+        return json({
+          success: false,
+          message: "Request not allowed."
+        }, 403);
+      }
+
+      const ip =
+        request.headers.get("CF-Connecting-IP") || "unknown";
+
+      const { success } = await env.ENQUIRY_LIMITER.limit({
+        key: "resource-waitlist:" + ip
+      });
+
+      if (!success) {
+        return json({
+          success: false,
+          message: "Too many attempts. Please try again later."
+        }, 429);
+      }
+
+      try {
+        const parsed = await readJson(request, 2048);
+
+        if (!parsed.success) {
+          return json({
+            success: false,
+            message: parsed.status === 413
+              ? "Request data is too large."
+              : "Invalid request data."
+          }, parsed.status);
+        }
+
+        const email = String(parsed.data.email || "")
+          .trim()
+          .toLowerCase();
+
+        if (
+          email.length > 254 ||
+          !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+        ) {
+          return json({
+            success: false,
+            message: "Please provide a valid email address."
+          }, 400);
+        }
+
+        const result = await env.DB.prepare(`
+          INSERT OR IGNORE INTO resource_waitlist (email)
+          VALUES (?)
+        `).bind(email).run();
+
+        if (result.meta.changes === 0) {
+          return json({
+            success: true,
+            message: "This email is already on our notification list. Thank you!"
+          }, 200);
+        }
+
+        return json({
+          success: true,
+          message: "Thank you! Your email has been added successfully. We'll notify you when new resources arrive."
+        }, 201);
+
+      } catch {
+        return json({
+          success: false,
+          message: "Unable to save your email. Please try again later."
+        }, 500);
+      }
+    }
+
     // Admin login
     if (url.pathname === "/api/admin/login") {
       if (request.method !== "POST") {
