@@ -1067,9 +1067,11 @@ word-spacing: normal;
 }
 
 .footer-brand .brand img {
-  width: 95px;
-  height: 95px;
+  width: 125px !important;
+  height: 125px !important;
+  max-width: none;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .footer-brand .brand-text {
