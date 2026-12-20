@@ -2946,3 +2946,14 @@ button:focus-visible {
     width: 100%;
   }
 }
+@media (max-width: 599px) {
+  .premium-footer .footer-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .premium-footer .footer-cta-actions a {
+    width: 100%;
+  }
+}
