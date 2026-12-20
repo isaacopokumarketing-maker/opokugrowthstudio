@@ -284,6 +284,140 @@ hr {
     width: 100%;
   }
 }
+  
+/* Compact dashboard header */
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.header-brand img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.header-title h1 {
+  margin: 0;
+  font-size: 23px;
+  color: #FFFFFF;
+}
+
+.header-title p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: #E0EAE4;
+}
+
+.header-account {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.header-account p {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.header-account button {
+  min-height: 40px;
+  padding: 8px 13px;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .dashboard-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .header-brand img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .header-title h1 {
+    font-size: 19px;
+  }
+
+  .header-account {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Consistent button system */
+button,
+.admin-button {
+  min-height: 48px;
+  border-radius: 10px;
+}
+
+.btn-primary {
+  width: 100%;
+  background: #059669;
+  color: #FFFFFF;
+}
+
+.btn-edit {
+  background: #FFFFFF;
+  color: #059669;
+  border: 1px solid #059669;
+}
+
+.btn-delete {
+  background: #C93636;
+  color: #FFFFFF;
+}
+
+/* Prevent horizontal overflow */
+* {
+  box-sizing: border-box;
+}
+
+input,
+select,
+textarea,
+.admin-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.admin-wrapper {
+  overflow-x: hidden;
+}
+
+.admin-card {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 360px) {
+  .admin-wrapper {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .admin-card {
+    padding: 14px;
+  }
+}
+
 </style>
 
 </head>
@@ -320,19 +454,24 @@ hr {
 
 <section id="dashboard-section" class="hidden">
 
-  <!-- Dashboard Header -->
-  <div class="admin-card">
-    <div class="admin-toolbar">
-      <div>
-        <h1>CRM Dashboard</h1>
-        <p id="admin-welcome">Welcome back.</p>
-      </div>
 
-      <button class="admin-button" id="logout-button" type="button">
-        Log Out
-      </button>
+<!-- Dashboard Header -->
+<header class="admin-header dashboard-header">
+  <div class="header-brand">
+    <img src="opoku-icon-2.png" alt="Opoku Digital Growth Studio logo">
+    <div class="header-title">
+      <h1>CRM Dashboard</h1>
+      <p>Private Administration Portal</p>
     </div>
   </div>
+
+  <div class="header-account">
+    <p id="admin-welcome">Welcome back.</p>
+    <button class="admin-button" id="logout-button" type="button">
+      Log Out
+    </button>
+  </div>
+</header>
 
   <!-- Customer Enquiries -->
   <div class="admin-card">
