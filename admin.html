@@ -1631,7 +1631,25 @@ function showLogin() {
   enquiryList.replaceChildren();
   customerList.replaceChildren();
   projectList.replaceChildren();
+  const resourceSubscriberList = document.getElementById(
+  "resource-subscriber-list"
+);
 
+resourceSubscriberList.replaceChildren();
+
+document.getElementById(
+  "resource-subscriber-count"
+).textContent = "Sign in to view subscribers.";
+
+document.getElementById(
+  "resource-subscriber-message"
+).textContent = "";
+
+document.getElementById(
+  "resource-subscriber-search"
+).value = "";
+
+resourceSubscriberRecords = [];
   document.getElementById("enquiry-count").textContent =
     "Sign in to view enquiries.";
 
