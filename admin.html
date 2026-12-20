@@ -1033,6 +1033,7 @@ async function loadCustomers() {
 }
 
     
+
 async function showDashboard(email) {
   loginSection.classList.add("hidden");
   dashboardSection.classList.remove("hidden");
@@ -1040,13 +1041,12 @@ async function showDashboard(email) {
   document.getElementById("admin-welcome").textContent =
     "Signed in as " + email;
 
-    loadEnquiries();
+  loadEnquiries();
   loadCustomers();
   await loadProjectCustomers();
   await loadProjects();
+  await loadResourceSubscribers();
 }
-
-
 
 let projectCustomerRecords = [];
 
