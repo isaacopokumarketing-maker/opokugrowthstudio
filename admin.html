@@ -1555,6 +1555,10 @@ addCustomerButton.addEventListener("click", async () => {
   addCustomerButton.disabled = true;
   addCustomerButton.textContent = "Adding...";
   addCustomerMessage.textContent = "";
+  addCustomerMessage.classList.remove(
+  "admin-message-success",
+  "admin-message-error"
+);
 
   try {
     const response = await fetch("/api/admin/customers", {
