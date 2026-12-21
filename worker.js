@@ -276,30 +276,32 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Database health check
-    if (url.pathname === "/api/health") {
-      if (request.method !== "GET") {
-        return json({
-          success: false,
-          message: "Method not allowed."
-        }, 405);
-      }
+    
+// Database health check
+if (url.pathname === "/api/health") {
+  if (request.method !== "GET") {
+    return json({
+      success: false,
+      message: "Method not allowed."
+    }, 405);
+  }
 
-      try {
-        await env.DB.prepare("SELECT 1").first();
+  try {
+    await env.DB.prepare("SELECT 1").first();
 
-        return json({
-          success: true,
-          message: "Database connected."
-        });
+    return json({
+      success: true,
+      message: "Service is operational."
+    });
 
-      } catch {
-        return json({
-          success: false,
-          message: "Database connection failed."
-        }, 500);
-      }
-    }
+  } catch {
+    return json({
+      success: false,
+      message: "Service temporarily unavailable."
+    }, 503);
+  }
+}
+
 
     // Save public customer enquiries
     if (url.pathname === "/api/enquiries") {
