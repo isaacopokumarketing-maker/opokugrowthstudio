@@ -1189,14 +1189,18 @@ customerMessage.textContent =
               );
             }
 
-            customerMessage.textContent =
-              "Customer deleted successfully.";
-
+         customerMessage.classList.remove("admin-message-error");
+customerMessage.classList.add("admin-message-success");
+customerMessage.textContent =
+  "Customer deleted successfully.";
             await loadCustomers();
 
-          } catch (error) {
-            customerMessage.textContent =
-              error.message || "Unable to delete customer.";
+} catch (error) {
+  customerMessage.classList.remove("admin-message-success");
+  customerMessage.classList.add("admin-message-error");
+  customerMessage.textContent =
+    error.message || "Unable to delete customer.";
+}
           } finally {
             deleteCustomerButton.disabled = false;
             deleteCustomerButton.textContent = "Delete Customer";
