@@ -522,7 +522,22 @@ textarea,
   padding: 18px;
   box-shadow: 0 3px 12px rgba(16, 24, 39, 0.05);
 }
+.summary-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
 
+.summary-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(16, 24, 39, 0.10);
+}
+
+.summary-link:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
 .summary-card p {
   margin: 0 0 12px;
   color: #52635B;
