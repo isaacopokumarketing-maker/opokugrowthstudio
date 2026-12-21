@@ -309,7 +309,12 @@ export default {
           message: "Method not allowed."
         }, 405);
       }
-
+      if (!sameOrigin(request)) {
+        return json({
+          success: false,
+          message: "Request not allowed."
+        }, 403);
+      }
       const ip =
         request.headers.get("CF-Connecting-IP") || "unknown";
 
