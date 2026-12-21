@@ -1954,11 +1954,15 @@ message.textContent = error.message;
               "Unable to delete project."
             );
           }
-
+message.classList.remove("admin-message-error");
+message.classList.add("admin-message-success");
+message.textContent = "Project deleted successfully.";
           await loadProjects();
 
         } catch (error) {
-          message.textContent = error.message;
+          message.classList.remove("admin-message-success");
+message.classList.add("admin-message-error");
+message.textContent = error.message;
           deleteButton.disabled = false;
           deleteButton.textContent = "Delete Project";
         }
