@@ -1585,9 +1585,11 @@ addCustomerButton.addEventListener("click", async () => {
       );
     }
 
-    addCustomerMessage.textContent =
-      result.message || "Customer created successfully.";
+    addCustomerMessage.classList.remove("admin-message-error");
+addCustomerMessage.classList.add("admin-message-success");
 
+addCustomerMessage.textContent =
+  result.message || "Customer created successfully.";
     newCustomerName.value = "";
     newCustomerPhone.value = "";
     newCustomerEmail.value = "";
