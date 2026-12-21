@@ -2018,8 +2018,11 @@ createProjectButton.addEventListener("click", async () => {
       );
     }
 
-    projectMessage.textContent =
-      "Project created successfully.";
+    projectMessage.classList.remove("admin-message-error");
+projectMessage.classList.add("admin-message-success");
+
+projectMessage.textContent =
+  "Project created successfully.";
 
     projectName.value = "";
     projectCustomer.value = "";
@@ -2029,8 +2032,11 @@ createProjectButton.addEventListener("click", async () => {
     await loadProjects();
 
   } catch (error) {
-    projectMessage.textContent =
-      error.message || "Unable to create project.";
+    projectMessage.classList.remove("admin-message-success");
+projectMessage.classList.add("admin-message-error");
+
+projectMessage.textContent =
+  error.message || "Unable to create project.";
   } finally {
     createProjectButton.disabled = false;
     createProjectButton.textContent = "Create Project";
