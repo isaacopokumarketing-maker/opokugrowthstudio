@@ -2395,8 +2395,11 @@ async function editEnquiry(enquiry) {
   const trimmedService = service.trim();
 
   if (!trimmedService || trimmedService.length > 150) {
-    dashboardMessage.textContent =
-      "Service is required and must be 150 characters or fewer.";
+    dashboardMessage.classList.remove("admin-message-success");
+dashboardMessage.classList.add("admin-message-error");
+dashboardMessage.textContent =
+  "Service is required and must be 150 characters or fewer.";
+      
     return;
   }
 
@@ -2408,8 +2411,11 @@ async function editEnquiry(enquiry) {
   if (projectDetails === null) return;
 
   if (projectDetails.length > 5000) {
-    dashboardMessage.textContent =
-      "Project details must be 5000 characters or fewer.";
+    dashboardMessage.classList.remove("admin-message-success");
+dashboardMessage.classList.add("admin-message-error");
+dashboardMessage.textContent =
+  "Project details must be 5000 characters or fewer.";
+      
     return;
   }
 
@@ -2441,15 +2447,23 @@ async function editEnquiry(enquiry) {
   );
 }
 
-    dashboardMessage.textContent =
-      result.message || "Enquiry updated successfully.";
+    dashboardMessage.classList.remove("admin-message-error");
+dashboardMessage.classList.add("admin-message-success");
+dashboardMessage.textContent =
+  result.message || "Enquiry updated successfully.";
+      
 
     await loadEnquiries();
 
   } catch (error) {
-    dashboardMessage.textContent =
-      error.message || "Unable to edit enquiry.";
-  }
+  dashboardMessage.classList.remove("admin-message-success");
+  dashboardMessage.classList.add("admin-message-error");
+  dashboardMessage.textContent =
+    error.message || "Unable to edit enquiry.";
+}
+    
+      
+  
 }
     async function deleteEnquiry(enquiry, button) {
   const confirmed = confirm(
