@@ -1497,8 +1497,11 @@ updateFollowUpSummary();
     renderCustomers(customerSearch.value);
 
   } catch (error) {
+    document.getElementById("customer-count").textContent =
+      "Customers could not be loaded.";
+
     customerMessage.textContent =
-      error.message || "Unable to load customers.";
+      error.message || "Please try again later.";
   }
 }
 
