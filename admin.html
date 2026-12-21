@@ -1881,8 +1881,11 @@ deleteButton.style.marginTop = "14px";
             );
           }
 
-          message.textContent =
-            "Project updated successfully.";
+          message.classList.remove("admin-message-error");
+message.classList.add("admin-message-success");
+
+message.textContent =
+  "Project updated successfully.";
 
           await loadProjects();
 
