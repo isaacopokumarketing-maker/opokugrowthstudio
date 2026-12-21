@@ -1597,9 +1597,13 @@ addCustomerMessage.textContent =
 
     await loadCustomers();
 
-  } catch (error) {
-    addCustomerMessage.textContent =
-      error.message || "Unable to add customer.";
+ } catch (error) {
+  addCustomerMessage.classList.remove("admin-message-success");
+  addCustomerMessage.classList.add("admin-message-error");
+
+  addCustomerMessage.textContent =
+    error.message || "Unable to add customer.";
+}
   } finally {
     addCustomerButton.disabled = false;
     addCustomerButton.textContent = "Add Customer";
