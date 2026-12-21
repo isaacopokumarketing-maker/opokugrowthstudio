@@ -1890,7 +1890,9 @@ message.textContent =
           await loadProjects();
 
         } catch (error) {
-          message.textContent = error.message;
+        message.classList.remove("admin-message-success");
+message.classList.add("admin-message-error");
+message.textContent = error.message;
         } finally {
           updateButton.disabled = false;
           updateButton.textContent = "Save Project Changes";
