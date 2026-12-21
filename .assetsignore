@@ -1,4 +1,5 @@
 worker.js
+wrangler.json
 wrangler.jsonc
 .dev.vars
 .env
