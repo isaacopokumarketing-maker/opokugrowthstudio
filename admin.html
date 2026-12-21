@@ -2186,16 +2186,25 @@ function renderResourceSubscribers() {
           );
         }
 
-        document.getElementById(
-          "resource-subscriber-message"
-        ).textContent = "Subscriber deleted successfully.";
+      const subscriberMessage = document.getElementById(
+  "resource-subscriber-message"
+);
 
+subscriberMessage.classList.remove("admin-message-error");
+subscriberMessage.classList.add("admin-message-success");
+subscriberMessage.textContent = "Subscriber deleted successfully.";
         await loadResourceSubscribers();
 
       } catch (error) {
-        document.getElementById(
-          "resource-subscriber-message"
-        ).textContent = error.message;
+        const subscriberMessage = document.getElementById(
+  "resource-subscriber-message"
+);
+
+subscriberMessage.classList.remove("admin-message-success");
+subscriberMessage.classList.add("admin-message-error");
+subscriberMessage.textContent = error.message;
+          
+        
 
         deleteButton.disabled = false;
         deleteButton.textContent = "Delete Subscriber";
