@@ -5,7 +5,11 @@ function json(data, status = 200, extraHeaders = {}) {
     status,
     headers: {
       "Cache-Control": "no-store",
+      "Strict-Transport-Security": "max-age=31536000",
+      "X-Frame-Options": "SAMEORIGIN",
       "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
       ...extraHeaders
     }
   });
