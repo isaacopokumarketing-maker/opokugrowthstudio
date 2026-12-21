@@ -1364,7 +1364,11 @@ updateFollowUpSummary();
                 if (!confirmed) {
                   return;
                 }
-
+projectListMessage.textContent = "";
+projectListMessage.classList.remove(
+  "admin-message-success",
+  "admin-message-error"
+);
                 deleteButton.disabled = true;
                 deleteButton.textContent = "Deleting...";
 
