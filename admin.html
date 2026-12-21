@@ -2533,12 +2533,17 @@ async function editEnquiry(enquiry) {
         }
 
         badge.textContent = "Status: " + newStatus;
-        dashboardMessage.textContent =
-          "Enquiry status updated successfully.";
-
-      } catch (error) {
-        dashboardMessage.textContent =
-          error.message || "Unable to update status.";
+        dashboardMessage.classList.remove("admin-message-error");
+dashboardMessage.classList.add("admin-message-success");
+dashboardMessage.textContent =
+  "Enquiry status updated successfully.";
+          
+    } catch (error) {
+  dashboardMessage.classList.remove("admin-message-success");
+  dashboardMessage.classList.add("admin-message-error");
+  dashboardMessage.textContent =
+    error.message || "Unable to update status.";
+}
       } finally {
         button.disabled = false;
         button.textContent = "Update Status";
