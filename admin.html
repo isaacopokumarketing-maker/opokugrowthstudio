@@ -1942,12 +1942,11 @@ deleteButton.style.marginTop = "14px";
       projectList.appendChild(card);
     });
 
-  } catch (error) {
+   } catch (error) {
     projectList.textContent =
       error.message || "Unable to load projects.";
   }
 }
-
 projectSearch.addEventListener("input", loadProjects);
 projectFilter.addEventListener("change", loadProjects);
 
