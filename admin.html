@@ -2170,8 +2170,16 @@ document.getElementById("summary-subscribers").textContent =
 
     renderResourceSubscribers();
 
-  } catch (error) {
-    subscriberList.textContent = error.message;
+   } catch (error) {
+    subscriberList.replaceChildren();
+
+    const errorMessage = document.createElement("p");
+    errorMessage.className = "empty-state";
+    errorMessage.textContent =
+      error.message || "Subscribers could not be loaded. Please try again later.";
+
+    subscriberList.appendChild(errorMessage);
+
     subscriberCount.textContent =
       "Unable to load subscribers.";
   }
