@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1132,19 +1131,18 @@ function updateFollowUpSummary() {
               );
             }
 
-          customerMessage.classList.remove("admin-message-error");
-customerMessage.classList.add("admin-message-success");
-customerMessage.textContent =
-  "Customer updated successfully.";
-
             await loadCustomers();
+
+            customerMessage.classList.remove("admin-message-error");
+            customerMessage.classList.add("admin-message-success");
+            customerMessage.textContent =
+              "Customer updated successfully.";
 
         } catch (error) {
   customerMessage.classList.remove("admin-message-success");
   customerMessage.classList.add("admin-message-error");
   customerMessage.textContent =
     error.message || "Unable to update customer.";
-}
           } finally {
             updateCustomerButton.disabled = false;
             updateCustomerButton.textContent = "Update Customer";
@@ -1189,18 +1187,18 @@ customerMessage.textContent =
               );
             }
 
-         customerMessage.classList.remove("admin-message-error");
-customerMessage.classList.add("admin-message-success");
-customerMessage.textContent =
-  "Customer deleted successfully.";
             await loadCustomers();
+
+            customerMessage.classList.remove("admin-message-error");
+            customerMessage.classList.add("admin-message-success");
+            customerMessage.textContent =
+              "Customer deleted successfully.";
 
 } catch (error) {
   customerMessage.classList.remove("admin-message-success");
   customerMessage.classList.add("admin-message-error");
   customerMessage.textContent =
     error.message || "Unable to delete customer.";
-}
           } finally {
             deleteCustomerButton.disabled = false;
             deleteCustomerButton.textContent = "Delete Customer";
@@ -1373,8 +1371,8 @@ updateFollowUpSummary();
                 if (!confirmed) {
                   return;
                 }
-projectListMessage.textContent = "";
-projectListMessage.classList.remove(
+customerMessage.textContent = "";
+customerMessage.classList.remove(
   "admin-message-success",
   "admin-message-error"
 );
@@ -1531,7 +1529,6 @@ customerMessage.textContent =
 
   customerMessage.textContent =
     error.message || "Unable to save note.";
-}
           } finally {
             saveButton.disabled = false;
             saveButton.textContent =
@@ -1634,7 +1631,6 @@ addCustomerMessage.textContent =
 
   addCustomerMessage.textContent =
     error.message || "Unable to add customer.";
-}
   } finally {
     addCustomerButton.disabled = false;
     addCustomerButton.textContent = "Add Customer";
@@ -1938,18 +1934,18 @@ deleteButton.style.marginTop = "14px";
             );
           }
 
-          message.classList.remove("admin-message-error");
-message.classList.add("admin-message-success");
-
-message.textContent =
-  "Project updated successfully.";
-
           await loadProjects();
 
+          projectListMessage.classList.remove("admin-message-error");
+          projectListMessage.classList.add("admin-message-success");
+          projectListMessage.textContent =
+            "Project updated successfully.";
+
         } catch (error) {
-        message.classList.remove("admin-message-success");
-message.classList.add("admin-message-error");
-message.textContent = error.message;
+          projectListMessage.classList.remove("admin-message-success");
+          projectListMessage.classList.add("admin-message-error");
+          projectListMessage.textContent =
+            error.message || "Unable to update project.";
         } finally {
           updateButton.disabled = false;
           updateButton.textContent = "Save Project Changes";
@@ -2157,6 +2153,16 @@ function renderResourceSubscribers() {
       deleteButton.disabled = true;
       deleteButton.textContent = "Deleting...";
 
+      const subscriberMessage = document.getElementById(
+        "resource-subscriber-message"
+      );
+
+      subscriberMessage.textContent = "";
+      subscriberMessage.classList.remove(
+        "admin-message-success",
+        "admin-message-error"
+      );
+
       try {
         const response = await fetch(
           "/api/admin/resource-waitlist",
@@ -2186,25 +2192,18 @@ function renderResourceSubscribers() {
           );
         }
 
-      const subscriberMessage = document.getElementById(
-  "resource-subscriber-message"
-);
-
-subscriberMessage.classList.remove("admin-message-error");
-subscriberMessage.classList.add("admin-message-success");
-subscriberMessage.textContent = "Subscriber deleted successfully.";
         await loadResourceSubscribers();
 
-      } catch (error) {
-        const subscriberMessage = document.getElementById(
-  "resource-subscriber-message"
-);
+        subscriberMessage.classList.remove("admin-message-error");
+        subscriberMessage.classList.add("admin-message-success");
+        subscriberMessage.textContent =
+          "Subscriber deleted successfully.";
 
-subscriberMessage.classList.remove("admin-message-success");
-subscriberMessage.classList.add("admin-message-error");
-subscriberMessage.textContent = error.message;
-          
-        
+      } catch (error) {
+        subscriberMessage.classList.remove("admin-message-success");
+        subscriberMessage.classList.add("admin-message-error");
+        subscriberMessage.textContent =
+          error.message || "Unable to delete subscriber.";
 
         deleteButton.disabled = false;
         deleteButton.textContent = "Delete Subscriber";
@@ -2447,13 +2446,12 @@ dashboardMessage.textContent =
   );
 }
 
-    dashboardMessage.classList.remove("admin-message-error");
-dashboardMessage.classList.add("admin-message-success");
-dashboardMessage.textContent =
-  result.message || "Enquiry updated successfully.";
-      
-
     await loadEnquiries();
+
+    dashboardMessage.classList.remove("admin-message-error");
+    dashboardMessage.classList.add("admin-message-success");
+    dashboardMessage.textContent =
+      result.message || "Enquiry updated successfully.";
 
   } catch (error) {
   dashboardMessage.classList.remove("admin-message-success");
@@ -2500,13 +2498,12 @@ dashboardMessage.textContent =
     result.message || "Unable to delete enquiry."
   );
 }
-    dashboardMessage.classList.remove("admin-message-error");
-dashboardMessage.classList.add("admin-message-success");
-dashboardMessage.textContent =
-  result.message || "Enquiry deleted successfully.";
-      
-
     await loadEnquiries();
+
+    dashboardMessage.classList.remove("admin-message-error");
+    dashboardMessage.classList.add("admin-message-success");
+    dashboardMessage.textContent =
+      result.message || "Enquiry deleted successfully.";
 
   } catch (error) {
   dashboardMessage.classList.remove("admin-message-success");
@@ -2564,7 +2561,6 @@ dashboardMessage.textContent =
   dashboardMessage.classList.add("admin-message-error");
   dashboardMessage.textContent =
     error.message || "Unable to update status.";
-}
       } finally {
         button.disabled = false;
         button.textContent = "Update Status";
