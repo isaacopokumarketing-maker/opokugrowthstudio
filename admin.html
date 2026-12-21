@@ -2500,14 +2500,21 @@ dashboardMessage.textContent =
     result.message || "Unable to delete enquiry."
   );
 }
-    dashboardMessage.textContent =
-      result.message || "Enquiry deleted successfully.";
+    dashboardMessage.classList.remove("admin-message-error");
+dashboardMessage.classList.add("admin-message-success");
+dashboardMessage.textContent =
+  result.message || "Enquiry deleted successfully.";
+      
 
     await loadEnquiries();
 
   } catch (error) {
-    dashboardMessage.textContent =
-      error.message || "Unable to delete enquiry.";
+  dashboardMessage.classList.remove("admin-message-success");
+  dashboardMessage.classList.add("admin-message-error");
+  dashboardMessage.textContent =
+    error.message || "Unable to delete enquiry.";
+    
+      
     button.disabled = false;
     button.textContent = "Delete Enquiry";
   }
