@@ -1426,18 +1426,30 @@ projectListMessage.classList.remove(
                     cancelEditButton.style.display = "none";
                   }
 
-                  customerMessage.textContent =
-                    "Customer note deleted successfully.";
+                  customerMessage.classList.remove("admin-message-error");
+customerMessage.classList.add("admin-message-success");
+customerMessage.textContent =
+  "Customer note deleted successfully.";
+                    
 
                   await loadPreviousNotes();
 
                 } catch (error) {
-                  customerMessage.textContent =
-                    error.message || "Unable to delete note.";
+  customerMessage.classList.remove("admin-message-success");
+  customerMessage.classList.add("admin-message-error");
 
-                  deleteButton.disabled = false;
-                  deleteButton.textContent = "Delete Note";
-                }
+  customerMessage.textContent =
+    error.message || "Unable to delete note.";
+
+  deleteButton.disabled = false;
+  deleteButton.textContent = "Delete Note";
+}
+                
+                    
+
+                  
+                  
+                
               });
 
               noteCard.appendChild(deleteButton);
