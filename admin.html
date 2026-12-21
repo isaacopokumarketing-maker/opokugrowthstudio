@@ -2580,9 +2580,18 @@ async function editEnquiry(enquiry) {
           enquiryList.appendChild(card);
         });
 
-      } catch (error) {
-        dashboardMessage.textContent =
-          error.message || "Unable to load enquiries.";
+            } catch (error) {
+        enquiryList.replaceChildren();
+
+        const errorMessage = document.createElement("p");
+        errorMessage.className = "empty-state";
+        errorMessage.textContent =
+          error.message || "Enquiries could not be loaded. Please try again later.";
+
+        enquiryList.appendChild(errorMessage);
+
+        document.getElementById("enquiry-count").textContent =
+          "Unable to load enquiries.";
       }
     }
 document.getElementById("logout-button").addEventListener(
