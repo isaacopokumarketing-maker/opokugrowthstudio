@@ -479,7 +479,17 @@ textarea,
 .admin-nav a:hover {
   background: #E8F8F1;
 }
+.admin-nav a {
+  transition: background 0.2s ease, color 0.2s ease;
+}
 
+body:has(#enquiries-section:target) .admin-nav a[href="#enquiries-section"],
+body:has(#customers-section:target) .admin-nav a[href="#customers-section"],
+body:has(#projects-section:target) .admin-nav a[href="#projects-section"],
+body:has(#resource-subscribers-section:target) .admin-nav a[href="#resource-subscribers-section"] {
+  background: #E8F8F1;
+  color: #047857;
+}
   
 
 /* Keep section headings visible after navigation */
