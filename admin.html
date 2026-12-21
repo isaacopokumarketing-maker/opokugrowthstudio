@@ -109,7 +109,14 @@ p {
   box-shadow: var(--shadow);
   min-width: 0;
 }
+.admin-card {
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
 
+.admin-card:hover {
+  border-color: #C5D8CE;
+  box-shadow: 0 6px 20px rgba(16, 24, 39, 0.08);
+}
 .admin-form {
   display: flex;
   flex-direction: column;
