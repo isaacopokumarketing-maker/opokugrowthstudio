@@ -41,6 +41,11 @@ function isValidDate(value) {
 // Safely read JSON with a request body size limit
 async function readJson(request, maxBytes = 16384) {
   try {
+    const contentType = request.headers.get("Content-Type") || "";
+
+if (!/^application\/json(?:\s*;|$)/i.test(contentType)) {
+  return { success: false, status: 415 };
+}
     const contentLength = Number(
       request.headers.get("Content-Length")
     );
