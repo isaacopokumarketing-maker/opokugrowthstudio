@@ -1927,6 +1927,22 @@ const data = parsed.data;
       }
     }
     // Continue serving the public website
-    return env.ASSETS.fetch(request);
+const response = await env.ASSETS.fetch(request);
+
+const headers = new Headers(response.headers);
+
+headers.set("Strict-Transport-Security", "max-age=31536000");
+headers.set("X-Frame-Options", "SAMEORIGIN");
+headers.set("X-Content-Type-Options", "nosniff");
+headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+
+const newResponse = new Response(response.body, {
+  status: response.status,
+  statusText: response.statusText,
+  headers
+});
+
+return newResponse;
   }
 };
