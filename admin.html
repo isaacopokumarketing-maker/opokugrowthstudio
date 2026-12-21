@@ -1132,14 +1132,19 @@ function updateFollowUpSummary() {
               );
             }
 
-            customerMessage.textContent =
-              "Customer updated successfully.";
+          customerMessage.classList.remove("admin-message-error");
+customerMessage.classList.add("admin-message-success");
+customerMessage.textContent =
+  "Customer updated successfully.";
 
             await loadCustomers();
 
-          } catch (error) {
-            customerMessage.textContent =
-              error.message || "Unable to update customer.";
+        } catch (error) {
+  customerMessage.classList.remove("admin-message-success");
+  customerMessage.classList.add("admin-message-error");
+  customerMessage.textContent =
+    error.message || "Unable to update customer.";
+}
           } finally {
             updateCustomerButton.disabled = false;
             updateCustomerButton.textContent = "Update Customer";
