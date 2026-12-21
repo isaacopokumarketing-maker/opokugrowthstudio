@@ -1504,16 +1504,22 @@ projectListMessage.classList.remove(
             saveButton.textContent = "Save Note";
             cancelEditButton.style.display = "none";
 
-            customerMessage.textContent =
-              isEditing
-                ? "Customer note updated successfully."
-                : "Customer note saved successfully.";
+            customerMessage.classList.remove("admin-message-error");
+customerMessage.classList.add("admin-message-success");
 
+customerMessage.textContent =
+  isEditing
+    ? "Customer note updated successfully."
+    : "Customer note saved successfully.";
             await loadPreviousNotes();
 
           } catch (error) {
-            customerMessage.textContent =
-              error.message || "Unable to save note.";
+  customerMessage.classList.remove("admin-message-success");
+  customerMessage.classList.add("admin-message-error");
+
+  customerMessage.textContent =
+    error.message || "Unable to save note.";
+}
           } finally {
             saveButton.disabled = false;
             saveButton.textContent =
