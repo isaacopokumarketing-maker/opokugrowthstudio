@@ -1952,7 +1952,20 @@ headers.set("X-Frame-Options", "SAMEORIGIN");
 headers.set("X-Content-Type-Options", "nosniff");
 headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
 headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
-
+headers.set(
+  "Content-Security-Policy-Report-Only",
+  "default-src 'self'; " +
+  "base-uri 'self'; " +
+  "object-src 'none'; " +
+  "frame-ancestors 'self'; " +
+  "form-action 'self'; " +
+  "frame-src 'self'; " +
+  "script-src 'self'; " +
+  "style-src 'self' https://fonts.googleapis.com; " +
+  "font-src 'self' https://fonts.gstatic.com; " +
+  "img-src 'self'; " +
+  "connect-src 'self'"
+);
 const newResponse = new Response(response.body, {
   status: response.status,
   statusText: response.statusText,
