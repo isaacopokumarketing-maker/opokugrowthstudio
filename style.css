@@ -496,7 +496,7 @@ p {
 .phone-frame {
   position: relative;
   width: 100%;
-  max-width: 255px;
+  max-width: 190px;
   padding: 9px;
   background: linear-gradient(
     135deg,
