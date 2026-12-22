@@ -163,8 +163,8 @@ function updateFollowUpSummary() {
         card.appendChild(customerActions);
 
         const editCustomerForm = document.createElement("div");
-        editCustomerForm.style.display = "none";
-        editCustomerForm.style.marginBottom = "20px";
+        editCustomerForm.classList.add("customer-edit-form");
+        
         card.appendChild(editCustomerForm);
 
         const customerInputs = {};
