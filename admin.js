@@ -1,49 +1,52 @@
-
-    const loginSection = document.getElementById("login-section");
-    const dashboardSection = document.getElementById("dashboard-section");
-    const loginForm = document.getElementById("login-form");
-    const loginButton = document.getElementById("login-button");
-    const loginMessage = document.getElementById("login-message");
-    const dashboardMessage = document.getElementById("dashboard-message");
-    const enquiryList = document.getElementById("enquiry-list");
-    const customerList = document.getElementById("customer-list");
-    const customerMessage = document.getElementById("customer-message");
-    const customerSearch = document.getElementById("customer-search");
-    const newCustomerName = document.getElementById("new-customer-name");
+const loginSection = document.getElementById("login-section");
+const dashboardSection = document.getElementById("dashboard-section");
+const loginForm = document.getElementById("login-form");
+const loginButton = document.getElementById("login-button");
+const loginMessage = document.getElementById("login-message");
+const dashboardMessage = document.getElementById("dashboard-message");
+const enquiryList = document.getElementById("enquiry-list");
+const customerList = document.getElementById("customer-list");
+const customerMessage = document.getElementById("customer-message");
+const customerSearch = document.getElementById("customer-search");
+const newCustomerName = document.getElementById("new-customer-name");
 const newCustomerPhone = document.getElementById("new-customer-phone");
 const newCustomerEmail = document.getElementById("new-customer-email");
 const newCustomerBusiness = document.getElementById("new-customer-business");
 const addCustomerButton = document.getElementById("add-customer");
 const addCustomerMessage = document.getElementById("add-customer-message");
-    const projectName = document.getElementById("project-name");
+const projectName = document.getElementById("project-name");
 const projectCustomer = document.getElementById("project-customer");
 const projectStatus = document.getElementById("project-status");
 const projectNotes = document.getElementById("project-notes");
 const createProjectButton = document.getElementById("create-project");
 const projectMessage = document.getElementById("project-message");
-    const projectListMessage = document.getElementById("project-list-message");
+const projectListMessage = document.getElementById("project-list-message");
 const projectList = document.getElementById("project-list");
-    const projectSearch = document.getElementById("project-search");
+const projectSearch = document.getElementById("project-search");
 const projectFilter = document.getElementById("project-filter");
-    const allowedStatuses = [
-      "New",
-      "Contacted",
-      "In Progress",
-      "Completed"
-    ];
 
-    function normalizeStatus(value) {
-      const match = allowedStatuses.find(
-        status => status.toLowerCase() ===
-          String(value || "").toLowerCase()
-      );
-      return match || "New";
-    }
-        
+const allowedStatuses = [
+  "New",
+  "Contacted",
+  "In Progress",
+  "Completed"
+];
+
+function normalizeStatus(value) {
+  const match = allowedStatuses.find(
+    status => status.toLowerCase() ===
+      String(value || "").toLowerCase()
+  );
+
+  return match || "New";
+}
+
 async function loadCustomers() {
   customerList.replaceChildren();
+
   document.getElementById("customer-count").textContent =
     "Loading customers...";
+
   customerMessage.textContent = "";
 
   try {
@@ -64,42 +67,36 @@ async function loadCustomers() {
     }
 
     const customers = result.customers || [];
-// Update dashboard customer summary
-document.getElementById("summary-customers").textContent =
-  customers.length;
+
+    // Update dashboard customer summary
+    document.getElementById("summary-customers").textContent =
+      customers.length;
+
     let upcomingFollowUps = new Map();
-    
-function updateFollowUpSummary() {
-  let total = 0;
 
-  upcomingFollowUps.forEach(noteIds => {
-    total += noteIds.size;
-  });
+    function updateFollowUpSummary() {
+      let total = 0;
 
-  document.getElementById("summary-followups").textContent =
-    total;
-}
+      upcomingFollowUps.forEach(noteIds => {
+        total += noteIds.size;
+      });
+
+      document.getElementById("summary-followups").textContent =
+        total;
+    }
+
     function renderCustomers(searchTerm = "") {
-      
-
-
-  
-    
       customerList.replaceChildren();
 
       const query = searchTerm.trim().toLowerCase();
 
       const filteredCustomers = customers.filter(customer => {
         const searchableText = [
-  customer.full_name,
-  customer.phone,
-  customer.email,
-  customer.business_type
-].join(" ").toLowerCase();
-          
-          
-          
-        
+          customer.full_name,
+          customer.phone,
+          customer.email,
+          customer.business_type
+        ].join(" ").toLowerCase();
 
         return searchableText.includes(query);
       });
@@ -108,17 +105,17 @@ function updateFollowUpSummary() {
         "Showing " + filteredCustomers.length +
         " of " + customers.length + " customer record(s)";
 
-    if (filteredCustomers.length === 0) {
-  const emptyMessage = document.createElement("p");
+      if (filteredCustomers.length === 0) {
+        const emptyMessage = document.createElement("p");
 
-  emptyMessage.className = "empty-state";
-  emptyMessage.textContent =
-    query ? "No matching customers found." :
-    "No customers found.";
+        emptyMessage.className = "empty-state";
+        emptyMessage.textContent =
+          query ? "No matching customers found." :
+          "No customers found.";
 
-  customerList.appendChild(emptyMessage);
-  return;
-}
+        customerList.appendChild(emptyMessage);
+        return;
+      }
 
       filteredCustomers.forEach(customer => {
         const card = document.createElement("article");
@@ -127,6 +124,7 @@ function updateFollowUpSummary() {
         const heading = document.createElement("h3");
         heading.textContent =
           customer.full_name || "Unnamed customer";
+
         card.appendChild(heading);
 
         const fields = [
@@ -138,11 +136,13 @@ function updateFollowUpSummary() {
 
         fields.forEach(([label, value]) => {
           const paragraph = document.createElement("p");
+
           paragraph.textContent =
             label + ": " + (value || "Not provided");
+
           card.appendChild(paragraph);
         });
-        
+
         // Customer Edit and Delete Controls
 
         const customerActions = document.createElement("div");
@@ -152,19 +152,20 @@ function updateFollowUpSummary() {
         editCustomerButton.type = "button";
         editCustomerButton.className = "admin-button";
         editCustomerButton.textContent = "Edit Customer";
+
         customerActions.appendChild(editCustomerButton);
 
         const deleteCustomerButton = document.createElement("button");
         deleteCustomerButton.type = "button";
         deleteCustomerButton.textContent = "Delete Customer";
         deleteCustomerButton.classList.add("customer-delete-spacing");
-        customerActions.appendChild(deleteCustomerButton);
 
+        customerActions.appendChild(deleteCustomerButton);
         card.appendChild(customerActions);
 
         const editCustomerForm = document.createElement("div");
         editCustomerForm.classList.add("customer-edit-form");
-        
+
         card.appendChild(editCustomerForm);
 
         const customerInputs = {};
@@ -176,7 +177,8 @@ function updateFollowUpSummary() {
           ["business_type", "Business type", customer.business_type]
         ].forEach(([key, placeholder, value]) => {
           const fieldInput = document.createElement("input");
-        fieldInput.type = key === "email" ? "email" : "text";
+
+          fieldInput.type = key === "email" ? "email" : "text";
           fieldInput.placeholder = placeholder;
           fieldInput.value = value || "";
           fieldInput.classList.add("customer-field-input");
@@ -189,24 +191,30 @@ function updateFollowUpSummary() {
         updateCustomerButton.type = "button";
         updateCustomerButton.className = "admin-button";
         updateCustomerButton.textContent = "Update Customer";
+
         editCustomerForm.appendChild(updateCustomerButton);
 
         const cancelCustomerEdit = document.createElement("button");
         cancelCustomerEdit.type = "button";
         cancelCustomerEdit.textContent = "Cancel";
         cancelCustomerEdit.classList.add("customer-cancel-spacing");
+
         editCustomerForm.appendChild(cancelCustomerEdit);
 
         editCustomerButton.addEventListener("click", () => {
           editCustomerForm.classList.add("customer-edit-form-visible");
           editCustomerButton.classList.add("customer-edit-button-hidden");
-          customerMessage.textContent = "Editing customer details.";
+
+          customerMessage.textContent =
+            "Editing customer details.";
         });
 
         cancelCustomerEdit.addEventListener("click", () => {
-editCustomerForm.classList.remove("customer-edit-form-visible");
-editCustomerButton.classList.remove("customer-edit-button-hidden");
-          customerMessage.textContent = "Customer editing cancelled.";
+          editCustomerForm.classList.remove("customer-edit-form-visible");
+          editCustomerButton.classList.remove("customer-edit-button-hidden");
+
+          customerMessage.textContent =
+            "Customer editing cancelled.";
         });
 
         updateCustomerButton.addEventListener("click", async () => {
@@ -247,14 +255,17 @@ editCustomerButton.classList.remove("customer-edit-button-hidden");
 
             customerMessage.classList.remove("admin-message-error");
             customerMessage.classList.add("admin-message-success");
+
             customerMessage.textContent =
               "Customer updated successfully.";
 
-        } catch (error) {
-  customerMessage.classList.remove("admin-message-success");
-  customerMessage.classList.add("admin-message-error");
-  customerMessage.textContent =
-    error.message || "Unable to update customer.";
+          } catch (error) {
+            customerMessage.classList.remove("admin-message-success");
+            customerMessage.classList.add("admin-message-error");
+
+            customerMessage.textContent =
+              error.message || "Unable to update customer.";
+
           } finally {
             updateCustomerButton.disabled = false;
             updateCustomerButton.textContent = "Update Customer";
@@ -303,43 +314,45 @@ editCustomerButton.classList.remove("customer-edit-button-hidden");
 
             customerMessage.classList.remove("admin-message-error");
             customerMessage.classList.add("admin-message-success");
+
             customerMessage.textContent =
               "Customer deleted successfully.";
 
-} catch (error) {
-  customerMessage.classList.remove("admin-message-success");
-  customerMessage.classList.add("admin-message-error");
-  customerMessage.textContent =
-    error.message || "Unable to delete customer.";
+          } catch (error) {
+            customerMessage.classList.remove("admin-message-success");
+            customerMessage.classList.add("admin-message-error");
+
+            customerMessage.textContent =
+              error.message || "Unable to delete customer.";
+
           } finally {
             deleteCustomerButton.disabled = false;
             deleteCustomerButton.textContent = "Delete Customer";
           }
         });
 
-
-      
         const notesHeading = document.createElement("h3");
         notesHeading.textContent = "Customer Notes";
+
         card.appendChild(notesHeading);
 
         const noteInput = document.createElement("textarea");
         noteInput.placeholder = "Write a note about this customer...";
         noteInput.rows = 4;
         noteInput.maxLength = 5000;
-        noteInput.style.width = "100%";
-        noteInput.style.boxSizing = "border-box";
-        noteInput.style.padding = "12px";
+        noteInput.classList.add("customer-note-input");
+
         card.appendChild(noteInput);
 
         const dateLabel = document.createElement("p");
         dateLabel.textContent = "Follow-up date:";
+
         card.appendChild(dateLabel);
 
         const dateInput = document.createElement("input");
         dateInput.type = "date";
-        dateInput.style.padding = "10px";
-        dateInput.style.maxWidth = "100%";
+        dateInput.classList.add("customer-followup-date-input");
+
         card.appendChild(dateInput);
 
         let editingNoteId = null;
@@ -348,12 +361,14 @@ editCustomerButton.classList.remove("customer-edit-button-hidden");
         saveButton.type = "button";
         saveButton.className = "admin-button";
         saveButton.textContent = "Save Note";
+
         card.appendChild(saveButton);
 
         const cancelEditButton = document.createElement("button");
         cancelEditButton.type = "button";
         cancelEditButton.textContent = "Cancel Edit";
-        cancelEditButton.style.display = "none";
+        cancelEditButton.classList.add("customer-note-cancel-hidden");
+
         card.appendChild(cancelEditButton);
 
         cancelEditButton.addEventListener("click", () => {
@@ -361,17 +376,21 @@ editCustomerButton.classList.remove("customer-edit-button-hidden");
           noteInput.value = "";
           dateInput.value = "";
           saveButton.textContent = "Save Note";
-          cancelEditButton.style.display = "none";
+
+          cancelEditButton.classList.add("customer-note-cancel-hidden");
+
           customerMessage.textContent = "Editing cancelled.";
         });
 
         const notesHeading2 = document.createElement("h3");
         notesHeading2.textContent = "Previous Notes";
-        notesHeading2.style.marginTop = "22px";
+        notesHeading2.classList.add("customer-previous-notes-heading");
+
         card.appendChild(notesHeading2);
 
         const notesContainer = document.createElement("div");
         notesContainer.textContent = "Loading previous notes...";
+
         card.appendChild(notesContainer);
 
         async function loadPreviousNotes() {
@@ -400,34 +419,36 @@ editCustomerButton.classList.remove("customer-edit-button-hidden");
             }
 
             const notes = notesResult.notes || [];
-// Count follow-ups due today through the next 7 days
-const today = new Date();
-today.setHours(0, 0, 0, 0);
 
-const sevenDaysAhead = new Date(today);
-sevenDaysAhead.setDate(today.getDate() + 7);
+            // Count follow-ups due today through the next 7 days
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
 
-const customerFollowUps = new Set();
+            const sevenDaysAhead = new Date(today);
+            sevenDaysAhead.setDate(today.getDate() + 7);
 
-notes.forEach(note => {
-  if (!note.follow_up_date) return;
+            const customerFollowUps = new Set();
 
-  const [year, month, day] = note.follow_up_date
-    .split("-")
-    .map(Number);
+            notes.forEach(note => {
+              if (!note.follow_up_date) return;
 
-  const followUpDate = new Date(year, month - 1, day);
+              const [year, month, day] = note.follow_up_date
+                .split("-")
+                .map(Number);
 
-  if (
-    followUpDate >= today &&
-    followUpDate <= sevenDaysAhead
-  ) {
-    customerFollowUps.add(note.id);
-  }
-});
+              const followUpDate = new Date(year, month - 1, day);
 
-upcomingFollowUps.set(customer.id, customerFollowUps);
-updateFollowUpSummary();
+              if (
+                followUpDate >= today &&
+                followUpDate <= sevenDaysAhead
+              ) {
+                customerFollowUps.add(note.id);
+              }
+            });
+
+            upcomingFollowUps.set(customer.id, customerFollowUps);
+            updateFollowUpSummary();
+
             if (notes.length === 0) {
               notesContainer.textContent = "No previous notes.";
               return;
@@ -439,17 +460,20 @@ updateFollowUpSummary();
 
               const noteText = document.createElement("p");
               noteText.textContent = note.note;
+
               noteCard.appendChild(noteText);
 
               const followUp = document.createElement("p");
               followUp.textContent =
                 "Follow-up date: " +
                 (note.follow_up_date || "Not set");
+
               noteCard.appendChild(followUp);
 
               const created = document.createElement("p");
               created.textContent =
                 "Note created: " + note.created_at;
+
               noteCard.appendChild(created);
 
               const editButton = document.createElement("button");
@@ -462,7 +486,11 @@ updateFollowUpSummary();
                 noteInput.value = note.note || "";
                 dateInput.value = note.follow_up_date || "";
                 saveButton.textContent = "Update Note";
-                cancelEditButton.style.display = "inline-block";
+
+                cancelEditButton.classList.remove(
+                  "customer-note-cancel-hidden"
+                );
+
                 customerMessage.textContent =
                   "You are editing a customer note.";
 
@@ -483,11 +511,14 @@ updateFollowUpSummary();
                 if (!confirmed) {
                   return;
                 }
-customerMessage.textContent = "";
-customerMessage.classList.remove(
-  "admin-message-success",
-  "admin-message-error"
-);
+
+                customerMessage.textContent = "";
+
+                customerMessage.classList.remove(
+                  "admin-message-success",
+                  "admin-message-error"
+                );
+
                 deleteButton.disabled = true;
                 deleteButton.textContent = "Deleting...";
 
@@ -533,33 +564,30 @@ customerMessage.classList.remove(
                     noteInput.value = "";
                     dateInput.value = "";
                     saveButton.textContent = "Save Note";
-                    cancelEditButton.style.display = "none";
+
+                    cancelEditButton.classList.add(
+                      "customer-note-cancel-hidden"
+                    );
                   }
 
                   customerMessage.classList.remove("admin-message-error");
-customerMessage.classList.add("admin-message-success");
-customerMessage.textContent =
-  "Customer note deleted successfully.";
-                    
+                  customerMessage.classList.add("admin-message-success");
+
+                  customerMessage.textContent =
+                    "Customer note deleted successfully.";
 
                   await loadPreviousNotes();
 
                 } catch (error) {
-  customerMessage.classList.remove("admin-message-success");
-  customerMessage.classList.add("admin-message-error");
+                  customerMessage.classList.remove("admin-message-success");
+                  customerMessage.classList.add("admin-message-error");
 
-  customerMessage.textContent =
-    error.message || "Unable to delete note.";
+                  customerMessage.textContent =
+                    error.message || "Unable to delete note.";
 
-  deleteButton.disabled = false;
-  deleteButton.textContent = "Delete Note";
-}
-                
-                    
-
-                  
-                  
-                
+                  deleteButton.disabled = false;
+                  deleteButton.textContent = "Delete Note";
+                }
               });
 
               noteCard.appendChild(deleteButton);
@@ -581,6 +609,7 @@ customerMessage.textContent =
           }
 
           saveButton.disabled = true;
+
           saveButton.textContent =
             editingNoteId ? "Updating..." : "Saving...";
 
@@ -624,25 +653,31 @@ customerMessage.textContent =
             noteInput.value = "";
             dateInput.value = "";
             saveButton.textContent = "Save Note";
-            cancelEditButton.style.display = "none";
+
+            cancelEditButton.classList.add(
+              "customer-note-cancel-hidden"
+            );
 
             customerMessage.classList.remove("admin-message-error");
-customerMessage.classList.add("admin-message-success");
+            customerMessage.classList.add("admin-message-success");
 
-customerMessage.textContent =
-  isEditing
-    ? "Customer note updated successfully."
-    : "Customer note saved successfully.";
+            customerMessage.textContent =
+              isEditing
+                ? "Customer note updated successfully."
+                : "Customer note saved successfully.";
+
             await loadPreviousNotes();
 
           } catch (error) {
-  customerMessage.classList.remove("admin-message-success");
-  customerMessage.classList.add("admin-message-error");
+            customerMessage.classList.remove("admin-message-success");
+            customerMessage.classList.add("admin-message-error");
 
-  customerMessage.textContent =
-    error.message || "Unable to save note.";
+            customerMessage.textContent =
+              error.message || "Unable to save note.";
+
           } finally {
             saveButton.disabled = false;
+
             saveButton.textContent =
               editingNoteId !== null
                 ? "Update Note"
@@ -670,10 +705,6 @@ customerMessage.textContent =
   }
 }
 
-    
-
-
-
 // Add New Customer button handler
 addCustomerButton.addEventListener("click", async () => {
   const fullName = newCustomerName.value.trim();
@@ -684,6 +715,7 @@ addCustomerButton.addEventListener("click", async () => {
   if (!fullName) {
     addCustomerMessage.textContent =
       "Please enter the customer name.";
+
     newCustomerName.focus();
     return;
   }
@@ -691,10 +723,11 @@ addCustomerButton.addEventListener("click", async () => {
   addCustomerButton.disabled = true;
   addCustomerButton.textContent = "Adding...";
   addCustomerMessage.textContent = "";
+
   addCustomerMessage.classList.remove(
-  "admin-message-success",
-  "admin-message-error"
-);
+    "admin-message-success",
+    "admin-message-error"
+  );
 
   try {
     const response = await fetch("/api/admin/customers", {
@@ -726,10 +759,11 @@ addCustomerButton.addEventListener("click", async () => {
     }
 
     addCustomerMessage.classList.remove("admin-message-error");
-addCustomerMessage.classList.add("admin-message-success");
+    addCustomerMessage.classList.add("admin-message-success");
 
-addCustomerMessage.textContent =
-  result.message || "Customer created successfully.";
+    addCustomerMessage.textContent =
+      result.message || "Customer created successfully.";
+
     newCustomerName.value = "";
     newCustomerPhone.value = "";
     newCustomerEmail.value = "";
@@ -737,18 +771,19 @@ addCustomerMessage.textContent =
 
     await loadCustomers();
 
- } catch (error) {
-  addCustomerMessage.classList.remove("admin-message-success");
-  addCustomerMessage.classList.add("admin-message-error");
+  } catch (error) {
+    addCustomerMessage.classList.remove("admin-message-success");
+    addCustomerMessage.classList.add("admin-message-error");
 
-  addCustomerMessage.textContent =
-    error.message || "Unable to add customer.";
+    addCustomerMessage.textContent =
+      error.message || "Unable to add customer.";
+
   } finally {
     addCustomerButton.disabled = false;
     addCustomerButton.textContent = "Add Customer";
   }
 });
-    
+
 async function showDashboard(email) {
   loginSection.classList.add("hidden");
   dashboardSection.classList.remove("hidden");
@@ -771,33 +806,36 @@ async function loadProjectCustomers() {
   const defaultOption = document.createElement("option");
   defaultOption.value = "";
   defaultOption.textContent = "Select customer";
+
   projectCustomer.appendChild(defaultOption);
 
   try {
     const response = await fetch("/api/admin/customers");
     const result = await response.json();
 
-   if (!response.ok || !result.success) {
-  if (response.status === 401) {
-    showLogin();
-    loginMessage.textContent =
-      "Your session has expired. Please sign in again.";
-    return;
-  }
+    if (!response.ok || !result.success) {
+      if (response.status === 401) {
+        showLogin();
+        loginMessage.textContent =
+          "Your session has expired. Please sign in again.";
+        return;
+      }
 
-  throw new Error(
-    result.message || "Unable to load customers."
-  );
-}
+      throw new Error(
+        result.message || "Unable to load customers."
+      );
+    }
 
     projectCustomerRecords = result.customers || [];
 
     projectCustomerRecords.forEach(customer => {
       const option = document.createElement("option");
       option.value = customer.id;
+
       option.textContent =
         (customer.full_name || "Unnamed customer") +
         " - " + (customer.phone || "No phone");
+
       projectCustomer.appendChild(option);
     });
 
@@ -813,26 +851,30 @@ async function loadProjects() {
   try {
     const response = await fetch("/api/admin/projects");
     const result = await response.json();
-if (!response.ok || !result.success) {
-  if (response.status === 401) {
-    showLogin();
-    loginMessage.textContent =
-      "Your session has expired. Please sign in again.";
-    return;
-  }
 
-  throw new Error(
-    result.message || "Unable to load projects."
-  );
-}
+    if (!response.ok || !result.success) {
+      if (response.status === 401) {
+        showLogin();
+        loginMessage.textContent =
+          "Your session has expired. Please sign in again.";
+        return;
+      }
+
+      throw new Error(
+        result.message || "Unable to load projects."
+      );
+    }
+
     const projects = result.projects || [];
-    // Update active projects summary
-const activeProjects = projects.filter(
-  project => project.status !== "Completed"
-);
 
-document.getElementById("summary-active-projects").textContent =
-  activeProjects.length;
+    // Update active projects summary
+    const activeProjects = projects.filter(
+      project => project.status !== "Completed"
+    );
+
+    document.getElementById("summary-active-projects").textContent =
+      activeProjects.length;
+
     projectList.replaceChildren();
 
     const searchTerm = projectSearch.value
@@ -859,16 +901,16 @@ document.getElementById("summary-active-projects").textContent =
     });
 
     if (filteredProjects.length === 0) {
-    const emptyMessage = document.createElement("p");
+      const emptyMessage = document.createElement("p");
 
-emptyMessage.className = "empty-state";
-emptyMessage.textContent =
-  projects.length === 0
-    ? "No projects created yet."
-    : "No matching projects found.";
+      emptyMessage.className = "empty-state";
+      emptyMessage.textContent =
+        projects.length === 0
+          ? "No projects created yet."
+          : "No matching projects found.";
 
-projectList.appendChild(emptyMessage);
-return;
+      projectList.appendChild(emptyMessage);
+      return;
     }
 
     filteredProjects.forEach(project => {
@@ -877,22 +919,26 @@ return;
 
       const heading = document.createElement("h3");
       heading.textContent = project.project_name;
+
       card.appendChild(heading);
 
       const customerInfo = document.createElement("p");
       customerInfo.textContent =
         "Customer: " +
         (project.full_name || "Unknown customer");
+
       card.appendChild(customerInfo);
 
       const phoneInfo = document.createElement("p");
       phoneInfo.textContent =
         "Phone: " + (project.phone || "Not provided");
+
       card.appendChild(phoneInfo);
 
       const created = document.createElement("p");
       created.textContent =
         "Date created: " + project.created_at;
+
       card.appendChild(created);
 
       const progressValues = {
@@ -907,29 +953,35 @@ return;
       const progressLabel = document.createElement("p");
       progressLabel.textContent =
         "Project progress: " + progress + "%";
+
       card.appendChild(progressLabel);
 
       const progressBar = document.createElement("progress");
       progressBar.max = 100;
       progressBar.value = progress;
+
       progressBar.setAttribute(
         "aria-label",
         "Project progress"
       );
+
       card.appendChild(progressBar);
 
       const nameLabel = document.createElement("label");
       nameLabel.textContent = "Project name";
+
       card.appendChild(nameLabel);
 
       const nameInput = document.createElement("input");
       nameInput.type = "text";
       nameInput.value = project.project_name || "";
       nameInput.maxLength = 200;
+
       card.appendChild(nameInput);
 
       const customerLabel = document.createElement("label");
       customerLabel.textContent = "Customer";
+
       card.appendChild(customerLabel);
 
       const customerSelect = document.createElement("select");
@@ -937,6 +989,7 @@ return;
       projectCustomerRecords.forEach(customerRecord => {
         const option = document.createElement("option");
         option.value = customerRecord.id;
+
         option.textContent =
           (customerRecord.full_name || "Unnamed customer") +
           " - " + (customerRecord.phone || "No phone");
@@ -955,6 +1008,7 @@ return;
 
       const statusLabel = document.createElement("label");
       statusLabel.textContent = "Project status";
+
       card.appendChild(statusLabel);
 
       const statusSelect = document.createElement("select");
@@ -980,29 +1034,33 @@ return;
 
       const notesLabel = document.createElement("label");
       notesLabel.textContent = "Project notes";
+
       card.appendChild(notesLabel);
 
       const notesInput = document.createElement("textarea");
       notesInput.rows = 4;
       notesInput.maxLength = 5000;
       notesInput.value = project.notes || "";
+
       card.appendChild(notesInput);
 
       const updateButton = document.createElement("button");
       updateButton.type = "button";
       updateButton.textContent = "Save Project Changes";
+
       card.appendChild(updateButton);
 
       const deleteButton = document.createElement("button");
       deleteButton.type = "button";
-      deleteButton.style.display = "block";
-deleteButton.style.marginTop = "14px";
+      deleteButton.classList.add("project-delete-button");
       deleteButton.textContent = "Delete Project";
+
       card.appendChild(deleteButton);
 
       const message = document.createElement("p");
       message.className = "admin-message";
       message.setAttribute("role", "status");
+
       card.appendChild(message);
 
       updateButton.addEventListener("click", async () => {
@@ -1050,14 +1108,17 @@ deleteButton.style.marginTop = "14px";
 
           projectListMessage.classList.remove("admin-message-error");
           projectListMessage.classList.add("admin-message-success");
+
           projectListMessage.textContent =
             "Project updated successfully.";
 
         } catch (error) {
           projectListMessage.classList.remove("admin-message-success");
           projectListMessage.classList.add("admin-message-error");
+
           projectListMessage.textContent =
             error.message || "Unable to update project.";
+
         } finally {
           updateButton.disabled = false;
           updateButton.textContent = "Save Project Changes";
@@ -1108,15 +1169,21 @@ deleteButton.style.marginTop = "14px";
               "Unable to delete project."
             );
           }
-projectListMessage.classList.remove("admin-message-error");
-projectListMessage.classList.add("admin-message-success");
-projectListMessage.textContent = "Project deleted successfully.";
+
+          projectListMessage.classList.remove("admin-message-error");
+          projectListMessage.classList.add("admin-message-success");
+
+          projectListMessage.textContent =
+            "Project deleted successfully.";
+
           await loadProjects();
 
         } catch (error) {
-projectListMessage.classList.remove("admin-message-success");
-projectListMessage.classList.add("admin-message-error");
-projectListMessage.textContent = error.message;
+          projectListMessage.classList.remove("admin-message-success");
+          projectListMessage.classList.add("admin-message-error");
+
+          projectListMessage.textContent = error.message;
+
           deleteButton.disabled = false;
           deleteButton.textContent = "Delete Project";
         }
@@ -1125,11 +1192,12 @@ projectListMessage.textContent = error.message;
       projectList.appendChild(card);
     });
 
-   } catch (error) {
+  } catch (error) {
     projectList.textContent =
       error.message || "Unable to load projects.";
   }
 }
+
 projectSearch.addEventListener("input", loadProjects);
 projectFilter.addEventListener("change", loadProjects);
 
@@ -1177,10 +1245,10 @@ createProjectButton.addEventListener("click", async () => {
     }
 
     projectMessage.classList.remove("admin-message-error");
-projectMessage.classList.add("admin-message-success");
+    projectMessage.classList.add("admin-message-success");
 
-projectMessage.textContent =
-  "Project created successfully.";
+    projectMessage.textContent =
+      "Project created successfully.";
 
     projectName.value = "";
     projectCustomer.value = "";
@@ -1191,10 +1259,11 @@ projectMessage.textContent =
 
   } catch (error) {
     projectMessage.classList.remove("admin-message-success");
-projectMessage.classList.add("admin-message-error");
+    projectMessage.classList.add("admin-message-error");
 
-projectMessage.textContent =
-  error.message || "Unable to create project.";
+    projectMessage.textContent =
+      error.message || "Unable to create project.";
+
   } finally {
     createProjectButton.disabled = false;
     createProjectButton.textContent = "Create Project";
@@ -1235,6 +1304,7 @@ function renderResourceSubscribers() {
       resourceSubscriberRecords.length === 0
         ? "No subscribers yet."
         : "No matching subscribers found.";
+
     return;
   }
 
@@ -1244,11 +1314,13 @@ function renderResourceSubscribers() {
 
     const email = document.createElement("h3");
     email.textContent = subscriber.email;
+
     card.appendChild(email);
 
     const date = document.createElement("p");
     date.textContent =
       "Date subscribed: " + subscriber.created_at;
+
     card.appendChild(date);
 
     const deleteButton = document.createElement("button");
@@ -1270,6 +1342,7 @@ function renderResourceSubscribers() {
       );
 
       subscriberMessage.textContent = "";
+
       subscriberMessage.classList.remove(
         "admin-message-success",
         "admin-message-error"
@@ -1308,12 +1381,14 @@ function renderResourceSubscribers() {
 
         subscriberMessage.classList.remove("admin-message-error");
         subscriberMessage.classList.add("admin-message-success");
+
         subscriberMessage.textContent =
           "Subscriber deleted successfully.";
 
       } catch (error) {
         subscriberMessage.classList.remove("admin-message-success");
         subscriberMessage.classList.add("admin-message-error");
+
         subscriberMessage.textContent =
           error.message || "Unable to delete subscriber.";
 
@@ -1365,17 +1440,19 @@ async function loadResourceSubscribers() {
     }
 
     resourceSubscriberRecords = result.subscribers || [];
+
     // Update dashboard subscribers summary
-document.getElementById("summary-subscribers").textContent =
-  resourceSubscriberRecords.length;
+    document.getElementById("summary-subscribers").textContent =
+      resourceSubscriberRecords.length;
 
     renderResourceSubscribers();
 
-   } catch (error) {
+  } catch (error) {
     subscriberList.replaceChildren();
 
     const errorMessage = document.createElement("p");
     errorMessage.className = "empty-state";
+
     errorMessage.textContent =
       error.message || "Subscribers could not be loaded. Please try again later.";
 
@@ -1397,25 +1474,27 @@ function showLogin() {
   enquiryList.replaceChildren();
   customerList.replaceChildren();
   projectList.replaceChildren();
+
   const resourceSubscriberList = document.getElementById(
-  "resource-subscriber-list"
-);
+    "resource-subscriber-list"
+  );
 
-resourceSubscriberList.replaceChildren();
+  resourceSubscriberList.replaceChildren();
 
-document.getElementById(
-  "resource-subscriber-count"
-).textContent = "Sign in to view subscribers.";
+  document.getElementById(
+    "resource-subscriber-count"
+  ).textContent = "Sign in to view subscribers.";
 
-document.getElementById(
-  "resource-subscriber-message"
-).textContent = "";
+  document.getElementById(
+    "resource-subscriber-message"
+  ).textContent = "";
 
-document.getElementById(
-  "resource-subscriber-search"
-).value = "";
+  document.getElementById(
+    "resource-subscriber-search"
+  ).value = "";
 
-resourceSubscriberRecords = [];
+  resourceSubscriberRecords = [];
+
   document.getElementById("enquiry-count").textContent =
     "Sign in to view enquiries.";
 
@@ -1428,73 +1507,77 @@ resourceSubscriberRecords = [];
 
   projectCustomer.replaceChildren();
   projectCustomerRecords = [];
-  projectName.value = "";
-projectCustomer.value = "";
-projectStatus.value = "Planning";
-projectNotes.value = "";
-projectSearch.value = "";
-projectFilter.value = "";
 
-loginForm.reset();
-loginMessage.textContent = "";
+  projectName.value = "";
+  projectCustomer.value = "";
+  projectStatus.value = "Planning";
+  projectNotes.value = "";
+  projectSearch.value = "";
+  projectFilter.value = "";
+
+  loginForm.reset();
+  loginMessage.textContent = "";
 }
 
-  
-    async function checkSession() {
-      try {
-        const response = await fetch("/api/admin/session");
-        const result = await response.json();
+async function checkSession() {
+  try {
+    const response = await fetch("/api/admin/session");
+    const result = await response.json();
 
-        if (result.authenticated) {
-          showDashboard(result.email);
-        } else {
-          showLogin();
-        }
-      } catch {
-        showLogin();
-        loginMessage.textContent =
-          "Unable to connect. Please refresh and try again.";
-      }
+    if (result.authenticated) {
+      showDashboard(result.email);
+    } else {
+      showLogin();
     }
 
-    loginForm.addEventListener("submit", async event => {
-      event.preventDefault();
+  } catch {
+    showLogin();
 
-      loginButton.disabled = true;
-      loginButton.textContent = "Signing in...";
-      loginMessage.textContent = "";
+    loginMessage.textContent =
+      "Unable to connect. Please refresh and try again.";
+  }
+}
 
-      const email = document.getElementById("admin-email").value;
-      const password = document.getElementById("admin-password").value;
+loginForm.addEventListener("submit", async event => {
+  event.preventDefault();
 
-      try {
-        const response = await fetch("/api/admin/login", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({ email, password })
-        });
+  loginButton.disabled = true;
+  loginButton.textContent = "Signing in...";
+  loginMessage.textContent = "";
 
-        const result = await response.json();
+  const email = document.getElementById("admin-email").value;
+  const password = document.getElementById("admin-password").value;
 
-        if (!response.ok || !result.success) {
-          loginMessage.textContent =
-            result.message || "Login failed. Please try again.";
-          return;
-        }
-
-        loginForm.reset();
-        await checkSession();
-
-      } catch {
-        loginMessage.textContent =
-          "Unable to connect. Please try again.";
-      } finally {
-        loginButton.disabled = false;
-        loginButton.textContent = "Sign In";
-      }
+  try {
+    const response = await fetch("/api/admin/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email, password })
     });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      loginMessage.textContent =
+        result.message || "Login failed. Please try again.";
+      return;
+    }
+
+    loginForm.reset();
+    await checkSession();
+
+  } catch {
+    loginMessage.textContent =
+      "Unable to connect. Please try again.";
+
+  } finally {
+    loginButton.disabled = false;
+    loginButton.textContent = "Sign In";
+  }
+});
+
 async function editEnquiry(enquiry) {
   const service = prompt(
     "Edit service:",
@@ -1507,10 +1590,11 @@ async function editEnquiry(enquiry) {
 
   if (!trimmedService || trimmedService.length > 150) {
     dashboardMessage.classList.remove("admin-message-success");
-dashboardMessage.classList.add("admin-message-error");
-dashboardMessage.textContent =
-  "Service is required and must be 150 characters or fewer.";
-      
+    dashboardMessage.classList.add("admin-message-error");
+
+    dashboardMessage.textContent =
+      "Service is required and must be 150 characters or fewer.";
+
     return;
   }
 
@@ -1523,10 +1607,11 @@ dashboardMessage.textContent =
 
   if (projectDetails.length > 5000) {
     dashboardMessage.classList.remove("admin-message-success");
-dashboardMessage.classList.add("admin-message-error");
-dashboardMessage.textContent =
-  "Project details must be 5000 characters or fewer.";
-      
+    dashboardMessage.classList.add("admin-message-error");
+
+    dashboardMessage.textContent =
+      "Project details must be 5000 characters or fewer.";
+
     return;
   }
 
@@ -1546,36 +1631,36 @@ dashboardMessage.textContent =
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-  if (response.status === 401) {
-    showLogin();
-    loginMessage.textContent =
-      "Your session has expired. Please sign in again.";
-    return;
-  }
+      if (response.status === 401) {
+        showLogin();
+        loginMessage.textContent =
+          "Your session has expired. Please sign in again.";
+        return;
+      }
 
-  throw new Error(
-    result.message || "Unable to edit enquiry."
-  );
-}
+      throw new Error(
+        result.message || "Unable to edit enquiry."
+      );
+    }
 
     await loadEnquiries();
 
     dashboardMessage.classList.remove("admin-message-error");
     dashboardMessage.classList.add("admin-message-success");
+
     dashboardMessage.textContent =
       result.message || "Enquiry updated successfully.";
 
   } catch (error) {
-  dashboardMessage.classList.remove("admin-message-success");
-  dashboardMessage.classList.add("admin-message-error");
-  dashboardMessage.textContent =
-    error.message || "Unable to edit enquiry.";
+    dashboardMessage.classList.remove("admin-message-success");
+    dashboardMessage.classList.add("admin-message-error");
+
+    dashboardMessage.textContent =
+      error.message || "Unable to edit enquiry.";
+  }
 }
-    
-      
-  
-}
-    async function deleteEnquiry(enquiry, button) {
+
+async function deleteEnquiry(enquiry, button) {
   const confirmed = confirm(
     "Are you sure you want to delete this enquiry? The customer record will remain."
   );
@@ -1598,228 +1683,248 @@ dashboardMessage.textContent =
 
     const result = await response.json();
 
- if (!response.ok || !result.success) {
-  if (response.status === 401) {
-    showLogin();
-    loginMessage.textContent =
-      "Your session has expired. Please sign in again.";
-    return;
-  }
+    if (!response.ok || !result.success) {
+      if (response.status === 401) {
+        showLogin();
+        loginMessage.textContent =
+          "Your session has expired. Please sign in again.";
+        return;
+      }
 
-  throw new Error(
-    result.message || "Unable to delete enquiry."
-  );
-}
+      throw new Error(
+        result.message || "Unable to delete enquiry."
+      );
+    }
+
     await loadEnquiries();
 
     dashboardMessage.classList.remove("admin-message-error");
     dashboardMessage.classList.add("admin-message-success");
+
     dashboardMessage.textContent =
       result.message || "Enquiry deleted successfully.";
 
   } catch (error) {
-  dashboardMessage.classList.remove("admin-message-success");
-  dashboardMessage.classList.add("admin-message-error");
-  dashboardMessage.textContent =
-    error.message || "Unable to delete enquiry.";
-    
-      
+    dashboardMessage.classList.remove("admin-message-success");
+    dashboardMessage.classList.add("admin-message-error");
+
+    dashboardMessage.textContent =
+      error.message || "Unable to delete enquiry.";
+
     button.disabled = false;
     button.textContent = "Delete Enquiry";
   }
 }
-    async function updateEnquiryStatus(
-      enquiryId, newStatus, button, badge
-    ) {
-      button.disabled = true;
-      button.textContent = "Updating...";
-      dashboardMessage.textContent = "";
 
-      try {
-        const response = await fetch("/api/admin/enquiries/status", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            enquiryId: enquiryId,
-            status: newStatus
-          })
-        });
+async function updateEnquiryStatus(
+  enquiryId, newStatus, button, badge
+) {
+  button.disabled = true;
+  button.textContent = "Updating...";
+  dashboardMessage.textContent = "";
 
-        const result = await response.json();
+  try {
+    const response = await fetch("/api/admin/enquiries/status", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        enquiryId: enquiryId,
+        status: newStatus
+      })
+    });
 
-        if (!response.ok || !result.success) {
-          if (response.status === 401) {
-            showLogin();
-            loginMessage.textContent =
-              "Your session has expired. Please sign in again.";
-            return;
-          }
+    const result = await response.json();
 
-          throw new Error(
-            result.message || "Unable to update status."
-          );
-        }
-
-        badge.textContent = "Status: " + newStatus;
-        dashboardMessage.classList.remove("admin-message-error");
-dashboardMessage.classList.add("admin-message-success");
-dashboardMessage.textContent =
-  "Enquiry status updated successfully.";
-          
-    } catch (error) {
-  dashboardMessage.classList.remove("admin-message-success");
-  dashboardMessage.classList.add("admin-message-error");
-  dashboardMessage.textContent =
-    error.message || "Unable to update status.";
-      } finally {
-        button.disabled = false;
-        button.textContent = "Update Status";
+    if (!response.ok || !result.success) {
+      if (response.status === 401) {
+        showLogin();
+        loginMessage.textContent =
+          "Your session has expired. Please sign in again.";
+        return;
       }
+
+      throw new Error(
+        result.message || "Unable to update status."
+      );
     }
 
-    async function loadEnquiries() {
-      enquiryList.replaceChildren();
-      document.getElementById("enquiry-count").textContent =
-        "Loading enquiries...";
-      dashboardMessage.textContent = "";
+    badge.textContent = "Status: " + newStatus;
 
-      try {
-        const response = await fetch("/api/admin/enquiries");
-        const result = await response.json();
+    dashboardMessage.classList.remove("admin-message-error");
+    dashboardMessage.classList.add("admin-message-success");
 
-        if (!response.ok || !result.success) {
-          if (response.status === 401) {
-            showLogin();
-            loginMessage.textContent =
-              "Your session has expired. Please sign in again.";
-            return;
-          }
+    dashboardMessage.textContent =
+      "Enquiry status updated successfully.";
 
-          throw new Error(
-            result.message || "Unable to load enquiries."
-          );
-        }
+  } catch (error) {
+    dashboardMessage.classList.remove("admin-message-success");
+    dashboardMessage.classList.add("admin-message-error");
 
-        const enquiries = result.enquiries || [];
+    dashboardMessage.textContent =
+      error.message || "Unable to update status.";
 
-        document.getElementById("enquiry-count").textContent =
-          enquiries.length + " enquiry record(s)";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Update Status";
+  }
+}
 
-        if (enquiries.length === 0) {
-          enquiryList.textContent =
-            "No enquiries have been received yet.";
-          return;
-        }
+async function loadEnquiries() {
+  enquiryList.replaceChildren();
 
-        enquiries.forEach(enquiry => {
-          const card = document.createElement("article");
-          card.className = "enquiry-card";
+  document.getElementById("enquiry-count").textContent =
+    "Loading enquiries...";
 
-          const heading = document.createElement("h3");
-          heading.textContent =
-            enquiry.full_name || "Unnamed customer";
-          card.appendChild(heading);
+  dashboardMessage.textContent = "";
 
-          const fields = [
-            ["Phone", enquiry.phone],
-            ["Email", enquiry.email],
-            ["Business type", enquiry.business_type],
-            ["Service", enquiry.service],
-            ["Project details", enquiry.project_details],
-            ["Date received", enquiry.created_at]
-          ];
+  try {
+    const response = await fetch("/api/admin/enquiries");
+    const result = await response.json();
 
-          fields.forEach(([label, value]) => {
-            const paragraph = document.createElement("p");
-            paragraph.textContent =
-              label + ": " + (value || "Not provided");
-            card.appendChild(paragraph);
-          });
-
-          const currentStatus = normalizeStatus(enquiry.status);
-
-          const status = document.createElement("span");
-          status.className = "status-label";
-          status.textContent = "Status: " + currentStatus;
-          card.appendChild(status);
-
-          const controls = document.createElement("div");
-          controls.className = "status-controls";
-
-          const select = document.createElement("select");
-          select.setAttribute(
-            "aria-label",
-            "Change status for " +
-              (enquiry.full_name || "this enquiry")
-          );
-
-          allowedStatuses.forEach(statusOption => {
-            const option = document.createElement("option");
-            option.value = statusOption;
-            option.textContent = statusOption;
-            select.appendChild(option);
-          });
-
-          select.value = currentStatus;
-
-          const updateButton = document.createElement("button");
-          updateButton.type = "button";
-          updateButton.className = "admin-button";
-          updateButton.textContent = "Update Status";
-
-          updateButton.addEventListener("click", () => {
-            updateEnquiryStatus(
-              enquiry.enquiry_id,
-              select.value,
-              updateButton,
-              status
-            );
-          });
-                    const editButton = document.createElement("button");
-          editButton.type = "button";
-          editButton.className = "admin-button";
-          editButton.textContent = "Edit Enquiry";
-
-          editButton.addEventListener("click", () => {
-            editEnquiry(enquiry);
-          });
-
-                  controls.appendChild(select);
-          controls.appendChild(updateButton);
-          controls.appendChild(editButton);
-
-          const deleteButton = document.createElement("button");
-          deleteButton.type = "button";
-          deleteButton.className = "admin-button";
-          deleteButton.textContent = "Delete Enquiry";
-
-          deleteButton.addEventListener("click", () => {
-            deleteEnquiry(enquiry, deleteButton);
-          });
-
-          controls.appendChild(deleteButton);
-          card.appendChild(controls);
-          enquiryList.appendChild(card);
-        });
-
-            } catch (error) {
-        enquiryList.replaceChildren();
-
-        const errorMessage = document.createElement("p");
-        errorMessage.className = "empty-state";
-        errorMessage.textContent =
-          error.message || "Enquiries could not be loaded. Please try again later.";
-
-        enquiryList.appendChild(errorMessage);
-
-        document.getElementById("enquiry-count").textContent =
-          "Unable to load enquiries.";
+    if (!response.ok || !result.success) {
+      if (response.status === 401) {
+        showLogin();
+        loginMessage.textContent =
+          "Your session has expired. Please sign in again.";
+        return;
       }
+
+      throw new Error(
+        result.message || "Unable to load enquiries."
+      );
     }
+
+    const enquiries = result.enquiries || [];
+
+    document.getElementById("enquiry-count").textContent =
+      enquiries.length + " enquiry record(s)";
+
+    if (enquiries.length === 0) {
+      enquiryList.textContent =
+        "No enquiries have been received yet.";
+      return;
+    }
+
+    enquiries.forEach(enquiry => {
+      const card = document.createElement("article");
+      card.className = "enquiry-card";
+
+      const heading = document.createElement("h3");
+      heading.textContent =
+        enquiry.full_name || "Unnamed customer";
+
+      card.appendChild(heading);
+
+      const fields = [
+        ["Phone", enquiry.phone],
+        ["Email", enquiry.email],
+        ["Business type", enquiry.business_type],
+        ["Service", enquiry.service],
+        ["Project details", enquiry.project_details],
+        ["Date received", enquiry.created_at]
+      ];
+
+      fields.forEach(([label, value]) => {
+        const paragraph = document.createElement("p");
+
+        paragraph.textContent =
+          label + ": " + (value || "Not provided");
+
+        card.appendChild(paragraph);
+      });
+
+      const currentStatus = normalizeStatus(enquiry.status);
+
+      const status = document.createElement("span");
+      status.className = "status-label";
+      status.textContent = "Status: " + currentStatus;
+
+      card.appendChild(status);
+
+      const controls = document.createElement("div");
+      controls.className = "status-controls";
+
+      const select = document.createElement("select");
+
+      select.setAttribute(
+        "aria-label",
+        "Change status for " +
+          (enquiry.full_name || "this enquiry")
+      );
+
+      allowedStatuses.forEach(statusOption => {
+        const option = document.createElement("option");
+        option.value = statusOption;
+        option.textContent = statusOption;
+
+        select.appendChild(option);
+      });
+
+      select.value = currentStatus;
+
+      const updateButton = document.createElement("button");
+      updateButton.type = "button";
+      updateButton.className = "admin-button";
+      updateButton.textContent = "Update Status";
+
+      updateButton.addEventListener("click", () => {
+        updateEnquiryStatus(
+          enquiry.enquiry_id,
+          select.value,
+          updateButton,
+          status
+        );
+      });
+
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.className = "admin-button";
+      editButton.textContent = "Edit Enquiry";
+
+      editButton.addEventListener("click", () => {
+        editEnquiry(enquiry);
+      });
+
+      controls.appendChild(select);
+      controls.appendChild(updateButton);
+      controls.appendChild(editButton);
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "admin-button";
+      deleteButton.textContent = "Delete Enquiry";
+
+      deleteButton.addEventListener("click", () => {
+        deleteEnquiry(enquiry, deleteButton);
+      });
+
+      controls.appendChild(deleteButton);
+
+      card.appendChild(controls);
+      enquiryList.appendChild(card);
+    });
+
+  } catch (error) {
+    enquiryList.replaceChildren();
+
+    const errorMessage = document.createElement("p");
+    errorMessage.className = "empty-state";
+
+    errorMessage.textContent =
+      error.message || "Enquiries could not be loaded. Please try again later.";
+
+    enquiryList.appendChild(errorMessage);
+
+    document.getElementById("enquiry-count").textContent =
+      "Unable to load enquiries.";
+  }
+}
+
 document.getElementById("logout-button").addEventListener(
-  "click", async () => {
+  "click",
+  async () => {
     try {
       const response = await fetch("/api/admin/logout", {
         method: "POST"
@@ -1832,12 +1937,14 @@ document.getElementById("logout-button").addEventListener(
       showLogin();
       loginMessage.textContent = "You have been logged out.";
 
-   } catch {
-  showLogin();
+    } catch {
+      showLogin();
 
-  loginMessage.textContent =
-    "Logout could not be confirmed. Please try again and make sure you are connected.";
-}
-}
+      loginMessage.textContent =
+        "Logout could not be confirmed. Please try again and make sure you are connected.";
+    }
+  }
 );
-    checkSession();
+
+checkSession();
+    
