@@ -643,3 +643,11 @@ img {
         transition-duration: 0.01ms !important;
     }
 }
+.property-hidden {
+    display: none;
+}
+
+.no-results-visible {
+    display: block;
+}
+
