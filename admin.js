@@ -179,10 +179,7 @@ function updateFollowUpSummary() {
         fieldInput.type = key === "email" ? "email" : "text";
           fieldInput.placeholder = placeholder;
           fieldInput.value = value || "";
-          fieldInput.style.width = "100%";
-          fieldInput.style.boxSizing = "border-box";
-          fieldInput.style.padding = "12px";
-          fieldInput.style.marginBottom = "10px";
+          fieldInput.classList.add("customer-field-input");
 
           customerInputs[key] = fieldInput;
           editCustomerForm.appendChild(fieldInput);
@@ -197,18 +194,18 @@ function updateFollowUpSummary() {
         const cancelCustomerEdit = document.createElement("button");
         cancelCustomerEdit.type = "button";
         cancelCustomerEdit.textContent = "Cancel";
-        cancelCustomerEdit.style.marginLeft = "8px";
+        cancelCustomerEdit.classList.add("customer-cancel-spacing");
         editCustomerForm.appendChild(cancelCustomerEdit);
 
         editCustomerButton.addEventListener("click", () => {
           editCustomerForm.classList.add("customer-edit-form-visible");
-          editCustomerButton.style.display = "none";
+          editCustomerButton.classList.add("customer-edit-button-hidden");
           customerMessage.textContent = "Editing customer details.";
         });
 
         cancelCustomerEdit.addEventListener("click", () => {
-          editCustomerForm.style.display = "none";
-          editCustomerButton.style.display = "inline-block";
+editCustomerForm.classList.remove("customer-edit-form-visible");
+editCustomerButton.classList.remove("customer-edit-button-hidden");
           customerMessage.textContent = "Customer editing cancelled.";
         });
 
