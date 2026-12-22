@@ -673,18 +673,40 @@ p {
   align-items: center;
   justify-content: center;
 
-  width: 45px;
-  height: 45px;
+  width: 48px;
+  height: 48px;
   margin-bottom: 23px;
 
-  color: var(--accent-gold);
-  background: rgba(245, 158, 11, 0.09);
-  border: 1px solid rgba(245, 158, 11, 0.2);
-  border-radius: 11px;
+  color: var(--accent-green);
+  background: linear-gradient(
+    145deg,
+    rgba(16, 185, 129, 0.16),
+    rgba(245, 158, 11, 0.08)
+  );
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 13px;
+
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.08);
 
   font-family: var(--font-heading);
   font-size: 0.85rem;
   font-weight: 800;
+}
+
+.service-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.service-card:hover .service-icon svg {
+  transform: scale(1.1);
+  color: var(--accent-gold);
 }
 
 .service-card h3 {
