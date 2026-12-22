@@ -325,7 +325,10 @@ p {
 .btn:hover {
   transform: translateY(-3px);
 }
-
+.btn:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
 .btn-primary {
   color: var(--bg-primary);
   background: var(--accent-green);
