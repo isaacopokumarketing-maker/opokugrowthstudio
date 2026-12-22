@@ -617,3 +617,6 @@ body:has(#resource-subscribers-section:target) .admin-nav a[href="#resource-subs
   display: none;
   margin-bottom: 20px;
 }
+.customer-edit-form-visible {
+  display: block;
+}
