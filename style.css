@@ -452,161 +452,265 @@ p {
   width: 100%;
 }
 
-.hero-visual-card {
-  position: relative;
-  padding: 23px;
-  background:
-    linear-gradient(
-      145deg,
-      rgba(26, 36, 54, 0.98),
-      rgba(32, 45, 66, 0.98)
-    );
 
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-large);
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.24);
+/* PREMIUM PHONE SHOWCASE */
+
+.hero-visual-card.phone-showcase {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 24px 18px 16px;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(16, 185, 129, 0.13),
+      transparent 65%
+    ),
+    linear-gradient(145deg, #1A2436, #101827);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  border-radius: 28px;
+  box-shadow:
+    0 25px 65px rgba(0, 0, 0, 0.35),
+    0 0 45px rgba(16, 185, 129, 0.09);
   overflow: hidden;
 }
 
-.hero-visual-card::before {
+.hero-visual-card.phone-showcase::before {
   content: "";
   position: absolute;
-  width: 180px;
-  height: 180px;
-  top: -90px;
-  right: -75px;
+  width: 190px;
+  height: 190px;
+  top: -100px;
+  right: -80px;
   border-radius: 50%;
-  background: rgba(16, 185, 129, 0.12);
-  filter: blur(5px);
+  background: rgba(16, 185, 129, 0.15);
+  filter: blur(35px);
+  pointer-events: none;
 }
 
-.visual-top {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--border-color);
-  color: var(--text-muted);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 1.3px;
+.phone-frame {
+  position: relative;
+  width: 100%;
+  max-width: 255px;
+  padding: 8px;
+  background: linear-gradient(145deg, #424B5A, #111827 35%, #303A49);
+  border: 2px solid #687386;
+  border-radius: 34px;
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  animation: phoneFloat 5s ease-in-out infinite;
+  z-index: 1;
 }
 
-.visual-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--accent-green);
-  border-radius: 50%;
-  box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+.phone-screen {
+  position: relative;
+  min-height: 435px;
+  padding: 12px 13px 16px;
+  overflow: hidden;
+  background: #F8FCFA;
+  border-radius: 25px;
+  color: #172B29;
+  font-family: var(--font-body);
 }
 
-.visual-main {
-  padding: 34px 0;
-}
-
-.visual-cta-actions {
-  margin-top: 38px;
-}
-
-.visual-label {
-  display: inline-block;
-  color: var(--accent-gold);
-  font-size: 0.75rem;
-  font-weight: 700;
-  margin-bottom: 15px;
-}
-
-.visual-main h2 {
-  max-width: 420px;
-  font-size: clamp(1.65rem, 5vw, 2.4rem);
-  line-height: 1.3;
-  margin-bottom: 17px;
-}
-
-.visual-main p {
-  max-width: 400px;
-  color: var(--text-muted);
-  font-size: 0.88rem;
-}
-
-.visual-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 26px;
-}
-
-.visual-actions span {
-  padding: 8px 11px;
-  color: var(--text-gray);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  font-size: 0.68rem;
-  font-weight: 600;
-}
-.visual-cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-top: 42px;
-}
-.visual-cta {
-  display: inline-flex;
-     margin-top: 22px;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 13px 20px;
-  border-radius: 8px;
-  background: var(--accent-green);
-  color: var(--bg-primary);
-  border: 1px solid var(--accent-green);
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.2);
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: all 0.3s ease;
-}
-
-.visual-cta:hover {
-  background: #34D399;
-  border-color: #34D399;
-  box-shadow: 0 9px 26px rgba(16, 185, 129, 0.3);
-  transform: translateY(-2px);
-}
-
-.visual-cta svg {
-  flex-shrink: 0;
-  transition: transform 0.3s ease;
-}
-
-.visual-cta:hover svg {
-  transform: translateX(4px);
-}
-.visual-bottom {
+.phone-status {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 18px;
-  border-top: 1px solid var(--border-color);
-  color: var(--text-muted);
-  font-size: 0.75rem;
+  padding: 0 7px 15px;
+  color: #172B29;
+  font-size: 0.65rem;
+  font-weight: 800;
 }
 
-.visual-arrow {
-  display: inline-flex;
+.clinic-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 2px 15px;
+  border-bottom: 1px solid #E4EEE9;
+}
+
+.clinic-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clinic-logo {
+  display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent-gold);
-  transition: transform 0.3s ease, color 0.3s ease;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: #10B981;
+  color: #FFFFFF;
+  font-size: 1.35rem;
+  font-weight: 800;
 }
 
-.hero-visual-card:hover .visual-arrow {
-  color: var(--accent-green);
-  transform: translate(3px, -3px);
+.clinic-brand strong,
+.clinic-brand small {
+  display: block;
 }
+
+.clinic-brand strong {
+  color: #123B32;
+  font-size: 0.85rem;
+}
+
+.clinic-brand small {
+  margin-top: 2px;
+  color: #71847D;
+  font-size: 0.48rem;
+  letter-spacing: 1px;
+}
+
+.clinic-menu {
+  color: #167A5A;
+  font-size: 1.25rem;
+}
+
+.clinic-hero {
+  margin-top: 17px;
+  padding: 20px 14px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #E2F7EF, #F0FAF5);
+}
+
+.clinic-tag {
+  display: inline-block;
+  color: #0B956B;
+  font-size: 0.48rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.clinic-hero h3 {
+  margin: 10px 0 8px;
+  color: #123B32;
+  font-size: 1.22rem;
+  line-height: 1.2;
+}
+
+.clinic-hero p {
+  margin: 0;
+  color: #5D756B;
+  font-size: 0.65rem;
+  line-height: 1.6;
+}
+
+.clinic-appointment {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: #10B981;
+  color: #FFFFFF;
+  font-size: 0.58rem;
+  font-weight: 800;
+}
+
+.clinic-services {
+  margin-top: 20px;
+}
+
+.clinic-services h4 {
+  margin: 0 0 12px;
+  color: #173D32;
+  font-size: 0.8rem;
+}
+
+.clinic-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.clinic-service-grid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 3px;
+  border: 1px solid #E5F0EA;
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+
+.clinic-service-grid span {
+  color: #10A879;
+  font-size: 1.1rem;
+}
+
+.clinic-service-grid small {
+  color: #526C60;
+  font-size: 0.48rem;
+  text-align: center;
+}
+
+.clinic-contact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 17px;
+  padding: 12px 10px;
+  border-radius: 10px;
+  background: #EAF7F0;
+}
+
+.clinic-contact strong,
+.clinic-contact small {
+  display: block;
+}
+
+.clinic-contact strong {
+  color: #174638;
+  font-size: 0.62rem;
+}
+
+.clinic-contact small {
+  margin-top: 4px;
+  color: #668075;
+  font-size: 0.5rem;
+}
+
+.phone-caption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 17px;
+  color: #D7E7E1;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+@keyframes phoneFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-frame {
+    animation: none;
+  }
+}
+
   
   
   
