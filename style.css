@@ -260,7 +260,9 @@ p {
 }
 
 .main-navigation.active {
-  max-height: 320px;
+  max-height: 80vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 18px 20px 22px;
   visibility: visible;
   opacity: 1;
