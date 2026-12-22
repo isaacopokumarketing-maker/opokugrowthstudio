@@ -387,8 +387,20 @@ if (url.pathname === "/api/csp-report") {
           Number(data["column-number"] || data.columnNumber) || 0,
 
         disposition: String(data.disposition || "").slice(0, 50)
-      });
+            });
     }
+
+    return new Response(null, {
+      status: 204,
+      headers: { "Cache-Control": "no-store" }
+    });
+
+  } catch (error) {
+    console.error("CSP report processing error:", error);
+    return new Response(null, { status: 400 });
+  }
+}
+
 // Database health check
 if (url.pathname === "/api/health") {
   if (request.method !== "GET") {
