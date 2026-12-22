@@ -620,3 +620,17 @@ body:has(#resource-subscribers-section:target) .admin-nav a[href="#resource-subs
 .customer-edit-form-visible {
   display: block;
 }
+.customer-field-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.customer-cancel-spacing {
+  margin-left: 8px;
+}
+
+.customer-edit-button-hidden {
+  display: none;
+}
