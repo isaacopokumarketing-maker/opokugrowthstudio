@@ -1,5 +1,5 @@
 
-<style>
+
 :root {
   --navy: #101827;
   --navy-light: #1A2940;
@@ -607,4 +607,4 @@ body:has(#resource-subscribers-section:target) .admin-nav a[href="#resource-subs
     padding: 13px;
   }
 }
-</style>
+
