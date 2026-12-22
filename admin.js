@@ -201,7 +201,7 @@ function updateFollowUpSummary() {
         editCustomerForm.appendChild(cancelCustomerEdit);
 
         editCustomerButton.addEventListener("click", () => {
-          editCustomerForm.style.display = "block";
+          editCustomerForm.classList.add("customer-edit-form-visible");
           editCustomerButton.style.display = "none";
           customerMessage.textContent = "Editing customer details.";
         });
