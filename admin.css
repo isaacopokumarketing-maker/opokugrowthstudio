@@ -634,3 +634,29 @@ body:has(#resource-subscribers-section:target) .admin-nav a[href="#resource-subs
 .customer-edit-button-hidden {
   display: none;
 }
+/* Customer notes */
+.customer-note-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+}
+
+.customer-followup-date-input {
+  padding: 10px;
+  max-width: 100%;
+}
+
+/* Customer note editing */
+.customer-note-cancel-hidden {
+  display: none;
+}
+
+.customer-previous-notes-heading {
+  margin-top: 22px;
+}
+
+/* Project delete button */
+.project-delete-button {
+  display: block;
+  margin-top: 14px;
+}
