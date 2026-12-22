@@ -607,4 +607,6 @@ body:has(#resource-subscribers-section:target) .admin-nav a[href="#resource-subs
     padding: 13px;
   }
 }
-
+.customer-actions-spacing {
+  margin-bottom: 20px;
+}
