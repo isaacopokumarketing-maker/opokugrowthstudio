@@ -280,7 +280,119 @@ function sameOrigin(request) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+// CSP violation reporting endpoint
+if (url.pathname === "/api/csp-report") {
+  if (request.method !== "POST") {
+    return new Response(null, { status: 405 });
+  }
 
+  const contentType =
+    request.headers.get("Content-Type") || "";
+
+  if (!/^application\/(csp-report|reports\+json|json)(?:\s*;|$)/i.test(contentType)) {
+    return new Response(null, { status: 415 });
+  }
+
+  try {
+    const ip =
+      request.headers.get("CF-Connecting-IP") || "unknown";
+
+    const { success } = await env.ENQUIRY_LIMITER.limit({
+      key: "csp-report:" + ip
+    });
+
+    if (!success) {
+      return new Response(null, { status: 429 });
+    }
+
+    const contentLength = Number(
+      request.headers.get("Content-Length")
+    );
+
+    if (
+      Number.isFinite(contentLength) &&
+      contentLength > 16384
+    ) {
+      return new Response(null, { status: 413 });
+    }
+
+    if (!request.body) {
+      return new Response(null, { status: 400 });
+    }
+
+    const reader = request.body.getReader();
+    const chunks = [];
+    let totalBytes = 0;
+
+    while (true) {
+      const { done, value } = await reader.read();
+
+      if (done) break;
+
+      totalBytes += value.byteLength;
+
+      if (totalBytes > 16384) {
+        await reader.cancel();
+        return new Response(null, { status: 413 });
+      }
+
+      chunks.push(value);
+    }
+
+    const body = new Uint8Array(totalBytes);
+    let offset = 0;
+
+    for (const chunk of chunks) {
+      body.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+
+    const report = JSON.parse(
+      new TextDecoder("utf-8", { fatal: true }).decode(body)
+    );
+
+    const reports = Array.isArray(report)
+      ? report.slice(0, 20)
+      : [report];
+
+    for (const item of reports) {
+      const data =
+        item && typeof item === "object"
+          ? item["csp-report"] || item.body || item
+          : {};
+
+      console.log("CSP_VIOLATION", {
+        directive: String(
+          data["violated-directive"] ||
+          data.effectiveDirective || ""
+        ).slice(0, 200),
+
+        blockedUri: String(
+          data["blocked-uri"] ||
+          data.blockedURL || ""
+        ).slice(0, 500),
+
+        sourceFile: String(
+          data["source-file"] ||
+          data.sourceFile || ""
+        ).slice(0, 500),
+
+        lineNumber:
+          Number(data["line-number"] || data.lineNumber) || 0
+      });
+    }
+
+    return new Response(null, {
+      status: 204,
+      headers: { "Cache-Control": "no-store" }
+    });
+
+  } catch (error) {
+    console.error("CSP report processing error:", error);
+
+    return new Response(null, { status: 400 });
+  }
+}
     
 // Database health check
 if (url.pathname === "/api/health") {
@@ -841,149 +953,152 @@ if (url.pathname === "/api/admin/logout") {
         }, 500);
       }
     }
-    // Update enquiry status
-    if (url.pathname === "/api/admin/enquiries/status") {
-      if (request.method !== "POST") {
-        return json({
-          success: false,
-          message: "Method not allowed."
-        }, 405);
-      }
+// Update enquiry status
+if (url.pathname === "/api/admin/enquiries/status") {
+  if (request.method !== "POST") {
+    return json({
+      success: false,
+      message: "Method not allowed."
+    }, 405);
+  }
 
-      if (!sameOrigin(request)) {
-        return json({
-          success: false,
-          message: "Request not allowed."
-        }, 403);
-      }
+  if (!sameOrigin(request)) {
+    return json({
+      success: false,
+      message: "Request not allowed."
+    }, 403);
+  }
 
-    const session = await verifySession(
-  request,
-  env.SESSION_SECRET || "",
-  env.DB
-);
+  const session = await verifySession(
+    request,
+    env.SESSION_SECRET || "",
+    env.DB
+  );
 
-      if (!session) {
-        return json({
-          success: false,
-          message: "Please log in."
-        }, 401);
-      }
+  if (!session) {
+    return json({
+      success: false,
+      message: "Please log in."
+    }, 401);
+  }
 
-      try {
-        const parsed = await readJson(request, 4096);
+  try {
+    const parsed = await readJson(request, 4096);
 
-        if (!parsed.success) {
-          return json({
-            success: false,
-            message: parsed.status === 413
-              ? "Request data is too large."
-              : "Invalid request data."
-          }, parsed.status);
-        }
-
-        const data = parsed.data;
-
-        const enquiryId = Number(data.enquiryId);
-        const status = String(data.status || "").trim();
-
-        const allowedStatuses = [
-          "New",
-          "Contacted",
-          "In Progress",
-          "Completed"
-        ];
-
-        if (
-          !Number.isInteger(enquiryId) ||
-          enquiryId < 1 ||
-          !allowedStatuses.includes(status)
-        ) {
-          return json({
-            success: false,
-            message: "Invalid enquiry ID or status."
-          }, 400);
-        }
-
-        const result = await env.DB.prepare(`
-          UPDATE enquiries
-          SET status = ?
-          WHERE id = ?
-        `).bind(status, enquiryId).run();
-
-        if (!result.meta.changes) {
-          return json({
-            success: false,
-            message: "Enquiry not found."
-          }, 404);
-        }
-
-        return json({
-          success: true,
-          message: "Enquiry status updated."
-        });
-
-      } catch {
-        return json({
-          success: false,
-          message: "Unable to update enquiry status."
-        }, 500);
-      }
+    if (!parsed.success) {
+      return json({
+        success: false,
+        message: parsed.status === 413
+          ? "Request data is too large."
+          : "Invalid request data."
+      }, parsed.status);
     }
 
-    // Protected CRM enquiries
-    if (url.pathname === "/api/admin/enquiries") {
-      if (request.method !== "GET") {
-        return json({
-          success: false,
-          message: "Method not allowed."
-        }, 405);
-      }
+    const data = parsed.data;
+    const enquiryId = Number(data.enquiryId);
+    const status = String(data.status || "").trim();
 
-      const session = await verifySession(
-  request,
-  env.SESSION_SECRET || "",
-  env.DB
-);
+    const allowedStatuses = [
+      "New",
+      "Contacted",
+      "In Progress",
+      "Completed"
+    ];
 
-      if (!session) {
-        return json({
-          success: false,
-          message: "Please log in to access customer enquiries."
-        }, 401);
-      }
-
-      try {
-        const result = await env.DB.prepare(`
-          SELECT
-            customers.id AS customer_id,
-            customers.full_name,
-            customers.phone,
-            customers.email,
-            customers.business_type,
-            enquiries.id AS enquiry_id,
-            enquiries.service,
-            enquiries.project_details,
-            enquiries.status,
-            enquiries.created_at
-          FROM enquiries
-          JOIN customers
-            ON customers.id = enquiries.customer_id
-          ORDER BY enquiries.id DESC
-        `).all();
-
-        return json({
-          success: true,
-          enquiries: result.results || []
-        });
-
-      } catch {
-        return json({
-          success: false,
-          message: "Unable to load enquiries."
-        }, 500);
-      }
+    if (
+      !Number.isInteger(enquiryId) ||
+      enquiryId < 1 ||
+      !allowedStatuses.includes(status)
+    ) {
+      return json({
+        success: false,
+        message: "Invalid enquiry ID or status."
+      }, 400);
     }
+
+    const result = await env.DB.prepare(`
+      UPDATE enquiries
+      SET status = ?
+      WHERE id = ?
+    `).bind(status, enquiryId).run();
+
+    if (!result.meta.changes) {
+      return json({
+        success: false,
+        message: "Enquiry not found."
+      }, 404);
+    }
+
+    return json({
+      success: true,
+      message: "Enquiry status updated successfully."
+    });
+
+  } catch (error) {
+    console.error("Enquiry status update error:", error);
+
+    return json({
+      success: false,
+      message: "Unable to update enquiry status."
+    }, 500);
+  }
+}
+
+// Load customer enquiries
+if (url.pathname === "/api/admin/enquiries") {
+  if (request.method !== "GET") {
+    return json({
+      success: false,
+      message: "Method not allowed."
+    }, 405);
+  }
+
+  const session = await verifySession(
+    request,
+    env.SESSION_SECRET || "",
+    env.DB
+  );
+
+  if (!session) {
+    return json({
+      success: false,
+      message: "Please log in to access customer enquiries."
+    }, 401);
+  }
+
+  try {
+    const result = await env.DB.prepare(`
+      SELECT
+        customers.id AS customer_id,
+        customers.full_name,
+        customers.phone,
+        customers.email,
+        customers.business_type,
+        enquiries.id AS enquiry_id,
+        enquiries.service,
+        enquiries.project_details,
+        enquiries.status,
+        enquiries.created_at
+      FROM enquiries
+      JOIN customers
+        ON customers.id = enquiries.customer_id
+      ORDER BY enquiries.id DESC
+    `).all();
+
+    return json({
+      success: true,
+      enquiries: result.results || []
+    });
+
+  } catch (error) {
+    console.error("Load enquiries error:", error);
+
+    return json({
+      success: false,
+      message: "Unable to load enquiries."
+    }, 500);
+  }
+}
       
 
 // Protected Resources subscribers
@@ -1964,7 +2079,8 @@ headers.set(
   "style-src 'self' https://fonts.googleapis.com; " +
   "font-src 'self' https://fonts.gstatic.com; " +
   "img-src 'self'; " +
-  "connect-src 'self'"
+  "connect-src 'self'; " +
+"report-uri /api/csp-report"
 );
 const newResponse = new Response(response.body, {
   status: response.status,
