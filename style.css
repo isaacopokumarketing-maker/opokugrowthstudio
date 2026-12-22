@@ -1020,7 +1020,7 @@ p {
   font-size: 1.2rem;
   line-height: 1;
 
-  transition: transform var(--transition);
+  transition: transform 0.35s ease, background 0.35s ease;
 }
 
 .faq-question[aria-expanded="true"] .faq-icon {
