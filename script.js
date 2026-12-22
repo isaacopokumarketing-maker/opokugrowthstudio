@@ -254,7 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
       previewModal.classList.add("active");
       previewModal.setAttribute("aria-hidden", "false");
 
-      document.body.style.overflow = "hidden";
+      document.body.classList.add("modal-open");
       previewClose.focus();
     };
 
@@ -263,7 +263,7 @@ document.addEventListener("DOMContentLoaded", () => {
       previewModal.setAttribute("aria-hidden", "true");
 
       previewFrame.src = "about:blank";
-      document.body.style.overflow = "";
+      document.body.classList.remove("modal-open");
 
       if (previousFocus) {
         previousFocus.focus();
@@ -329,14 +329,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
       industryModal.classList.add("active");
       industryModal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
+      document.body.classList.add("modal-open");
       industryModalClose.focus();
     };
 
     const closeIndustryModal = () => {
       industryModal.classList.remove("active");
       industryModal.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
+      document.body.classList.remove("modal-open");
 
       if (previousIndustryFocus) {
         previousIndustryFocus.focus();
