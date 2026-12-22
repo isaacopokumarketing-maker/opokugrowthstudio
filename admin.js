@@ -157,7 +157,7 @@ function updateFollowUpSummary() {
         const deleteCustomerButton = document.createElement("button");
         deleteCustomerButton.type = "button";
         deleteCustomerButton.textContent = "Delete Customer";
-        deleteCustomerButton.style.marginLeft = "8px";
+        deleteCustomerButton.classList.add("customer-delete-spacing");
         customerActions.appendChild(deleteCustomerButton);
 
         card.appendChild(customerActions);
