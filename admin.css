@@ -613,3 +613,7 @@ body:has(#resource-subscribers-section:target) .admin-nav a[href="#resource-subs
 .customer-delete-spacing {
   margin-left: 8px;
 }
+.customer-edit-form {
+  display: none;
+  margin-bottom: 20px;
+}
