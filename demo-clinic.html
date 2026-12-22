@@ -15,729 +15,9 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-    <style>
-        :root {
-            --primary: #0878B9;
-            --primary-dark: #075985;
-            --primary-light: #E8F5FC;
-            --accent: #10B981;
-            --text: #172B3A;
-            --muted: #647789;
-            --white: #FFFFFF;
-            --background: #F7FBFE;
-            --border: #DFEAF1;
-            --shadow: 0 12px 35px rgba(20, 65, 95, 0.08);
-            --heading-font: 'Montserrat', sans-serif;
-            --body-font: 'Inter', sans-serif;
-        }
+    <link rel="stylesheet" href="demo-clinic.css">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 90px;
-        }
-
-        body {
-            font-family: var(--body-font);
-            color: var(--text);
-            background: var(--white);
-            line-height: 1.7;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        button,
-        input,
-        select,
-        textarea {
-            font: inherit;
-        }
-
-        img {
-            display: block;
-            max-width: 100%;
-        }
-
-        .container {
-            width: min(1120px, 90%);
-            margin: 0 auto;
-        }
-
-        .section {
-            padding: 75px 0;
-        }
-
-        .section-heading {
-            max-width: 650px;
-            margin: 0 auto 42px;
-            text-align: center;
-        }
-
-        .section-tag {
-            display: inline-block;
-            margin-bottom: 12px;
-            color: var(--primary);
-            font-size: 0.75rem;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-        }
-
-        .section-heading h2 {
-            font-family: var(--heading-font);
-            font-size: clamp(1.65rem, 5vw, 2.4rem);
-            line-height: 1.3;
-            margin-bottom: 12px;
-        }
-
-        .section-heading p {
-            color: var(--muted);
-            font-size: 0.93rem;
-        }
-
-
-        /* STUDIO DEMO BANNER */
-
-        .demo-banner {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            min-height: 42px;
-            padding: 8px 12px;
-            color: var(--white);
-            background: #101827;
-            text-align: center;
-            font-size: 0.72rem;
-            font-weight: 600;
-        }
-
-        .demo-banner a {
-            color: #6EE7B7;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-
-
-        /* HEADER */
-
-        .site-header {
-            position: relative;
-            z-index: 100;
-            background: var(--white);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .header-content {
-            min-height: 76px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--primary-dark);
-            font-family: var(--heading-font);
-            font-size: 0.94rem;
-            font-weight: 800;
-            line-height: 1.25;
-        }
-
-        .brand-icon {
-            display: grid;
-            place-items: center;
-            width: 43px;
-            height: 43px;
-            color: var(--white);
-            background: var(--primary);
-            border-radius: 12px;
-            font-size: 1.3rem;
-        }
-
-        .header-contact {
-            display: none;
-            color: var(--primary);
-            font-size: 0.82rem;
-            font-weight: 700;
-        }
-
-
-        /* BUTTONS */
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            min-height: 48px;
-            padding: 12px 21px;
-            border: 0;
-            border-radius: 7px;
-            font-size: 0.84rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform 0.2s ease, background 0.2s ease;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn-primary {
-            color: var(--white);
-            background: var(--primary);
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-dark);
-        }
-
-        .btn-outline {
-            color: var(--primary-dark);
-            background: var(--white);
-            border: 1px solid var(--primary);
-        }
-
-        .btn-full {
-            width: 100%;
-        }
-
-
-        /* HERO */
-
-        .hero {
-            position: relative;
-            display: flex;
-            align-items: center;
-            min-height: 570px;
-            padding: 65px 0;
-            background:
-                linear-gradient(
-                    90deg,
-                    rgba(5, 35, 58, 0.92) 0%,
-                    rgba(5, 35, 58, 0.76) 48%,
-                    rgba(5, 35, 58, 0.25) 100%
-                ),
-                url("concept-clinic.jpg") center/cover no-repeat;
-        }
-
-        .hero-content {
-            max-width: 660px;
-            color: var(--white);
-        }
-
-        .hero-tag {
-            display: inline-block;
-            padding: 7px 12px;
-            margin-bottom: 20px;
-            color: #D8F1FF;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 30px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        .hero h1 {
-            max-width: 620px;
-            margin-bottom: 20px;
-            font-family: var(--heading-font);
-            font-size: clamp(2.2rem, 7vw, 3.8rem);
-            line-height: 1.15;
-        }
-
-        .hero p {
-            max-width: 540px;
-            margin-bottom: 28px;
-            color: #E8F3FA;
-            font-size: 0.96rem;
-            line-height: 1.9;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .hero .btn-outline {
-            color: var(--white);
-            background: transparent;
-            border-color: rgba(255, 255, 255, 0.7);
-        }
-
-
-        /* TRUST STRIP */
-
-        .trust-strip {
-            padding: 24px 0;
-            background: var(--primary-light);
-        }
-
-        .trust-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
-            text-align: center;
-        }
-
-        .trust-item strong {
-            display: block;
-            color: var(--primary-dark);
-            font-family: var(--heading-font);
-            font-size: 0.95rem;
-        }
-
-        .trust-item span {
-            color: var(--muted);
-            font-size: 0.72rem;
-        }
-
-
-        /* SERVICES */
-
-        .services-section {
-            background: var(--background);
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-
-        .service-card {
-            padding: 28px 23px;
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-            transition: transform 0.25s ease;
-        }
-
-        .service-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .service-icon {
-            display: grid;
-            place-items: center;
-            width: 53px;
-            height: 53px;
-            margin-bottom: 19px;
-            color: var(--primary);
-            background: var(--primary-light);
-            border-radius: 12px;
-            font-size: 1.5rem;
-        }
-
-        .service-card h3 {
-            margin-bottom: 10px;
-            font-family: var(--heading-font);
-            font-size: 1.05rem;
-        }
-
-        .service-card p {
-            margin-bottom: 17px;
-            color: var(--muted);
-            font-size: 0.84rem;
-            line-height: 1.8;
-        }
-
-        .service-link {
-            color: var(--primary);
-            font-size: 0.82rem;
-            font-weight: 700;
-        }
-
-
-        /* ABOUT */
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 35px;
-            align-items: center;
-        }
-
-        .about-content h2 {
-            margin-bottom: 17px;
-            font-family: var(--heading-font);
-            font-size: clamp(1.6rem, 5vw, 2.3rem);
-            line-height: 1.3;
-        }
-
-        .about-content p {
-            margin-bottom: 16px;
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-
-        .about-points {
-            display: grid;
-            gap: 12px;
-            margin: 22px 0 28px;
-            list-style: none;
-        }
-
-        .about-points li {
-            display: flex;
-            gap: 10px;
-            align-items: flex-start;
-            font-size: 0.86rem;
-            font-weight: 600;
-        }
-
-        .about-points li::before {
-            content: "✓";
-            color: var(--accent);
-            font-weight: 800;
-        }
-
-        .about-visual {
-            padding: 25px;
-            background: var(--primary-light);
-            border-radius: 16px;
-        }
-
-        .about-visual-inner {
-            padding: 30px 20px;
-            color: var(--white);
-            background: var(--primary);
-            border-radius: 12px;
-            text-align: center;
-        }
-
-        .about-visual-inner .large-icon {
-            display: block;
-            margin-bottom: 14px;
-            font-size: 3.2rem;
-        }
-
-        .about-visual-inner h3 {
-            margin-bottom: 9px;
-            font-family: var(--heading-font);
-            font-size: 1.3rem;
-        }
-
-        .about-visual-inner p {
-            color: #E5F4FC;
-            font-size: 0.84rem;
-        }
-
-
-        /* OPENING HOURS */
-
-        .hours-section {
-            background: var(--primary-light);
-        }
-
-        .hours-card {
-            max-width: 750px;
-            margin: 0 auto;
-            padding: 28px 22px;
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 13px;
-            box-shadow: var(--shadow);
-        }
-
-        .hours-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 14px 0;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.84rem;
-        }
-
-        .hours-row:last-child {
-            border-bottom: none;
-        }
-
-        .hours-row span:first-child {
-            font-weight: 600;
-        }
-
-        .hours-row span:last-child {
-            color: var(--muted);
-            text-align: right;
-        }
-
-        .hours-note {
-            margin-top: 18px;
-            color: var(--muted);
-            font-size: 0.76rem;
-            text-align: center;
-        }
-
-
-        /* APPOINTMENT FORM */
-
-        .appointment-section {
-            background: var(--white);
-        }
-
-        .appointment-wrapper {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 30px;
-            align-items: start;
-        }
-
-        .appointment-info {
-            padding: 28px 22px;
-            color: var(--white);
-            background: var(--primary-dark);
-            border-radius: 13px;
-        }
-
-        .appointment-info h3 {
-            margin-bottom: 14px;
-            font-family: var(--heading-font);
-            font-size: 1.35rem;
-        }
-
-        .appointment-info p {
-            margin-bottom: 20px;
-            color: #DDECF5;
-            font-size: 0.86rem;
-        }
-
-        .appointment-info ul {
-            display: grid;
-            gap: 13px;
-            padding-left: 18px;
-            color: #EAF5FB;
-            font-size: 0.82rem;
-        }
-
-        .appointment-form {
-            padding: 26px 20px;
-            background: var(--background);
-            border: 1px solid var(--border);
-            border-radius: 13px;
-        }
-
-        .appointment-form h3 {
-            margin-bottom: 8px;
-            font-family: var(--heading-font);
-            font-size: 1.35rem;
-        }
-
-        .appointment-form > p {
-            margin-bottom: 24px;
-            color: var(--muted);
-            font-size: 0.82rem;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-bottom: 17px;
-        }
-
-        .form-group label {
-            font-size: 0.82rem;
-            font-weight: 700;
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            min-height: 48px;
-            padding: 12px 13px;
-            color: var(--text);
-            background: var(--white);
-            border: 1px solid #CFDDE7;
-            border-radius: 7px;
-            outline: none;
-            font-size: 0.84rem;
-        }
-
-        .form-group textarea {
-            min-height: 105px;
-            resize: vertical;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(8, 120, 185, 0.1);
-        }
-
-        .form-message {
-            display: none;
-            margin-top: 15px;
-            padding: 12px;
-            color: #075985;
-            background: #E0F2FE;
-            border-radius: 7px;
-            font-size: 0.8rem;
-        }
-
-        .form-message.visible {
-            display: block;
-        }
-
-
-        /* FOOTER */
-
-        .site-footer {
-            padding: 48px 0 20px;
-            color: var(--white);
-            background: #102B40;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 30px;
-            padding-bottom: 30px;
-        }
-
-        .footer-brand h3 {
-            margin-bottom: 10px;
-            font-family: var(--heading-font);
-            font-size: 1.1rem;
-        }
-
-        .footer-brand p,
-        .footer-column p {
-            color: #B9CFDC;
-            font-size: 0.82rem;
-            line-height: 1.8;
-        }
-
-        .footer-column h4 {
-            margin-bottom: 13px;
-            font-family: var(--heading-font);
-            font-size: 0.9rem;
-        }
-
-        .footer-column a {
-            display: block;
-            width: fit-content;
-            margin-bottom: 9px;
-            color: #B9CFDC;
-            font-size: 0.82rem;
-        }
-
-        .footer-column a:hover {
-            color: #6EE7B7;
-        }
-
-        .footer-bottom {
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.13);
-            color: #B9CFDC;
-            font-size: 0.75rem;
-            text-align: center;
-        }
-
-
-        /* RESPONSIVE DESIGN */
-
-        @media (min-width: 600px) {
-
-            .header-contact {
-                display: inline-flex;
-            }
-
-            .trust-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-
-            .services-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .about-grid {
-                grid-template-columns: 1.1fr 0.9fr;
-            }
-
-            .appointment-wrapper {
-                grid-template-columns: 0.8fr 1.2fr;
-            }
-
-            .appointment-form {
-                padding: 32px;
-            }
-
-            .footer-grid {
-                grid-template-columns: 1.3fr 1fr 1fr;
-            }
-
-        }
-
-        @media (min-width: 900px) {
-
-            .hero {
-                min-height: 640px;
-            }
-
-            .services-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-
-            .footer-grid {
-                grid-template-columns: 1.5fr 1fr 1fr;
-            }
-
-        }
-
-        @media (max-width: 380px) {
-
-            .demo-banner {
-                font-size: 0.65rem;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero-actions .btn {
-                width: 100%;
-            }
-
-            .hours-row {
-                font-size: 0.76rem;
-            }
-
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            *,
-            *::before,
-            *::after {
-                transition-duration: 0.01ms !important;
-            }
-        }
-    </style>
+    <script src="demo-clinic.js" defer></script>
 </head>
 
 <body>
@@ -747,7 +27,6 @@
         <span>Studio Concept Demo by Opoku Digital Growth Studio</span>
         <a href="index.html">← Back to Studio</a>
     </div>
-
 
     <!-- HEADER -->
     <header class="site-header">
@@ -767,7 +46,6 @@
 
         </div>
     </header>
-
 
     <main>
 
@@ -806,7 +84,6 @@
             </div>
         </section>
 
-
         <!-- TRUST STRIP -->
         <section class="trust-strip">
             <div class="container trust-grid">
@@ -834,7 +111,6 @@
             </div>
         </section>
 
-
         <!-- SERVICES -->
         <section class="section services-section" id="services">
 
@@ -851,11 +127,9 @@
                     </p>
                 </div>
 
-
                 <div class="services-grid">
 
                     <article class="service-card">
-
                         <div class="service-icon">🩺</div>
 
                         <h3>General Consultation</h3>
@@ -869,12 +143,9 @@
                         <a href="#appointment" class="service-link">
                             Request Consultation →
                         </a>
-
                     </article>
 
-
                     <article class="service-card">
-
                         <div class="service-icon">🦷</div>
 
                         <h3>Dental Care</h3>
@@ -887,12 +158,9 @@
                         <a href="#appointment" class="service-link">
                             Request Dental Care →
                         </a>
-
                     </article>
 
-
                     <article class="service-card">
-
                         <div class="service-icon">🧪</div>
 
                         <h3>Laboratory Tests</h3>
@@ -905,12 +173,9 @@
                         <a href="#appointment" class="service-link">
                             Ask About Lab Tests →
                         </a>
-
                     </article>
 
-
                     <article class="service-card">
-
                         <div class="service-icon">💊</div>
 
                         <h3>Pharmacy</h3>
@@ -923,15 +188,12 @@
                         <a href="#appointment" class="service-link">
                             Contact Pharmacy →
                         </a>
-
                     </article>
 
                 </div>
 
             </div>
-
         </section>
-
 
         <!-- ABOUT -->
         <section class="section">
@@ -969,7 +231,6 @@
 
                 </div>
 
-
                 <div class="about-visual">
 
                     <div class="about-visual-inner">
@@ -988,9 +249,7 @@
                 </div>
 
             </div>
-
         </section>
-
 
         <!-- OPENING HOURS -->
         <section class="section hours-section" id="opening-hours">
@@ -1007,7 +266,6 @@
                         planning your visit.
                     </p>
                 </div>
-
 
                 <div class="hours-card">
 
@@ -1039,9 +297,7 @@
                 </div>
 
             </div>
-
         </section>
-
 
         <!-- APPOINTMENT BOOKING -->
         <section class="section appointment-section" id="appointment">
@@ -1058,7 +314,6 @@
                         request directly to our WhatsApp.
                     </p>
                 </div>
-
 
                 <div class="appointment-wrapper">
 
@@ -1080,7 +335,6 @@
 
                     </div>
 
-
                     <form class="appointment-form" id="appointment-form">
 
                         <h3>Appointment Details</h3>
@@ -1088,7 +342,6 @@
                         <p>
                             Fill in your details to make an appointment request.
                         </p>
-
 
                         <div class="form-group">
                             <label for="patient-name">Full Name *</label>
@@ -1102,7 +355,6 @@
                                 required>
                         </div>
 
-
                         <div class="form-group">
                             <label for="patient-phone">Phone / WhatsApp Number *</label>
 
@@ -1114,7 +366,6 @@
                                 autocomplete="tel"
                                 required>
                         </div>
-
 
                         <div class="form-group">
                             <label for="patient-service">Service Required *</label>
@@ -1133,7 +384,6 @@
                             </select>
                         </div>
 
-
                         <div class="form-group">
                             <label for="appointment-date">Preferred Date *</label>
 
@@ -1144,7 +394,6 @@
                                 required>
                         </div>
 
-
                         <div class="form-group">
                             <label for="patient-message">Additional Information</label>
 
@@ -1153,7 +402,6 @@
                                 name="patientMessage"
                                 placeholder="Optional: Add a brief note about your appointment request."></textarea>
                         </div>
-
 
                         <button type="submit" class="btn btn-primary btn-full">
                             Send Appointment Request on WhatsApp
@@ -1166,22 +414,20 @@
                 </div>
 
             </div>
-
         </section>
 
-
         <!-- FINAL CTA -->
-        <section class="section" style="padding-top: 0;">
+        <section class="section final-cta">
 
-            <div class="container" style="text-align: center;">
+            <div class="container final-cta-content">
 
                 <span class="section-tag">YOUR HEALTH MATTERS</span>
 
-                <h2 style="font-family: var(--heading-font); margin-bottom: 13px;">
+                <h2>
                     Need Help Planning Your Visit?
                 </h2>
 
-                <p style="color: var(--muted); margin-bottom: 24px;">
+                <p>
                     Contact our team to ask about appointments and services.
                 </p>
 
@@ -1197,7 +443,6 @@
         </section>
 
     </main>
-
 
     <!-- FOOTER -->
     <footer class="site-footer">
@@ -1217,7 +462,6 @@
 
                 </div>
 
-
                 <div class="footer-column">
 
                     <h4>Quick Links</h4>
@@ -1227,7 +471,6 @@
                     <a href="#appointment">Book Appointment</a>
 
                 </div>
-
 
                 <div class="footer-column">
 
@@ -1245,7 +488,6 @@
 
             </div>
 
-
             <div class="footer-bottom">
 
                 <p>
@@ -1254,7 +496,7 @@
                     All rights reserved.
                 </p>
 
-                <p style="margin-top: 7px;">
+                <p class="footer-demo-note">
                     Illustrative studio concept by Opoku Digital Growth Studio.
                 </p>
 
@@ -1264,104 +506,6 @@
 
     </footer>
 
-
-    <!-- JAVASCRIPT -->
-    <script>
-        // AUTOMATIC COPYRIGHT YEAR
-
-        document.getElementById("current-year").textContent =
-            new Date().getFullYear();
-
-
-        // PREVENT SELECTION OF PAST APPOINTMENT DATES
-
-        const dateInput = document.getElementById("appointment-date");
-
-        const today = new Date();
-
-        const localToday = [
-            today.getFullYear(),
-            String(today.getMonth() + 1).padStart(2, "0"),
-            String(today.getDate()).padStart(2, "0")
-        ].join("-");
-
-        dateInput.min = localToday;
-
-
-        // APPOINTMENT FORM
-
-        const appointmentForm =
-            document.getElementById("appointment-form");
-
-        const formMessage =
-            document.getElementById("form-message");
-
-        appointmentForm.addEventListener("submit", function(event) {
-
-            event.preventDefault();
-
-            if (!appointmentForm.checkValidity()) {
-                appointmentForm.reportValidity();
-                return;
-            }
-
-            const patientName =
-                document.getElementById("patient-name").value.trim();
-
-            const patientPhone =
-                document.getElementById("patient-phone").value.trim();
-
-            const patientService =
-                document.getElementById("patient-service").value;
-
-            const appointmentDate =
-                document.getElementById("appointment-date").value;
-
-            const patientMessage =
-                document.getElementById("patient-message").value.trim();
-
-
-            const message =
-`Hello GraceCare Medical & Dental Clinic,
-
-I would like to request an appointment.
-
-Name: ${patientName}
-Phone: ${patientPhone}
-Service: ${patientService}
-Preferred Date: ${appointmentDate}
-
-Additional Information:
-${patientMessage || "None"}
-
-Please let me know if this appointment date is available.
-
-Thank you.`;
-
-
-            const whatsappURL =
-                "https://wa.me/233595302576?text=" +
-                encodeURIComponent(message);
-
-
-            formMessage.textContent =
-                "Your appointment request is ready. WhatsApp will open so you can review and send it.";
-
-            formMessage.classList.add("visible");
-
-
-            const whatsappWindow = window.open(
-                whatsappURL,
-                "_blank",
-                "noopener,noreferrer"
-            );
-
-            if (!whatsappWindow) {
-                window.location.href = whatsappURL;
-            }
-
-        });
-    </script>
-
 </body>
 </html>
+
