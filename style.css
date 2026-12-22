@@ -642,14 +642,20 @@ p {
 }
 
 .clinic-appointment {
-  display: inline-block;
-  margin-top: 15px;
-  padding: 10px 12px;
-  border-radius: 7px;
-  background: #10B981;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 17px;
+  padding: 11px 15px;
+  border: 1px solid #0AA878;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #10B981, #059669);
   color: #FFFFFF;
-  font-size: 0.58rem;
+  font-size: 0.62rem;
   font-weight: 800;
+  letter-spacing: 0.2px;
+  box-shadow: 0 5px 14px rgba(16, 185, 129, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .clinic-services {
@@ -672,11 +678,20 @@ p {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
-  padding: 12px 3px;
-  border: 1px solid #E5F0EA;
-  border-radius: 10px;
-  background: #FFFFFF;
+  justify-content: center;
+  gap: 9px;
+  min-height: 82px;
+  padding: 12px 4px;
+  border: 1px solid #E0EEE7;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #FFFFFF, #F5FBF7);
+  box-shadow: 0 4px 12px rgba(18, 59, 50, 0.045);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.clinic-service-grid > div:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(18, 59, 50, 0.09);
 }
 
 .clinic-service-grid span {
@@ -693,11 +708,13 @@ p {
 .clinic-contact {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 17px;
-  padding: 12px 10px;
-  border-radius: 10px;
-  background: #EAF7F0;
+  gap: 11px;
+  margin-top: 18px;
+  padding: 14px 11px;
+  border: 1px solid #DCEFE5;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #E8F7EF, #F5FBF7);
+  box-shadow: 0 5px 14px rgba(18, 59, 50, 0.05);
 }
 
 .clinic-contact strong,
