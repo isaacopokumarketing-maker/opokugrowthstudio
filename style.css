@@ -776,7 +776,42 @@ p {
   font-weight: 800;
   margin-bottom: 13px;
 }
+.industry-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
+  width: 42px;
+  height: 42px;
+  margin-bottom: 12px;
+
+  color: var(--accent-green);
+  background: linear-gradient(
+    145deg,
+    rgba(16, 185, 129, 0.16),
+    rgba(245, 158, 11, 0.08)
+  );
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 12px;
+
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.08);
+}
+
+.industry-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.industry-card:hover .industry-icon svg {
+  transform: scale(1.1);
+  color: var(--accent-gold);
+}
 .industry-card h3 {
   font-size: 1.05rem;
   margin-bottom: 9px;
