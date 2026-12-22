@@ -146,7 +146,7 @@ function updateFollowUpSummary() {
         // Customer Edit and Delete Controls
 
         const customerActions = document.createElement("div");
-        customerActions.style.marginBottom = "20px";
+        customerActions.classList.add("customer-actions-spacing");
 
         const editCustomerButton = document.createElement("button");
         editCustomerButton.type = "button";
