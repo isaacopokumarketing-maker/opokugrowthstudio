@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,808 +16,21 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-    <style>
-        :root {
-            --navy: #101D36;
-            --navy-light: #1B2C4B;
-            --navy-soft: #EAF0F8;
-            --gold: #D6A844;
-            --gold-light: #F5E7C2;
-            --white: #FFFFFF;
-            --background: #F8F9FC;
-            --text: #1B2638;
-            --muted: #657184;
-            --border: #E2E7EF;
-            --shadow: 0 12px 35px rgba(16, 29, 54, 0.08);
-            --heading-font: 'Montserrat', sans-serif;
-            --body-font: 'Inter', sans-serif;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 90px;
-        }
-
-        body {
-            font-family: var(--body-font);
-            color: var(--text);
-            background: var(--white);
-            line-height: 1.7;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        button,
-        input,
-        select,
-        textarea {
-            font: inherit;
-        }
-
-        img {
-            display: block;
-            max-width: 100%;
-        }
-
-        .container {
-            width: min(1120px, 90%);
-            margin: 0 auto;
-        }
-
-        .section {
-            padding: 75px 0;
-        }
-
-        .section-heading {
-            max-width: 660px;
-            margin: 0 auto 42px;
-            text-align: center;
-        }
-
-        .section-tag {
-            display: inline-block;
-            margin-bottom: 12px;
-            color: #A77920;
-            font-size: 0.75rem;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-        }
-
-        .section-heading h2 {
-            margin-bottom: 13px;
-            color: var(--navy);
-            font-family: var(--heading-font);
-            font-size: clamp(1.65rem, 5vw, 2.4rem);
-            line-height: 1.3;
-        }
-
-        .section-heading p {
-            color: var(--muted);
-            font-size: 0.92rem;
-        }
-
-
-        /* STUDIO DEMO BANNER */
-
-        .demo-banner {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            min-height: 42px;
-            padding: 8px 12px;
-            color: var(--white);
-            background: #101827;
-            text-align: center;
-            font-size: 0.72rem;
-            font-weight: 600;
-        }
-
-        .demo-banner a {
-            color: #F5D58C;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-
-
-        /* HEADER */
-
-        .site-header {
-            position: relative;
-            z-index: 100;
-            background: var(--white);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .header-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-            min-height: 78px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            color: var(--navy);
-            font-family: var(--heading-font);
-            font-size: 0.93rem;
-            font-weight: 800;
-            line-height: 1.3;
-        }
-
-        .brand-icon {
-            display: grid;
-            place-items: center;
-            width: 44px;
-            height: 44px;
-            color: var(--navy);
-            background: var(--gold);
-            border-radius: 10px;
-            font-size: 1.3rem;
-        }
-
-        .header-link {
-            display: none;
-            color: var(--navy);
-            font-size: 0.82rem;
-            font-weight: 700;
-        }
-
-
-        /* BUTTONS */
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            min-height: 48px;
-            padding: 12px 22px;
-            border: none;
-            border-radius: 6px;
-            font-size: 0.84rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform 0.2s ease, background 0.2s ease;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn-gold {
-            color: var(--navy);
-            background: var(--gold);
-        }
-
-        .btn-gold:hover {
-            background: #E6BC64;
-        }
-
-        .btn-outline {
-            color: var(--white);
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.7);
-        }
-
-        .btn-full {
-            width: 100%;
-        }
-
-
-        /* HERO */
-
-        .hero {
-            position: relative;
-            display: flex;
-            align-items: center;
-            min-height: 590px;
-            padding: 70px 0;
-            background:
-                linear-gradient(
-                    90deg,
-                    rgba(10, 23, 46, 0.94) 0%,
-                    rgba(10, 23, 46, 0.78) 52%,
-                    rgba(10, 23, 46, 0.28) 100%
-                ),
-                url("concept-school.jpg") center/cover no-repeat;
-        }
-
-        .hero-content {
-            max-width: 680px;
-            color: var(--white);
-        }
-
-        .hero-tag {
-            display: inline-block;
-            padding: 8px 13px;
-            margin-bottom: 20px;
-            color: #F8E7BC;
-            background: rgba(214, 168, 68, 0.17);
-            border: 1px solid rgba(214, 168, 68, 0.45);
-            border-radius: 30px;
-            font-size: 0.73rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-        }
-
-        .hero h1 {
-            max-width: 640px;
-            margin-bottom: 19px;
-            font-family: var(--heading-font);
-            font-size: clamp(2.25rem, 7vw, 3.9rem);
-            line-height: 1.15;
-        }
-
-        .hero h1 span {
-            color: var(--gold);
-        }
-
-        .hero p {
-            max-width: 560px;
-            margin-bottom: 28px;
-            color: #E2E8F0;
-            font-size: 0.96rem;
-            line-height: 1.9;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-
-        /* SCHOOL HIGHLIGHTS */
-
-        .highlights {
-            padding: 25px 0;
-            background: var(--navy);
-        }
-
-        .highlights-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
-            text-align: center;
-        }
-
-        .highlight-item strong {
-            display: block;
-            color: var(--gold);
-            font-family: var(--heading-font);
-            font-size: 1rem;
-        }
-
-        .highlight-item span {
-            color: #D8E0ED;
-            font-size: 0.73rem;
-        }
-
-
-        /* ACADEMIC LEVELS */
-
-        .levels-section {
-            background: var(--background);
-        }
-
-        .levels-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 22px;
-        }
-
-        .level-card {
-            overflow: hidden;
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-            transition: transform 0.25s ease;
-        }
-
-        .level-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .level-top {
-            padding: 25px 23px;
-            color: var(--white);
-            background: var(--navy);
-        }
-
-        .level-icon {
-            display: grid;
-            place-items: center;
-            width: 50px;
-            height: 50px;
-            margin-bottom: 17px;
-            color: var(--navy);
-            background: var(--gold);
-            border-radius: 11px;
-            font-size: 1.4rem;
-        }
-
-        .level-top h3 {
-            font-family: var(--heading-font);
-            font-size: 1.2rem;
-        }
-
-        .level-content {
-            padding: 24px;
-        }
-
-        .level-content p {
-            margin-bottom: 18px;
-            color: var(--muted);
-            font-size: 0.86rem;
-        }
-
-        .level-content ul {
-            display: grid;
-            gap: 10px;
-            margin-bottom: 22px;
-            list-style: none;
-        }
-
-        .level-content li {
-            display: flex;
-            gap: 9px;
-            color: var(--text);
-            font-size: 0.82rem;
-        }
-
-        .level-content li::before {
-            content: "✓";
-            color: #A77920;
-            font-weight: 800;
-        }
-
-        .text-link {
-            color: #9A6A13;
-            font-size: 0.83rem;
-            font-weight: 800;
-        }
-
-
-        /* WHY CHOOSE US */
-
-        .why-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 35px;
-            align-items: center;
-        }
-
-        .why-content h2 {
-            margin-bottom: 16px;
-            color: var(--navy);
-            font-family: var(--heading-font);
-            font-size: clamp(1.65rem, 5vw, 2.35rem);
-            line-height: 1.3;
-        }
-
-        .why-content > p {
-            margin-bottom: 24px;
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-
-        .reason-list {
-            display: grid;
-            gap: 20px;
-            list-style: none;
-        }
-
-        .reason-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-        }
-
-        .reason-icon {
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
-            width: 43px;
-            height: 43px;
-            color: #946611;
-            background: var(--gold-light);
-            border-radius: 10px;
-            font-size: 1.15rem;
-        }
-
-        .reason-item h3 {
-            margin-bottom: 5px;
-            color: var(--navy);
-            font-family: var(--heading-font);
-            font-size: 0.93rem;
-        }
-
-        .reason-item p {
-            color: var(--muted);
-            font-size: 0.81rem;
-            line-height: 1.7;
-        }
-
-        .why-visual {
-            padding: 25px;
-            background: var(--gold-light);
-            border-radius: 15px;
-        }
-
-        .why-visual-inner {
-            display: grid;
-            place-items: center;
-            min-height: 290px;
-            padding: 30px;
-            color: var(--white);
-            background: var(--navy);
-            border-radius: 11px;
-            text-align: center;
-        }
-
-        .why-visual-inner span {
-            display: block;
-            margin-bottom: 15px;
-            color: var(--gold);
-            font-size: 3.5rem;
-        }
-
-        .why-visual-inner h3 {
-            margin-bottom: 10px;
-            font-family: var(--heading-font);
-            font-size: 1.35rem;
-        }
-
-        .why-visual-inner p {
-            color: #D8E0ED;
-            font-size: 0.85rem;
-        }
-
-
-        /* ADMISSIONS PROCESS */
-
-        .admissions-section {
-            background: var(--navy-soft);
-        }
-
-        .steps-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 18px;
-        }
-
-        .step-card {
-            padding: 24px;
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-        }
-
-        .step-number {
-            display: grid;
-            place-items: center;
-            width: 40px;
-            height: 40px;
-            margin-bottom: 15px;
-            color: var(--navy);
-            background: var(--gold);
-            border-radius: 50%;
-            font-family: var(--heading-font);
-            font-weight: 800;
-        }
-
-        .step-card h3 {
-            margin-bottom: 8px;
-            color: var(--navy);
-            font-family: var(--heading-font);
-            font-size: 0.95rem;
-        }
-
-        .step-card p {
-            color: var(--muted);
-            font-size: 0.82rem;
-        }
-
-
-        /* ADMISSIONS FORM */
-
-        .inquiry-section {
-            background: var(--white);
-        }
-
-        .inquiry-layout {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 30px;
-            align-items: start;
-        }
-
-        .inquiry-info {
-            padding: 30px 23px;
-            color: var(--white);
-            background: var(--navy);
-            border-radius: 12px;
-        }
-
-        .inquiry-info h3 {
-            margin-bottom: 14px;
-            color: var(--gold);
-            font-family: var(--heading-font);
-            font-size: 1.35rem;
-        }
-
-        .inquiry-info p {
-            margin-bottom: 22px;
-            color: #D8E0ED;
-            font-size: 0.87rem;
-        }
-
-        .inquiry-info a {
-            color: var(--gold);
-            font-weight: 700;
-        }
-
-        .inquiry-form {
-            padding: 26px 20px;
-            background: var(--background);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-        }
-
-        .inquiry-form h3 {
-            margin-bottom: 8px;
-            color: var(--navy);
-            font-family: var(--heading-font);
-            font-size: 1.35rem;
-        }
-
-        .inquiry-form > p {
-            margin-bottom: 24px;
-            color: var(--muted);
-            font-size: 0.83rem;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-bottom: 17px;
-        }
-
-        .form-group label {
-            color: var(--navy);
-            font-size: 0.82rem;
-            font-weight: 700;
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            min-height: 48px;
-            padding: 12px 13px;
-            color: var(--text);
-            background: var(--white);
-            border: 1px solid #CFD7E3;
-            border-radius: 7px;
-            outline: none;
-            font-size: 0.84rem;
-        }
-
-        .form-group textarea {
-            min-height: 115px;
-            resize: vertical;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            border-color: var(--gold);
-            box-shadow: 0 0 0 3px rgba(214, 168, 68, 0.15);
-        }
-
-        .btn-submit {
-            width: 100%;
-            color: var(--navy);
-            background: var(--gold);
-            border: none;
-            cursor: pointer;
-            font-weight: 800;
-        }
-
-        .btn-submit:hover {
-            background: #E6BC64;
-        }
-
-        .form-message {
-            display: none;
-            margin-top: 14px;
-            padding: 12px;
-            color: #214D36;
-            background: #E5F5EB;
-            border-radius: 7px;
-            font-size: 0.8rem;
-        }
-
-        .form-message.visible {
-            display: block;
-        }
-
-
-        /* FOOTER */
-
-        .site-footer {
-            padding: 48px 0 20px;
-            color: var(--white);
-            background: #0A1428;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 30px;
-            padding-bottom: 30px;
-        }
-
-        .footer-brand h3 {
-            margin-bottom: 10px;
-            color: var(--gold);
-            font-family: var(--heading-font);
-            font-size: 1.05rem;
-        }
-
-        .footer-brand p,
-        .footer-column p {
-            color: #B9C4D4;
-            font-size: 0.82rem;
-            line-height: 1.8;
-        }
-
-        .footer-column h4 {
-            margin-bottom: 13px;
-            color: var(--gold);
-            font-family: var(--heading-font);
-            font-size: 0.9rem;
-        }
-
-        .footer-column a {
-            display: block;
-            width: fit-content;
-            margin-bottom: 9px;
-            color: #B9C4D4;
-            font-size: 0.82rem;
-        }
-
-        .footer-column a:hover {
-            color: var(--gold);
-        }
-
-        .footer-bottom {
-            padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.14);
-            color: #B9C4D4;
-            font-size: 0.75rem;
-            text-align: center;
-        }
-
-
-        /* RESPONSIVE DESIGN */
-
-        @media (min-width: 600px) {
-
-            .header-link {
-                display: inline-flex;
-            }
-
-            .highlights-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-
-            .levels-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-
-            .steps-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-
-            .inquiry-layout {
-                grid-template-columns: 0.8fr 1.2fr;
-            }
-
-            .inquiry-form {
-                padding: 32px;
-            }
-
-            .footer-grid {
-                grid-template-columns: 1.3fr 1fr 1fr;
-            }
-
-        }
-
-        @media (min-width: 900px) {
-
-            .hero {
-                min-height: 650px;
-            }
-
-            .why-grid {
-                grid-template-columns: 1.1fr 0.9fr;
-            }
-
-            .footer-grid {
-                grid-template-columns: 1.5fr 1fr 1fr;
-            }
-
-        }
-
-        @media (max-width: 380px) {
-
-            .demo-banner {
-                font-size: 0.65rem;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero-actions .btn {
-                width: 100%;
-            }
-
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            html {
-                scroll-behavior: auto;
-            }
-
-            *,
-            *::before,
-            *::after {
-                transition-duration: 0.01ms !important;
-            }
-
-        }
-    </style>
+    <link rel="stylesheet" href="demo-school.css">
+    <script src="demo-school.js" defer></script>
 </head>
 
 <body>
 
-    <!-- STUDIO DEMO BANNER -->
     <div class="demo-banner">
         <span>Studio Concept Demo by Opoku Digital Growth Studio</span>
         <a href="index.html">← Back to Studio</a>
     </div>
 
-
-    <!-- HEADER -->
     <header class="site-header">
         <div class="container header-content">
-
             <a href="#" class="brand">
                 <span class="brand-icon">✦</span>
-
                 <span>
                     Starlight Heights<br>
                     Academy
@@ -826,22 +40,15 @@
             <a href="#admissions" class="header-link">
                 Apply for Admission →
             </a>
-
         </div>
     </header>
 
-
     <main>
 
-        <!-- HERO -->
         <section class="hero">
             <div class="container">
-
                 <div class="hero-content">
-
-                    <span class="hero-tag">
-                        ADMISSIONS OPEN
-                    </span>
+                    <span class="hero-tag">ADMISSIONS OPEN</span>
 
                     <h1>
                         Building Bright Minds,
@@ -855,7 +62,6 @@
                     </p>
 
                     <div class="hero-actions">
-
                         <a href="#admissions" class="btn btn-gold">
                             Apply for Admission
                         </a>
@@ -863,19 +69,13 @@
                         <a href="#academic-levels" class="btn btn-outline">
                             Explore Our School
                         </a>
-
                     </div>
-
                 </div>
-
             </div>
         </section>
 
-
-        <!-- HIGHLIGHTS -->
         <section class="highlights">
             <div class="container highlights-grid">
-
                 <div class="highlight-item">
                     <strong>Creche</strong>
                     <span>Early Childhood Care</span>
@@ -895,44 +95,29 @@
                     <strong>Student First</strong>
                     <span>Supportive Learning</span>
                 </div>
-
             </div>
         </section>
 
-
-        <!-- ACADEMIC LEVELS -->
         <section class="section levels-section" id="academic-levels">
-
             <div class="container">
-
                 <div class="section-heading">
-
                     <span class="section-tag">OUR ACADEMIC LEVELS</span>
-
                     <h2>A Learning Journey for Every Stage</h2>
-
                     <p>
                         Our sample academic structure supports learners
                         from their early years through junior high school.
                     </p>
-
                 </div>
-
 
                 <div class="levels-grid">
 
                     <article class="level-card">
-
                         <div class="level-top">
-
                             <div class="level-icon">🧸</div>
-
                             <h3>Creche</h3>
-
                         </div>
 
                         <div class="level-content">
-
                             <p>
                                 A caring introduction to learning through
                                 play, exploration and guided activities.
@@ -948,24 +133,16 @@
                             <a href="#admissions" class="text-link">
                                 Enquire About Creche →
                             </a>
-
                         </div>
-
                     </article>
 
-
                     <article class="level-card">
-
                         <div class="level-top">
-
                             <div class="level-icon">📚</div>
-
                             <h3>Primary</h3>
-
                         </div>
 
                         <div class="level-content">
-
                             <p>
                                 Building strong foundations in essential
                                 subjects while encouraging curiosity.
@@ -981,24 +158,16 @@
                             <a href="#admissions" class="text-link">
                                 Enquire About Primary →
                             </a>
-
                         </div>
-
                     </article>
 
-
                     <article class="level-card">
-
                         <div class="level-top">
-
                             <div class="level-icon">🎓</div>
-
                             <h3>Junior High School</h3>
-
                         </div>
 
                         <div class="level-content">
-
                             <p>
                                 Preparing learners for academic progression
                                 and responsible participation in society.
@@ -1014,25 +183,17 @@
                             <a href="#admissions" class="text-link">
                                 Enquire About JHS →
                             </a>
-
                         </div>
-
                     </article>
 
                 </div>
-
             </div>
-
         </section>
 
-
-        <!-- WHY PARENTS CHOOSE US -->
         <section class="section">
-
             <div class="container why-grid">
 
                 <div class="why-content">
-
                     <span class="section-tag">WHY STARLIGHT HEIGHTS?</span>
 
                     <h2>Education That Goes Beyond the Classroom</h2>
@@ -1044,192 +205,130 @@
                         their strengths.
                     </p>
 
-
                     <ul class="reason-list">
 
                         <li class="reason-item">
-
                             <span class="reason-icon">👩‍🏫</span>
-
                             <div>
                                 <h3>Supportive Teaching</h3>
-
                                 <p>
                                     A learning approach that encourages
                                     participation, understanding and growth.
                                 </p>
                             </div>
-
                         </li>
 
-
                         <li class="reason-item">
-
                             <span class="reason-icon">📖</span>
-
                             <div>
                                 <h3>Strong Academic Foundations</h3>
-
                                 <p>
                                     Focus on essential knowledge, practical
                                     understanding and academic development.
                                 </p>
                             </div>
-
                         </li>
 
-
                         <li class="reason-item">
-
                             <span class="reason-icon">🌱</span>
-
                             <div>
                                 <h3>Personal Development</h3>
-
                                 <p>
                                     Encouraging confidence, responsibility,
                                     creativity and positive relationships.
                                 </p>
                             </div>
-
                         </li>
 
-
                         <li class="reason-item">
-
                             <span class="reason-icon">🤝</span>
-
                             <div>
                                 <h3>Parent Engagement</h3>
-
                                 <p>
                                     Building a positive relationship between
                                     families and the school community.
                                 </p>
                             </div>
-
                         </li>
 
                     </ul>
-
                 </div>
 
-
                 <div class="why-visual">
-
                     <div class="why-visual-inner">
-
                         <span>🎓</span>
-
                         <h3>Every Child Can Shine</h3>
-
                         <p>
                             Supporting learners as they discover their
                             abilities and prepare for the future.
                         </p>
-
                     </div>
-
                 </div>
 
             </div>
-
         </section>
 
-
-        <!-- ADMISSIONS PROCESS -->
         <section class="section admissions-section">
-
             <div class="container">
 
                 <div class="section-heading">
-
                     <span class="section-tag">HOW TO APPLY</span>
-
                     <h2>Our Admissions Process</h2>
-
                     <p>
                         Start your child's admissions enquiry in
                         three simple steps.
                     </p>
-
                 </div>
-
 
                 <div class="steps-grid">
 
                     <article class="step-card">
-
                         <span class="step-number">01</span>
-
                         <h3>Send an Enquiry</h3>
-
                         <p>
                             Complete the admissions form with your
                             child's details and preferred academic level.
                         </p>
-
                     </article>
 
-
                     <article class="step-card">
-
                         <span class="step-number">02</span>
-
                         <h3>Speak With the School</h3>
-
                         <p>
                             Contact the admissions team to ask about
                             requirements, fees and available places.
                         </p>
-
                     </article>
 
-
                     <article class="step-card">
-
                         <span class="step-number">03</span>
-
                         <h3>Complete Registration</h3>
-
                         <p>
                             Follow the school's guidance on documentation,
                             assessment and registration.
                         </p>
-
                     </article>
 
                 </div>
-
             </div>
-
         </section>
 
-
-        <!-- ADMISSIONS INQUIRY -->
         <section class="section inquiry-section" id="admissions">
-
             <div class="container">
 
                 <div class="section-heading">
-
                     <span class="section-tag">TAKE THE NEXT STEP</span>
-
                     <h2>Enquire About Admissions</h2>
-
                     <p>
                         Tell us about your child and the class you are
                         interested in. Our admissions team can follow up
                         with more information.
                     </p>
-
                 </div>
-
 
                 <div class="inquiry-layout">
 
                     <div class="inquiry-info">
-
                         <h3>Give Your Child a Bright Start</h3>
 
                         <p>
@@ -1252,21 +351,16 @@
                             Our sample admissions form is designed
                             to make your first enquiry simple.
                         </p>
-
                     </div>
 
-
                     <form class="inquiry-form" id="admissions-form">
-
                         <h3>Admissions Inquiry Form</h3>
 
                         <p>
                             Please provide the following information.
                         </p>
 
-
                         <div class="form-group">
-
                             <label for="parent-name">
                                 Parent / Guardian Name *
                             </label>
@@ -1278,12 +372,9 @@
                                 placeholder="Enter your full name"
                                 autocomplete="name"
                                 required>
-
                         </div>
 
-
                         <div class="form-group">
-
                             <label for="parent-phone">
                                 WhatsApp / Phone Number *
                             </label>
@@ -1295,12 +386,9 @@
                                 placeholder="e.g. 059 123 4567"
                                 autocomplete="tel"
                                 required>
-
                         </div>
 
-
                         <div class="form-group">
-
                             <label for="child-name">
                                 Child's Name *
                             </label>
@@ -1311,12 +399,9 @@
                                 name="childName"
                                 placeholder="Enter child's name"
                                 required>
-
                         </div>
 
-
                         <div class="form-group">
-
                             <label for="academic-level">
                                 Preferred Academic Level *
                             </label>
@@ -1330,14 +415,10 @@
                                 <option value="Creche">Creche</option>
                                 <option value="Primary">Primary</option>
                                 <option value="Junior High School">Junior High School</option>
-
                             </select>
-
                         </div>
 
-
                         <div class="form-group">
-
                             <label for="class-level">
                                 Preferred Class (Optional)
                             </label>
@@ -1347,12 +428,9 @@
                                 id="class-level"
                                 name="classLevel"
                                 placeholder="e.g. Primary 3 or JHS 1">
-
                         </div>
 
-
                         <div class="form-group">
-
                             <label for="admission-message">
                                 Additional Questions
                             </label>
@@ -1361,9 +439,7 @@
                                 id="admission-message"
                                 name="admissionMessage"
                                 placeholder="Ask about school fees, admission requirements or other details..."></textarea>
-
                         </div>
-
 
                         <button type="submit" class="btn btn-submit">
                             Send Admissions Inquiry on WhatsApp
@@ -1373,28 +449,22 @@
                            id="form-message"
                            role="status"
                            aria-live="polite"></p>
-
                     </form>
 
                 </div>
-
             </div>
-
         </section>
 
+        <section class="section final-cta">
+            <div class="container final-cta-content">
 
-        <!-- FINAL CTA -->
-        <section class="section" style="padding-top: 0;">
+                <span class="section-tag">
+                    YOUR CHILD'S FUTURE MATTERS
+                </span>
 
-            <div class="container" style="text-align: center;">
+                <h2>Take the First Step Today</h2>
 
-                <span class="section-tag">YOUR CHILD'S FUTURE MATTERS</span>
-
-                <h2 style="font-family: var(--heading-font); color: var(--navy); margin-bottom: 13px;">
-                    Take the First Step Today
-                </h2>
-
-                <p style="color: var(--muted); margin-bottom: 24px;">
+                <p>
                     Speak with our admissions team about the right
                     learning level for your child.
                 </p>
@@ -1407,44 +477,32 @@
                 </a>
 
             </div>
-
         </section>
 
     </main>
 
-
-    <!-- FOOTER -->
     <footer class="site-footer">
-
         <div class="container">
 
             <div class="footer-grid">
 
                 <div class="footer-brand">
-
                     <h3>Starlight Heights Academy</h3>
 
                     <p>
                         Building bright minds and supporting learners
                         as they prepare for a better future.
                     </p>
-
                 </div>
 
-
                 <div class="footer-column">
-
                     <h4>Quick Links</h4>
-
                     <a href="#academic-levels">Academic Levels</a>
                     <a href="#admissions">Admissions</a>
                     <a href="#admissions">Contact Admissions</a>
-
                 </div>
 
-
                 <div class="footer-column">
-
                     <h4>Contact</h4>
 
                     <a href="https://wa.me/233595302576"
@@ -1454,121 +512,24 @@
                     </a>
 
                     <p>Ghana</p>
-
                 </div>
 
             </div>
 
-
             <div class="footer-bottom">
-
                 <p>
                     &copy; <span id="current-year"></span>
                     Starlight Heights Academy.
                     All rights reserved.
                 </p>
 
-                <p style="margin-top: 7px;">
+                <p class="footer-demo-note">
                     Illustrative studio concept by Opoku Digital Growth Studio.
                 </p>
-
             </div>
 
         </div>
-
     </footer>
-
-
-    <!-- JAVASCRIPT -->
-    <script>
-
-        // AUTOMATIC COPYRIGHT YEAR
-
-        document.getElementById("current-year").textContent =
-            new Date().getFullYear();
-
-
-        // ADMISSIONS INQUIRY FORM
-
-        const admissionsForm =
-            document.getElementById("admissions-form");
-
-        const formMessage =
-            document.getElementById("form-message");
-
-
-        admissionsForm.addEventListener("submit", function(event) {
-
-            event.preventDefault();
-
-            if (!admissionsForm.checkValidity()) {
-                admissionsForm.reportValidity();
-                return;
-            }
-
-
-            const parentName =
-                document.getElementById("parent-name").value.trim();
-
-            const parentPhone =
-                document.getElementById("parent-phone").value.trim();
-
-            const childName =
-                document.getElementById("child-name").value.trim();
-
-            const academicLevel =
-                document.getElementById("academic-level").value;
-
-            const classLevel =
-                document.getElementById("class-level").value.trim();
-
-            const admissionMessage =
-                document.getElementById("admission-message").value.trim();
-
-
-            const message =
-`Hello Starlight Heights Academy,
-
-I would like to make an admissions enquiry.
-
-Parent / Guardian Name: ${parentName}
-Phone Number: ${parentPhone}
-Child's Name: ${childName}
-Academic Level: ${academicLevel}
-Preferred Class: ${classLevel || "Not specified"}
-
-Additional Questions:
-${admissionMessage || "None"}
-
-Please provide more information about your admissions process, requirements and school fees.
-
-Thank you.`;
-
-
-            const whatsappURL =
-                "https://wa.me/233595302576?text=" +
-                encodeURIComponent(message);
-
-
-            formMessage.textContent =
-                "Your admissions enquiry is ready. WhatsApp will open so you can review and send your message.";
-
-            formMessage.classList.add("visible");
-
-
-            const whatsappWindow = window.open(
-                whatsappURL,
-                "_blank",
-                "noopener,noreferrer"
-            );
-
-            if (!whatsappWindow) {
-                window.location.href = whatsappURL;
-            }
-
-        });
-
-    </script>
 
 </body>
 </html>
