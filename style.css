@@ -2327,7 +2327,16 @@ button:focus-visible {
   opacity: 1;
   transform: translateY(0);
 }
-
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .industry-card,
+  .concept-card,
+  .process-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
 
 /* ACCESSIBILITY — REDUCED MOTION */
 
