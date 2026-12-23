@@ -3957,3 +3957,105 @@ body.modal-open {
     padding: 60px 0;
   }
 }
+/* =================================
+   DIGITAL STORE PRODUCT CARDS
+================================= */
+
+.store-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 35px 0 70px;
+}
+
+.store-product-card {
+  background: #ffffff;
+  border: 1px solid #e5e9ef;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(16, 24, 39, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.store-product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(16, 24, 39, 0.12);
+}
+
+.store-product-image {
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #101827, #1b3b45);
+}
+
+.store-product-image span {
+  color: #d5ad55;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+.store-product-content {
+  padding: 25px;
+}
+
+.store-product-content h3 {
+  color: #101827;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 19px;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.store-product-content p {
+  color: #647184;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.store-product-content ul {
+  padding-left: 20px;
+  margin-bottom: 22px;
+}
+
+.store-product-content li {
+  color: #465365;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 7px;
+}
+
+.store-product-price {
+  display: block;
+  color: #167a55;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.store-product-content .btn {
+  display: inline-block;
+}
+
+@media (max-width: 900px) {
+  .store-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .store-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .store-product-content {
+    padding: 22px;
+  }
+}
