@@ -3565,3 +3565,271 @@ button:focus-visible {
 body.modal-open {
   overflow: hidden;
 }
+/* HERO PHONE PAIR */
+
+.hero-phone-pair {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  height: 455px;
+  margin: 0 auto;
+  isolation: isolate;
+}
+
+.hero-phone-pair .clinic-phone {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 200px;
+  height: 422px;
+  max-width: none;
+  box-sizing: border-box;
+  aspect-ratio: 9 / 19;
+  z-index: 2;
+  animation: clinicFloat 5s ease-in-out infinite;
+}
+
+.hero-phone-pair .clinic-phone .phone-screen {
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 12px 10px;
+}
+
+.hero-phone-pair .clinic-phone .clinic-hero {
+  margin-top: 12px;
+  padding: 17px 11px;
+}
+
+.hero-phone-pair .clinic-phone .clinic-hero h3 {
+  font-size: 1.12rem;
+}
+
+.hero-phone-pair .clinic-phone .clinic-hero p {
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.hero-phone-pair .clinic-phone .clinic-appointment {
+  margin-top: 12px;
+  padding: 9px 12px;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.hero-phone-pair .clinic-phone .clinic-services {
+  margin-top: 14px;
+}
+
+.hero-phone-pair .clinic-phone .clinic-service-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hero-phone-pair .clinic-phone .clinic-service-grid > div {
+  min-height: 72px;
+  padding: 9px 5px;
+}
+
+.hero-phone-pair .clinic-phone .clinic-service-grid small {
+  font-size: 11px;
+}
+
+.hero-phone-pair .clinic-phone .clinic-brand small {
+  font-size: 11px;
+}
+
+.school-phone-frame {
+  position: absolute;
+  top: 42px;
+  left: 100px;
+  width: 170px;
+  height: 359px;
+  box-sizing: border-box;
+  padding: 7px;
+  overflow: hidden;
+  border: 1px solid #B9A36B;
+  border-radius: 32px;
+  background: linear-gradient(135deg, #53617A, #101827 55%, #34435B);
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.38);
+  opacity: 0.82;
+  transform: rotate(6deg);
+  z-index: 1;
+  animation: schoolFloat 5.5s ease-in-out infinite;
+}
+
+.school-phone-screen {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 13px 9px;
+  overflow: hidden;
+  border-radius: 25px;
+  background: #F8F7F2;
+  color: #17243B;
+  font-family: var(--font-body);
+}
+
+.school-status {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 13px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.school-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 0;
+  border-bottom: 1px solid #E5DFCF;
+}
+
+.school-header svg {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: #B28A36;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.school-header strong,
+.school-header small {
+  display: block;
+  white-space: nowrap;
+}
+
+.school-header strong {
+  font-size: 11px;
+  letter-spacing: 0.2px;
+}
+
+.school-header small {
+  margin-top: 3px;
+  color: #98752E;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.school-hero {
+  margin-top: 15px;
+  padding: 13px 9px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #172B4D, #263D61);
+  color: white;
+}
+
+.school-hero > span {
+  color: #E8C878;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.school-hero h3 {
+  margin: 11px 0 8px;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.school-hero p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.school-button {
+  display: inline-block;
+  margin-top: 13px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #D5AD58;
+  color: #17243B;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.school-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.school-cards > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 6px;
+  border: 1px solid #E8DFC9;
+  border-radius: 9px;
+  background: #FFFFFF;
+}
+
+.school-cards strong {
+  color: #B28A36;
+  font-size: 14px;
+}
+
+.school-cards span {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@keyframes clinicFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes schoolFloat {
+  0%, 100% { transform: translateY(0) rotate(6deg); }
+  50% { transform: translateY(-8px) rotate(6deg); }
+}
+
+@media (min-width: 769px) {
+  .hero-visual-card.phone-showcase {
+    max-width: 430px;
+  }
+
+  .hero-phone-pair {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    max-width: 430px;
+    height: 455px;
+  }
+
+  .hero-phone-pair .clinic-phone,
+  .school-phone-frame {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex-shrink: 0;
+  }
+
+  .hero-phone-pair .clinic-phone {
+    transform: none;
+  }
+
+  .school-phone-frame {
+    transform: rotate(0);
+    opacity: 1;
+    animation-name: schoolFloatDesktop;
+  }
+}
+
+@keyframes schoolFloatDesktop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-phone-pair .clinic-phone,
+  .school-phone-frame {
+    animation: none;
+  }
+}
