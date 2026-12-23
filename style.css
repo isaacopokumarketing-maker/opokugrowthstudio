@@ -3885,8 +3885,15 @@ body.modal-open {
   max-width: 620px;
   margin: 0 auto 30px;
   color: #d6dde5;
+  font-size: 16px;
   line-height: 1.8;
 }
+.store-hero .eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
 
 .store-categories,
 .store-products {
