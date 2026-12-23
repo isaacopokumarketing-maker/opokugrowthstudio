@@ -4242,3 +4242,22 @@ body.modal-open {
 .store-product-image {
   min-height: 170px;
 }
+
+/* GOLD HIGHLIGHT FOR SELECTED STORE CATEGORY */
+
+.store-products .section-heading.store-target-highlight {
+  outline: 2px solid #d5ad55;
+  outline-offset: 10px;
+  border-radius: 8px;
+  animation: storeTargetHighlight 2s ease-out forwards;
+}
+
+@keyframes storeTargetHighlight {
+  from {
+    outline-color: #d5ad55;
+  }
+
+  to {
+    outline-color: transparent;
+  }
+}
