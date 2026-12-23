@@ -4022,7 +4022,34 @@ body.modal-open {
   letter-spacing: 1.5px;
   text-align: center;
 }
+.store-product-image {
+  min-height: 150px;
+}
 
+.store-product-icon {
+  width: 64px;
+  height: 64px;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.store-product-icon .icon-main {
+  stroke: #25a477;
+}
+
+.store-product-icon .icon-accent {
+  stroke: #d5ad55;
+}
+
+.store-product-price-usd {
+  display: block;
+  color: #647184;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 5px;
+}
 .store-product-content {
   padding: 25px;
 }
