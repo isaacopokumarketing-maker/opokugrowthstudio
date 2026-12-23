@@ -733,7 +733,25 @@ p {
   background: linear-gradient(135deg, #E8F7EF, #F5FBF7);
   box-shadow: 0 5px 14px rgba(18, 59, 50, 0.05);
 }
+.clinic-location-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 25px;
+  height: 25px;
+  color: #059669;
+}
 
+.clinic-location-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .clinic-contact strong,
 .clinic-contact small {
   display: block;
