@@ -2064,7 +2064,26 @@ const data = parsed.data;
         }, 500);
       }
     }
-    // Continue serving the public website
+    // Block access to private project files
+const pathname = new URL(request.url).pathname;
+
+const blockedFiles = [
+  "/worker.js",
+  "/worker.js.map",
+  "/wrangler.json",
+  "/wrangler.jsonc",
+  "/.dev.vars",
+  "/.env",
+  "/package.json",
+  "/package-lock.json",
+  "/.assetsignore"
+];
+
+if (blockedFiles.includes(pathname)) {
+  return new Response("Not Found", { status: 404 });
+}
+
+// Continue serving the public website
 const response = await env.ASSETS.fetch(request);
 
 const headers = new Headers(response.headers);
