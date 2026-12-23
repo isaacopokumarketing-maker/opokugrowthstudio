@@ -3924,13 +3924,17 @@ body.modal-open {
 .store-category-card h3 {
   color: #101827;
   font-family: 'Montserrat', sans-serif;
-  font-size: 22px;
-  margin-bottom: 12px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.4;
+  margin-bottom: 14px;
 }
 
 .store-category-card p {
   color: #647184;
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 20px;
 }
 
 .store-category-card span {
