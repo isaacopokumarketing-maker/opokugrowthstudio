@@ -4063,6 +4063,13 @@ body.modal-open {
   margin-bottom: 20px;
 }
 
+.store-product-price span {
+  color: #647184;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+}
+
 .store-product-content .btn {
   display: inline-block;
 }
