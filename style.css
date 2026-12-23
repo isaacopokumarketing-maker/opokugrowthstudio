@@ -3966,7 +3966,28 @@ body.modal-open {
     #f8fafc 100%
   );
 }
+.store-categories .section-heading .eyebrow {
+  color: #167a55;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
 
+.store-categories .section-heading h2 {
+  color: #101827;
+  font-weight: 800;
+}
+
+.store-categories .section-heading h2 span {
+  color: #167a55;
+}
+
+.store-categories .section-heading p {
+  color: #475569;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.8;
+}
 .store-products {
   background: linear-gradient(
     180deg,
