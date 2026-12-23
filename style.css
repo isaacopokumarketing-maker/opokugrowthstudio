@@ -3922,11 +3922,13 @@ body.modal-open {
 }
 
 .store-category-card:hover {
-  transform: translateY(-6px);
   border-color: #167a55;
   box-shadow: 0 16px 35px rgba(16, 24, 39, 0.12);
 }
 
+.store-category-card:active {
+  transform: none;
+}
 
 .store-category-card h3 {
   color: #101827;
@@ -3938,7 +3940,7 @@ body.modal-open {
 }
 
 .store-category-card p {
-  color: #647184;
+  color: #475569;
   font-size: 14px;
   line-height: 1.8;
   margin-bottom: 20px;
