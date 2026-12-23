@@ -464,7 +464,7 @@ p {
   width: 100%;
   max-width: 320px;
   margin: 0 auto;
-  padding: 18px 0 12px;
+  padding: 10px 0 5px;
   background: radial-gradient(
     ellipse at center,
     rgba(16, 185, 129, 0.16),
