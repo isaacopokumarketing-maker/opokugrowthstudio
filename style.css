@@ -3641,8 +3641,8 @@ body.modal-open {
 .school-phone-frame {
   position: absolute;
   top: 42px;
-  left: 100px;
-  width: 170px;
+  left: 85px;
+  width: 180px;
   height: 359px;
   box-sizing: border-box;
   padding: 7px;
@@ -3651,7 +3651,7 @@ body.modal-open {
   border-radius: 32px;
   background: linear-gradient(135deg, #53617A, #101827 55%, #34435B);
   box-shadow: 0 25px 45px rgba(0, 0, 0, 0.38);
-  opacity: 0.82;
+  opacity: 0.94;
   transform: rotate(6deg);
   z-index: 1;
   animation: schoolFloat 5.5s ease-in-out infinite;
@@ -3663,7 +3663,7 @@ body.modal-open {
   padding: 13px 9px;
   overflow: hidden;
   border-radius: 25px;
-  background: #F8F7F2;
+  background: #FFFDF7;
   color: #17243B;
   font-family: var(--font-body);
 }
@@ -3679,17 +3679,20 @@ body.modal-open {
 .school-header {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 0;
-  border-bottom: 1px solid #E5DFCF;
+  justify-content: center;
+  min-height: 48px;
+  margin: -13px -9px 0;
+  padding: 9px;
+  background: #172B4D;
+  border-bottom: 2px solid #D5AD58;
 }
 
 .school-header svg {
-  width: 27px;
-  height: 27px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
   fill: none;
-  stroke: #B28A36;
+  stroke: #D5AD58;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -3714,11 +3717,12 @@ body.modal-open {
 }
 
 .school-hero {
-  margin-top: 15px;
-  padding: 13px 9px;
+  margin-top: 12px;
+  padding: 12px 9px;
   border-radius: 12px;
-  background: linear-gradient(145deg, #172B4D, #263D61);
-  color: white;
+  background: #FFFDF7;
+  color: #17243B;
+  text-align: center;
 }
 
 .school-hero > span {
@@ -3728,9 +3732,12 @@ body.modal-open {
 }
 
 .school-hero h3 {
-  margin: 11px 0 8px;
-  font-size: 19px;
+  margin: 0;
+  color: #B28A36;
+  font-size: 18px;
+  font-weight: 800;
   line-height: 1.2;
+  text-align: center;
 }
 
 .school-hero p {
@@ -3741,16 +3748,16 @@ body.modal-open {
 
 .school-button {
   display: inline-block;
-  margin-top: 13px;
-  padding: 8px 10px;
+  margin-top: 12px;
+  padding: 9px 13px;
   border-radius: 6px;
   background: #D5AD58;
   color: #17243B;
   font-size: 11px;
   font-weight: 800;
   white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(23, 36, 59, 0.15);
 }
-
 .school-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
