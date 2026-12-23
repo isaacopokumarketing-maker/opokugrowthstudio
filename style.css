@@ -3941,7 +3941,14 @@ body.modal-open {
   display: inline-block;
   margin-top: 18px;
   color: #167a55;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.store-category-card:hover span {
+  color: #c49a43;
+  transform: translateX(5px);
 }
 
 .store-products {
