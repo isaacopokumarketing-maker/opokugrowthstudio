@@ -4357,3 +4357,95 @@ body.modal-open {
     animation-name: schoolFloat;
   }
 }
+
+/* PREMIUM STARLIGHT HEIGHTS SCHOOL PHONE */
+
+.school-phone-screen {
+  background: #FFFDF7;
+  color: #17243B;
+}
+
+.school-header {
+  min-height: 52px;
+  gap: 8px;
+  justify-content: flex-start;
+  padding: 9px 12px;
+  background: #172B4D;
+  border-bottom: 2px solid #D5AD58;
+}
+
+.school-brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  border: 1px solid #D5AD58;
+  border-radius: 50%;
+  color: #D5AD58;
+  font-size: 18px;
+}
+
+.school-header strong {
+  color: #FFFFFF;
+  font-size: 11px;
+}
+
+.school-header small {
+  color: #D5AD58;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.school-photo {
+  height: 112px;
+  margin: 0 -9px;
+  background:
+    linear-gradient(
+      0deg,
+      rgba(16, 29, 54, 0.12),
+      transparent 60%
+    ),
+    url("concept-school.jpg") center / cover no-repeat;
+  border-bottom: 3px solid #D5AD58;
+}
+
+.school-hero {
+  margin-top: 9px;
+  padding: 10px 9px;
+  background: #FFFDF7;
+  text-align: left;
+}
+
+.school-hero > span {
+  color: #98752E;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.school-hero h3 {
+  margin-top: 6px;
+  color: #172B4D;
+  font-size: 19px;
+  line-height: 1.12;
+  text-align: left;
+}
+
+.school-hero p {
+  margin-top: 7px;
+  color: #526078;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.school-button {
+  margin-top: 10px;
+  padding: 9px 11px;
+  background: #D5AD58;
+  color: #172B4D;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 6px;
+  box-shadow: 0 3px 9px rgba(23, 43, 77, 0.15);
+}
