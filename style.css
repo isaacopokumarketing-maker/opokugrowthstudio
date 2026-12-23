@@ -553,7 +553,8 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 2px 15px;
+  gap: 14px;
+  padding: 10px 5px 15px;
   border-bottom: 1px solid #E4EEE9;
 }
 
@@ -561,8 +562,8 @@ p {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
 }
-
 .clinic-logo {
   display: flex;
   align-items: center;
