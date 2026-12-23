@@ -3958,10 +3958,23 @@ body.modal-open {
   transform: translateX(5px);
 }
 
-.store-products {
-  background: #f7f9fb;
+.store-categories {
+  background: linear-gradient(
+    180deg,
+    #f8fafc 0%,
+    #ffffff 50%,
+    #f8fafc 100%
+  );
 }
 
+.store-products {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f7f9fc 50%,
+    #ffffff 100%
+  );
+}
 @media (max-width: 600px) {
   .store-hero {
     padding: 75px 0;
