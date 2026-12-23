@@ -4130,3 +4130,19 @@ body.modal-open {
     margin: 55px auto 28px;
   }
 }
+/* =================================
+   DIGITAL STORE HERO BUTTON
+================================= */
+
+.store-hero .btn-primary {
+  padding: 15px 32px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.store-hero .btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.25);
+}
