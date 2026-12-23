@@ -2079,7 +2079,14 @@ const blockedFiles = [
   "/.assetsignore"
 ];
 
-if (blockedFiles.includes(pathname)) {
+if (
+  blockedFiles.includes(pathname) ||
+  pathname === "/.git" ||
+  pathname.startsWith("/.git/") ||
+  pathname === "/.github" ||
+  pathname.startsWith("/.github/") ||
+  pathname.startsWith("/.env.")
+) {
   return new Response("Not Found", { status: 404 });
 }
 
