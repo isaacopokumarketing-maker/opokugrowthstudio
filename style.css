@@ -3844,3 +3844,10 @@ body.modal-open {
     animation: none;
   }
 }
+.clinic-home-indicator {
+  width: 55px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 10px;
+  background: #173D32;
+}
