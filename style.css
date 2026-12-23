@@ -4059,3 +4059,51 @@ body.modal-open {
     padding: 22px;
   }
 }
+/* =================================
+   DIGITAL STORE DEPARTMENT HEADINGS
+================================= */
+
+.store-products > .container > .section-heading {
+  max-width: 760px;
+  margin: 70px auto 35px;
+  text-align: center;
+}
+
+.store-products > .container > .section-heading:first-child {
+  margin-top: 20px;
+}
+
+.store-products .section-heading .eyebrow {
+  display: inline-block;
+  color: #167a55;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.store-products .section-heading h2 {
+  color: #101827;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(27px, 4vw, 38px);
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+
+.store-products .section-heading h2 span {
+  color: #167a55;
+}
+
+.store-products .section-heading p {
+  color: #647184;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+  .store-products > .container > .section-heading {
+    margin: 55px auto 28px;
+  }
+}
