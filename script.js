@@ -441,5 +441,28 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-
 });
+// Highlight the selected digital store category
+document.querySelectorAll(".store-category-card[href^='#']").forEach(link => {
+  link.addEventListener("click", () => {
+    const targetId = link.getAttribute("href").slice(1);
+    const target = document.getElementById(targetId);
+
+    if (!target) return;
+
+    document.querySelectorAll(".store-target-highlight").forEach(element => {
+      element.classList.remove("store-target-highlight");
+    });
+
+    setTimeout(() => {
+      target.classList.remove("store-target-highlight");
+      void target.offsetWidth;
+      target.classList.add("store-target-highlight");
+    }, 100);
+
+    setTimeout(() => {
+      target.classList.remove("store-target-highlight");
+    }, 2300);
+  });
+});
+
