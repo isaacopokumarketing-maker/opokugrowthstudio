@@ -3863,11 +3863,13 @@ body.modal-open {
 }
 
 .store-hero .eyebrow {
+  display: inline-block;
   color: #d5ad55;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
+  margin-bottom: 8px;
 }
-
 .store-hero h1 {
   max-width: 800px;
   margin: 20px auto;
@@ -4220,4 +4222,23 @@ body.modal-open {
 .store-hero .btn-primary:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 28px rgba(16, 185, 129, 0.25);
+}
+/* =================================
+   DIGITAL STORE FINAL POLISH
+================================= */
+
+/* Clear keyboard focus for category links */
+.store-category-card:focus-visible {
+  outline: 3px solid #167a55;
+  outline-offset: 4px;
+}
+
+/* Improve category navigation landing position */
+.store-products .section-heading {
+  scroll-margin-top: 100px;
+}
+
+/* Consistent product image height */
+.store-product-image {
+  min-height: 170px;
 }
