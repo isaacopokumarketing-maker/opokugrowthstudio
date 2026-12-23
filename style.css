@@ -1537,8 +1537,8 @@ button:focus-visible {
   }
 
   .hero-section {
-    padding: 110px 0 120px;
-  }
+  padding: 85px 0 90px;
+}
 
   .hero-grid {
     grid-template-columns: 1.1fr 0.9fr;
