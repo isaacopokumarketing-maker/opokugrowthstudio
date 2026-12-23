@@ -4029,6 +4029,8 @@ body.modal-open {
 }
 
 .store-product-card {
+  display: flex;
+  flex-direction: column;
   background: #ffffff;
   border: 1px solid #e5e9ef;
   border-radius: 16px;
@@ -4059,9 +4061,7 @@ body.modal-open {
   letter-spacing: 1.5px;
   text-align: center;
 }
-.store-product-image {
-  min-height: 150px;
-}
+
 
 .store-product-icon {
   width: 80px;
@@ -4088,6 +4088,9 @@ body.modal-open {
   margin-top: 5px;
 }
 .store-product-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: 25px;
 }
 
@@ -4120,6 +4123,7 @@ body.modal-open {
 
 .store-product-price {
   display: block;
+   margin-top: auto;
   color: #167a55;
   font-family: 'Montserrat', sans-serif;
   font-size: 23px;
