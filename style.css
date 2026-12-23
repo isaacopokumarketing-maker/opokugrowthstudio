@@ -658,18 +658,18 @@ p {
 }
 
 .clinic-services {
-  margin-top: 20px;
+  margin-top: 12px;
 }
 
 .clinic-services h4 {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   color: #173D32;
   font-size: 0.8rem;
 }
 
 .clinic-service-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px;
 }
 
@@ -678,9 +678,10 @@ p {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  min-height: 82px;
-  padding: 12px 4px;
+  gap: 6px;
+  min-height: 65px;
+  padding: 8px 4px;
+  box-sizing: border-box;
   border: 1px solid #E0EEE7;
   border-radius: 12px;
   background: linear-gradient(145deg, #FFFFFF, #F5FBF7);
