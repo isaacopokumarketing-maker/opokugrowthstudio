@@ -4238,9 +4238,20 @@ body.modal-open {
   scroll-margin-top: 100px;
 }
 
-/* Consistent product image height */
+/* SOCIAL MEDIA STARTER PACK COVER */
 .store-product-image {
-  min-height: 170px;
+  min-height: 0;
+  height: 260px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.store-product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 /* GOLD HIGHLIGHT FOR SELECTED STORE CATEGORY */
