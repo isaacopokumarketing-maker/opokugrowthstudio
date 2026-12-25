@@ -2781,8 +2781,8 @@ button:focus-visible {
 }
 
 .resources-catalogue {
-  padding-top: 85px;
-  padding-bottom: 90px;
+  padding-top: 55px;
+  padding-bottom: 45px;
 }
 
 .resource-category-grid {
@@ -2849,7 +2849,7 @@ button:focus-visible {
 /* FEATURED RESOURCES */
 
 .featured-resources {
-  margin-top: 100px;
+  margin-top: 50px;
 }
 
 .resources-coming-soon {
