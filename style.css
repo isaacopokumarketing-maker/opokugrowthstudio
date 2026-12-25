@@ -6,20 +6,21 @@
 ========================================= */
 
 
+
 /* 1. ROOT VARIABLES */
 
 :root {
-  --bg-primary: #101827;
-  --bg-surface: #1A2436;
-  --bg-surface-light: #202D42;
+  --bg-primary: #0B1120;
+  --bg-surface: #0B1120;
+  --bg-surface-light: #0B1120;
 
   --accent-green: #10B981;
-  --accent-green-dark: #059669;
-  --accent-gold: #F59E0B;
+  --accent-green-dark: #10B981;
+  --accent-gold: #EAB308;
 
-  --text-white: #FFFFFF;
-  --text-gray: #C5CCD6;
-  --text-muted: #B8C0CC;
+  --text-white: #F8FAFC;
+  --text-gray: #F8FAFC;
+  --text-muted: #F8FAFC;
 
   --border-color: rgba(255, 255, 255, 0.08);
 
