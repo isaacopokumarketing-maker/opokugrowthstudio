@@ -4242,6 +4242,7 @@ body.modal-open {
 .store-product-image {
   min-height: 0;
   height: 260px;
+   background: #101827;
   padding: 0;
   overflow: hidden;
 }
