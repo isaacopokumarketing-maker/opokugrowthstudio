@@ -1,4 +1,6 @@
-// Update the copyright year automatically
+
+
+// Automatically update the copyright year
 const yearElement = document.getElementById("current-year");
 
 if (yearElement) {
@@ -6,11 +8,12 @@ if (yearElement) {
 }
 
 
-// Prevent patients from selecting a past appointment date
+// Prevent selection of past appointment dates
 const dateInput = document.getElementById("appointment-date");
 
 if (dateInput) {
     const today = new Date();
+
     const localDate = new Date(
         today.getTime() - today.getTimezoneOffset() * 60000
     );
@@ -19,27 +22,42 @@ if (dateInput) {
 }
 
 
-// Handle appointment form submission
+// Handle appointment request form
 const appointmentForm = document.getElementById("appointment-form");
 
 if (appointmentForm) {
     appointmentForm.addEventListener("submit", function (event) {
         event.preventDefault();
 
-        // Validate the form
+        // Validate all required fields
         if (!appointmentForm.checkValidity()) {
             appointmentForm.reportValidity();
             return;
         }
 
-        // Get appointment details
-        const patientName = document.getElementById("patient-name").value.trim();
-        const patientPhone = document.getElementById("patient-phone").value.trim();
-        const patientService = document.getElementById("patient-service").value;
-        const appointmentDate = document.getElementById("appointment-date").value;
-        const patientMessage = document.getElementById("patient-message").value.trim();
+        // Collect appointment details
+        const patientName = document
+            .getElementById("patient-name")
+            .value.trim();
 
-        // Prepare WhatsApp message
+        const patientPhone = document
+            .getElementById("patient-phone")
+            .value.trim();
+
+        const patientService = document
+            .getElementById("patient-service")
+            .value;
+
+        const appointmentDate = document
+            .getElementById("appointment-date")
+            .value;
+
+        const patientMessage = document
+            .getElementById("patient-message")
+            .value.trim();
+
+
+        // Prepare the WhatsApp message
         const message = `
 Hello GraceCare Clinic,
 
@@ -56,26 +74,34 @@ ${patientMessage || "None"}
 Thank you.
         `.trim();
 
-        // Create WhatsApp link
+
+        // Build the WhatsApp URL
         const whatsappURL =
             "https://wa.me/233595302576?text=" +
             encodeURIComponent(message);
 
-        // Display confirmation message
+
+        // Display request confirmation
         const formMessage = document.getElementById("form-message");
 
         if (formMessage) {
             formMessage.textContent =
-                "Your appointment details are ready. WhatsApp will open so you can send your request.";
+                "Your appointment request has been prepared. WhatsApp will open so you can review and send your message.";
+
             formMessage.classList.add("visible");
         }
 
-        // Open WhatsApp
-        const whatsappWindow = window.open(whatsappURL, "_blank");
 
-        if (whatsappWindow) {
-            whatsappWindow.opener = null;
-        } else {
+        // Open WhatsApp in a new tab
+        const whatsappWindow = window.open(
+            whatsappURL,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+
+        // Fallback if the browser blocks the new tab
+        if (!whatsappWindow) {
             window.location.href = whatsappURL;
         }
     });
