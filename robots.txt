@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://opokugrowth.com/sitemap.xml
