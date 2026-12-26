@@ -1,17 +1,21 @@
 
 
+/* ========================================
+   HAVENSTONE PROPERTIES
+   PREMIUM BLACK & WHITE DESIGN
+======================================== */
+
 :root {
-  --charcoal: #171918;
-  --charcoal-soft: #222624;
-  --charcoal-light: #303532;
-  --bronze: #B58A56;
-  --bronze-light: #D8BD98;
-  --ivory: #F7F4EE;
+  --black: #080808;
+  --black-soft: #171717;
+  --charcoal: #202020;
   --white: #FFFFFF;
-  --text: #30332F;
-  --muted: #777A73;
-  --border: #E8E2D8;
-  --shadow: 0 18px 50px rgba(23, 25, 24, 0.10);
+  --off-white: #F7F7F7;
+  --grey: #777777;
+  --light-grey: #E8E8E8;
+  --border: #E5E5E5;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.08);
+
   --heading-font: "Playfair Display", Georgia, serif;
   --body-font: "DM Sans", Arial, sans-serif;
 }
@@ -29,7 +33,7 @@ html {
 
 body {
   font-family: var(--body-font);
-  color: var(--text);
+  color: var(--charcoal);
   background: var(--white);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
@@ -61,12 +65,14 @@ img {
   margin: 0 auto;
 }
 
-/* HEADER */
+/* ========================================
+   HEADER
+======================================== */
 
 header {
   position: relative;
   z-index: 20;
-  background: var(--charcoal);
+  background: var(--black);
   color: var(--white);
 }
 
@@ -97,7 +103,7 @@ header {
 
 .brand-text small {
   margin-top: 5px;
-  color: var(--bronze-light);
+  color: #AAAAAA;
   font-family: var(--body-font);
   font-size: 9px;
   font-weight: 600;
@@ -112,7 +118,7 @@ nav {
 }
 
 nav a {
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.76);
   font-size: 13px;
   font-weight: 500;
   transition: color 0.25s ease;
@@ -120,35 +126,37 @@ nav a {
 
 nav a:hover,
 nav a:focus-visible {
-  color: var(--bronze-light);
+  color: var(--white);
 }
 
 nav a:last-child {
   padding: 12px 19px;
-  border: 1px solid var(--bronze);
-  color: var(--bronze-light);
+  border: 1px solid var(--white);
+  color: var(--white);
   transition: background 0.25s ease, color 0.25s ease;
 }
 
 nav a:last-child:hover {
-  background: var(--bronze);
-  color: var(--charcoal);
+  background: var(--white);
+  color: var(--black);
 }
 
-/* HERO */
+/* ========================================
+   HERO
+======================================== */
 
 .hero {
   position: relative;
-  min-height: 640px;
+  min-height: 660px;
   display: flex;
   align-items: center;
   overflow: hidden;
   background:
     linear-gradient(
       90deg,
-      rgba(15, 18, 17, 0.88) 0%,
-      rgba(15, 18, 17, 0.68) 48%,
-      rgba(15, 18, 17, 0.25) 100%
+      rgba(0, 0, 0, 0.88) 0%,
+      rgba(0, 0, 0, 0.68) 48%,
+      rgba(0, 0, 0, 0.22) 100%
     ),
     url("real-estate-hero.jpg") center / cover no-repeat;
   color: var(--white);
@@ -157,34 +165,34 @@ nav a:last-child:hover {
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 720px;
-  padding: 100px 0;
+  max-width: 760px;
+  padding: 110px 0;
 }
 
 .eyebrow {
   display: inline-block;
   margin-bottom: 22px;
-  color: var(--bronze-light);
-  font-size: 11px;
+  color: #D0D0D0;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 3px;
   text-transform: uppercase;
 }
 
 .hero h1 {
-  max-width: 700px;
+  max-width: 740px;
   margin-bottom: 24px;
   font-family: var(--heading-font);
-  font-size: clamp(42px, 6vw, 72px);
+  font-size: clamp(44px, 6.5vw, 76px);
   font-weight: 500;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -1.5px;
 }
 
 .hero p {
   max-width: 560px;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 16px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 15px;
   line-height: 1.9;
 }
 
@@ -193,20 +201,22 @@ nav a:last-child:hover {
   align-items: center;
   gap: 12px;
   margin-top: 32px;
-  color: var(--bronze-light);
-  font-size: 11px;
+  color: #D0D0D0;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 1.8px;
+  letter-spacing: 2px;
   text-transform: uppercase;
 }
 
 .hero-note-line {
   width: 42px;
   height: 1px;
-  background: var(--bronze);
+  background: #FFFFFF;
 }
 
-/* BUTTONS */
+/* ========================================
+   BUTTONS
+======================================== */
 
 .btn {
   display: inline-flex;
@@ -214,33 +224,36 @@ nav a:last-child:hover {
   justify-content: center;
   min-height: 50px;
   padding: 13px 25px;
-  border: 1px solid var(--bronze);
-  background: var(--bronze);
-  color: var(--charcoal);
-  font-size: 12px;
+  border: 1px solid var(--black);
+  background: var(--black);
+  color: var(--white);
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.8px;
+  letter-spacing: 1px;
   text-align: center;
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  transition: background 0.25s ease, color 0.25s ease;
   cursor: pointer;
 }
 
 .btn:hover {
-  border-color: var(--bronze-light);
-  background: var(--bronze-light);
+  background: var(--white);
+  color: var(--black);
 }
 
 .btn-outline {
+  border-color: var(--white);
   background: transparent;
   color: var(--white);
 }
 
 .btn-outline:hover {
-  background: var(--bronze);
-  color: var(--charcoal);
+  background: var(--white);
+  color: var(--black);
 }
 
-/* SECTION HEADINGS */
+/* ========================================
+   SECTION HEADINGS
+======================================== */
 
 section {
   padding: 90px 0;
@@ -254,33 +267,36 @@ section {
 
 .section-heading .eyebrow {
   margin-bottom: 13px;
+  color: var(--grey);
 }
 
 .section-heading h2 {
   margin-bottom: 16px;
-  color: var(--charcoal);
+  color: var(--black);
   font-family: var(--heading-font);
-  font-size: clamp(32px, 4vw, 46px);
+  font-size: clamp(34px, 4vw, 48px);
   font-weight: 500;
   line-height: 1.2;
 }
 
 .section-heading p {
-  color: var(--muted);
+  color: var(--grey);
   font-size: 14px;
   line-height: 1.9;
 }
 
-/* PROPERTY SEARCH */
+/* ========================================
+   PROPERTY SEARCH
+======================================== */
 
 .property-search-section {
   padding: 55px 0;
-  background: var(--ivory);
+  background: var(--off-white);
 }
 
 .property-search {
   display: grid;
-  grid-template-columns: repeat(4, 1fr) auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
   align-items: end;
   gap: 16px;
   padding: 28px;
@@ -296,10 +312,10 @@ section {
 }
 
 .property-search label {
-  color: var(--charcoal);
-  font-size: 11px;
+  color: var(--black);
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.8px;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
 
@@ -312,33 +328,62 @@ section {
   border-radius: 0;
   outline: none;
   background: var(--white);
-  color: var(--text);
+  color: var(--charcoal);
   font-size: 13px;
 }
 
 .property-search input:focus,
 .property-search select:focus {
-  border-color: var(--bronze);
-  box-shadow: 0 0 0 3px rgba(181, 138, 86, 0.12);
+  border-color: var(--black);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
 }
 
 .property-search button {
   min-height: 48px;
   padding: 0 22px;
-  border: 1px solid var(--bronze);
-  background: var(--bronze);
-  color: var(--charcoal);
-  font-size: 12px;
+  border: 1px solid var(--black);
+  background: var(--black);
+  color: var(--white);
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: 1px;
   cursor: pointer;
-  transition: background 0.25s ease;
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 .property-search button:hover {
-  background: var(--bronze-light);
+  background: var(--white);
+  color: var(--black);
 }
 
-/* PROPERTY LISTINGS */
+/* ========================================
+   SVG ICONS
+======================================== */
+
+.property-details svg,
+.property-meta svg,
+.search-field svg,
+.property-search button svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.property-details span,
+.property-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* ========================================
+   PROPERTY LISTINGS
+======================================== */
 
 .properties-section {
   background: var(--white);
@@ -358,33 +403,34 @@ section {
 }
 
 .property-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-5px);
   box-shadow: var(--shadow);
+}
+
+.property-card-image {
+  position: relative;
+  overflow: hidden;
+  background: var(--off-white);
 }
 
 .property-card img {
   width: 100%;
-  height: 245px;
+  height: 250px;
   object-fit: cover;
-  background: var(--ivory);
   transition: transform 0.5s ease;
 }
 
 .property-card:hover img {
-  transform: scale(1.035);
-}
-
-.property-card-image {
-  overflow: hidden;
+  transform: scale(1.04);
 }
 
 .property-card-content {
-  padding: 24px;
+  padding: 25px;
 }
 
 .property-card h3 {
   margin-bottom: 10px;
-  color: var(--charcoal);
+  color: var(--black);
   font-family: var(--heading-font);
   font-size: 23px;
   font-weight: 500;
@@ -392,15 +438,15 @@ section {
 }
 
 .property-card p {
-  color: var(--muted);
+  color: var(--grey);
   font-size: 13px;
   line-height: 1.8;
 }
 
 .property-price {
   display: block;
-  margin: 15px 0;
-  color: var(--bronze);
+  margin: 16px 0;
+  color: var(--black);
   font-size: 19px;
   font-weight: 700;
 }
@@ -409,10 +455,10 @@ section {
   display: flex;
   flex-wrap: wrap;
   gap: 15px;
-  padding: 15px 0;
+  padding: 16px 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  color: var(--muted);
+  color: var(--grey);
   font-size: 11px;
 }
 
@@ -428,7 +474,7 @@ section {
 .no-results {
   display: none;
   padding: 35px 20px;
-  color: var(--muted);
+  color: var(--grey);
   text-align: center;
 }
 
@@ -436,10 +482,12 @@ section {
   display: block;
 }
 
-/* ABOUT SECTION */
+/* ========================================
+   ABOUT SECTION
+======================================== */
 
 .about-section {
-  background: var(--ivory);
+  background: var(--off-white);
 }
 
 .about-grid {
@@ -447,6 +495,10 @@ section {
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 65px;
+}
+
+.about-image {
+  overflow: hidden;
 }
 
 .about-image img {
@@ -457,20 +509,21 @@ section {
 
 .about-content .eyebrow {
   margin-bottom: 15px;
+  color: var(--grey);
 }
 
 .about-content h2 {
   margin-bottom: 22px;
-  color: var(--charcoal);
+  color: var(--black);
   font-family: var(--heading-font);
-  font-size: clamp(32px, 4vw, 45px);
+  font-size: clamp(34px, 4vw, 46px);
   font-weight: 500;
   line-height: 1.2;
 }
 
 .about-content p {
   margin-bottom: 17px;
-  color: var(--muted);
+  color: var(--grey);
   font-size: 14px;
   line-height: 1.9;
 }
@@ -479,20 +532,22 @@ section {
   margin-top: 12px;
 }
 
-/* CALL TO ACTION */
+/* ========================================
+   CALL TO ACTION
+======================================== */
 
 .cta-section {
-  padding: 85px 0;
-  background: var(--charcoal);
+  padding: 90px 0;
+  background: var(--black);
   color: var(--white);
   text-align: center;
 }
 
 .cta-section h2 {
-  max-width: 700px;
+  max-width: 720px;
   margin: 0 auto 18px;
   font-family: var(--heading-font);
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(34px, 4vw, 50px);
   font-weight: 500;
   line-height: 1.2;
 }
@@ -505,11 +560,24 @@ section {
   line-height: 1.9;
 }
 
-/* FOOTER */
+.cta-section .btn {
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--black);
+}
+
+.cta-section .btn:hover {
+  background: transparent;
+  color: var(--white);
+}
+
+/* ========================================
+   FOOTER
+======================================== */
 
 footer {
   padding: 55px 0 25px;
-  background: #111312;
+  background: #050505;
   color: var(--white);
 }
 
@@ -527,7 +595,7 @@ footer {
 .footer-brand h3,
 .footer-column h3 {
   margin-bottom: 17px;
-  color: var(--bronze-light);
+  color: var(--white);
   font-family: var(--heading-font);
   font-size: 20px;
   font-weight: 500;
@@ -535,7 +603,7 @@ footer {
 
 .footer-brand p,
 .footer-column p {
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.6);
   font-size: 13px;
   line-height: 1.9;
 }
@@ -550,18 +618,20 @@ footer {
 }
 
 .footer-column a:hover {
-  color: var(--bronze-light);
+  color: var(--white);
 }
 
 .footer-bottom {
   padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.5);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.48);
   font-size: 11px;
   text-align: center;
 }
 
-/* RESPONSIVE TABLET */
+/* ========================================
+   TABLET
+======================================== */
 
 @media (max-width: 950px) {
   .property-search {
@@ -581,7 +651,9 @@ footer {
   }
 }
 
-/* RESPONSIVE MOBILE */
+/* ========================================
+   MOBILE
+======================================== */
 
 @media (max-width: 700px) {
   .container {
@@ -680,7 +752,7 @@ footer {
   }
 
   .eyebrow {
-    font-size: 10px;
+    font-size: 9px;
     letter-spacing: 2px;
   }
 
@@ -698,10 +770,12 @@ footer {
   }
 }
 
-/* ACCESSIBILITY */
+/* ========================================
+   ACCESSIBILITY
+======================================== */
 
 :focus-visible {
-  outline: 2px solid var(--bronze);
+  outline: 2px solid var(--black);
   outline-offset: 4px;
 }
 
