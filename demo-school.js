@@ -48,13 +48,11 @@ Additional Information: ${admissionMessage || "None"}
       formMessage.classList.add("visible");
     }
 
-    const whatsappWindow = window.open(
-      whatsappURL,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    const whatsappWindow = window.open(whatsappURL, "_blank");
 
-    if (!whatsappWindow) {
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
+    } else {
       window.location.href = whatsappURL;
     }
   });
