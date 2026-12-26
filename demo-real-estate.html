@@ -8,12 +8,12 @@
 
     <meta name="description" content="Discover sample luxury homes, modern apartments and commercial properties with Havenstone Properties. Explore property opportunities in Accra and Kumasi, Ghana.">
 
-    <meta name="theme-color" content="#171918">
+    <meta name="theme-color" content="#080808">
 
     <link rel="canonical" href="https://opokugrowth.com/demo-real-estate.html">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Havenstone Properties | Find a Place to Call Home">
+    <meta property="og:title" content="Havenstone Properties | Premium Homes & Real Estate">
     <meta property="og:description" content="Explore elegant homes, modern apartments and property opportunities with Havenstone Properties.">
     <meta property="og:url" content="https://opokugrowth.com/demo-real-estate.html">
     <meta property="og:site_name" content="Havenstone Properties">
@@ -45,8 +45,11 @@
         <div class="container header-content">
 
             <a href="#home" class="brand" aria-label="Havenstone Properties home">
-                <span class="brand-mark">H</span>
-                <span class="brand-text">HAVENSTONE<br>PROPERTIES</span>
+                <span class="brand-mark" aria-hidden="true">H</span>
+                <span class="brand-text">
+                    HAVENSTONE
+                    <small>PROPERTIES</small>
+                </span>
             </a>
 
             <nav class="nav-links" aria-label="Main navigation">
@@ -56,7 +59,7 @@
                 <a href="#services">Services</a>
             </nav>
 
-            <a href="#contact" class="btn btn-gold header-contact">
+            <a href="#contact" class="btn btn-dark header-contact">
                 Contact Us
             </a>
 
@@ -65,14 +68,19 @@
 
     <main>
 
+        <!-- HERO -->
+
         <section class="hero" id="home">
             <div class="container">
+
                 <div class="hero-content">
 
-                    <span class="hero-tag">A MORE REFINED WAY TO FIND HOME</span>
+                    <span class="hero-tag">
+                        A MORE REFINED WAY TO FIND HOME
+                    </span>
 
                     <h1>
-                        Find a Place<br>
+                        Find a Place
                         <span>To Call Home.</span>
                     </h1>
 
@@ -83,8 +91,11 @@
                     </p>
 
                     <div class="hero-actions">
-                        <a href="#properties" class="btn btn-gold">
+                        <a href="#properties" class="btn btn-light">
                             Explore Properties
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6"/>
+                            </svg>
                         </a>
 
                         <a href="#contact" class="btn btn-outline">
@@ -98,21 +109,40 @@
                     </div>
 
                 </div>
+
+                <div class="hero-bottom-label">
+                    <span>HAVENSTONE PROPERTIES</span>
+                    <span>GHANA / REAL ESTATE</span>
+                </div>
+
             </div>
         </section>
 
+        <!-- PROPERTY SEARCH -->
+
         <section class="search-section" aria-label="Find a property">
             <div class="container">
+
+                <div class="search-heading">
+                    <span class="section-tag">FIND YOUR PROPERTY</span>
+                    <h2>What Are You Looking For?</h2>
+                </div>
 
                 <form class="search-box" id="property-search">
 
                     <div class="search-field">
                         <label for="location">Preferred Location</label>
-                        <input
-                            type="search"
-                            id="location"
-                            placeholder="e.g. East Legon"
-                        >
+                        <div class="input-wrap">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                <circle cx="12" cy="10" r="2.5"/>
+                            </svg>
+                            <input
+                                type="search"
+                                id="location"
+                                placeholder="e.g. East Legon"
+                            >
+                        </div>
                     </div>
 
                     <div class="search-field">
@@ -146,14 +176,20 @@
                         </select>
                     </div>
 
-                    <button type="submit" class="btn btn-dark">
-                        Search Properties
+                    <button type="submit" class="btn btn-dark search-button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="m16 16 5 5"/>
+                        </svg>
+                        Search
                     </button>
 
                 </form>
 
             </div>
         </section>
+
+        <!-- PROPERTY LISTINGS -->
 
         <section class="section properties-section" id="properties">
             <div class="container">
@@ -168,6 +204,8 @@
                 </div>
 
                 <div class="property-grid" id="property-grid">
+
+                    <!-- PROPERTY 1 -->
 
                     <article class="property-card"
                         data-location="east legon accra"
@@ -185,22 +223,49 @@
                         <div class="property-content">
                             <p class="property-price">GHS 1,850,000</p>
                             <h3>Luxury Family Residence</h3>
-                            <p class="property-location">East Legon, Accra</p>
+
+                            <p class="property-location">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                    <circle cx="12" cy="10" r="2.5"/>
+                                </svg>
+                                East Legon, Accra
+                            </p>
 
                             <div class="property-features">
-                                <span>4 Bedrooms</span>
-                                <span>4 Bathrooms</span>
-                                <span>2 Parking Spaces</span>
+                                <span>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M3 11V5h18v6M3 19v-8h18v8M3 15h18"/>
+                                    </svg>
+                                    4 Bedrooms
+                                </span>
+                                <span>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M7 4h10v8H7zM5 12v7M19 12v7M5 16h14"/>
+                                    </svg>
+                                    4 Bathrooms
+                                </span>
+                                <span>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M5 17V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10M3 17h18M7 17v2M17 17v2"/>
+                                    </svg>
+                                    2 Parking Spaces
+                                </span>
                             </div>
 
                             <a href="https://wa.me/233595302576?text=Hello%2C%20I%20am%20interested%20in%20the%20sample%20Luxury%20Family%20Residence%20in%20East%20Legon."
                                class="property-link"
                                target="_blank"
                                rel="noopener noreferrer">
-                                Enquire About Property →
+                                Enquire About Property
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                                </svg>
                             </a>
                         </div>
                     </article>
+
+                    <!-- PROPERTY 2 -->
 
                     <article class="property-card"
                         data-location="airport residential accra"
@@ -218,11 +283,28 @@
                         <div class="property-content">
                             <p class="property-price">GHS 8,500 / month</p>
                             <h3>Modern Executive Apartment</h3>
-                            <p class="property-location">Airport Residential, Accra</p>
+
+                            <p class="property-location">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                    <circle cx="12" cy="10" r="2.5"/>
+                                </svg>
+                                Airport Residential, Accra
+                            </p>
 
                             <div class="property-features">
-                                <span>2 Bedrooms</span>
-                                <span>2 Bathrooms</span>
+                                <span>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M3 11V5h18v6M3 19v-8h18v8M3 15h18"/>
+                                    </svg>
+                                    2 Bedrooms
+                                </span>
+                                <span>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M7 4h10v8H7zM5 12v7M19 12v7M5 16h14"/>
+                                    </svg>
+                                    2 Bathrooms
+                                </span>
                                 <span>Swimming Pool</span>
                             </div>
 
@@ -230,10 +312,15 @@
                                class="property-link"
                                target="_blank"
                                rel="noopener noreferrer">
-                                Enquire About Property →
+                                Enquire About Property
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                                </svg>
                             </a>
                         </div>
                     </article>
+
+                    <!-- PROPERTY 3 -->
 
                     <article class="property-card"
                         data-location="adenta accra"
@@ -251,7 +338,14 @@
                         <div class="property-content">
                             <p class="property-price">GHS 950,000</p>
                             <h3>Contemporary Family Villa</h3>
-                            <p class="property-location">Adenta, Accra</p>
+
+                            <p class="property-location">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                    <circle cx="12" cy="10" r="2.5"/>
+                                </svg>
+                                Adenta, Accra
+                            </p>
 
                             <div class="property-features">
                                 <span>3 Bedrooms</span>
@@ -263,10 +357,15 @@
                                class="property-link"
                                target="_blank"
                                rel="noopener noreferrer">
-                                Enquire About Property →
+                                Enquire About Property
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                                </svg>
                             </a>
                         </div>
                     </article>
+
+                    <!-- PROPERTY 4 -->
 
                     <article class="property-card"
                         data-location="kumasi ahodwo"
@@ -284,7 +383,14 @@
                         <div class="property-content">
                             <p class="property-price">GHS 3,500 / month</p>
                             <h3>Stylish City Apartment</h3>
-                            <p class="property-location">Ahodwo, Kumasi</p>
+
+                            <p class="property-location">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                    <circle cx="12" cy="10" r="2.5"/>
+                                </svg>
+                                Ahodwo, Kumasi
+                            </p>
 
                             <div class="property-features">
                                 <span>2 Bedrooms</span>
@@ -296,10 +402,15 @@
                                class="property-link"
                                target="_blank"
                                rel="noopener noreferrer">
-                                Enquire About Property →
+                                Enquire About Property
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                                </svg>
                             </a>
                         </div>
                     </article>
+
+                    <!-- PROPERTY 5 -->
 
                     <article class="property-card"
                         data-location="spintex accra"
@@ -317,7 +428,14 @@
                         <div class="property-content">
                             <p class="property-price">GHS 12,000 / month</p>
                             <h3>Premium Office Space</h3>
-                            <p class="property-location">Spintex, Accra</p>
+
+                            <p class="property-location">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                    <circle cx="12" cy="10" r="2.5"/>
+                                </svg>
+                                Spintex, Accra
+                            </p>
 
                             <div class="property-features">
                                 <span>Office Space</span>
@@ -329,10 +447,15 @@
                                class="property-link"
                                target="_blank"
                                rel="noopener noreferrer">
-                                Enquire About Property →
+                                Enquire About Property
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                                </svg>
                             </a>
                         </div>
                     </article>
+
+                    <!-- PROPERTY 6 -->
 
                     <article class="property-card"
                         data-location="kumasi ahodwo"
@@ -350,7 +473,14 @@
                         <div class="property-content">
                             <p class="property-price">GHS 1,250,000</p>
                             <h3>Elegant Modern Home</h3>
-                            <p class="property-location">Ahodwo, Kumasi</p>
+
+                            <p class="property-location">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                    <circle cx="12" cy="10" r="2.5"/>
+                                </svg>
+                                Ahodwo, Kumasi
+                            </p>
 
                             <div class="property-features">
                                 <span>4 Bedrooms</span>
@@ -362,7 +492,10 @@
                                class="property-link"
                                target="_blank"
                                rel="noopener noreferrer">
-                                Enquire About Property →
+                                Enquire About Property
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                                </svg>
                             </a>
                         </div>
                     </article>
@@ -381,7 +514,9 @@
             </div>
         </section>
 
-        <section class="section" id="about">
+        <!-- ABOUT -->
+
+        <section class="section about-section" id="about">
             <div class="container about-grid">
 
                 <div class="about-image">
@@ -391,6 +526,7 @@
                 </div>
 
                 <div class="about-content">
+
                     <span class="section-tag">THE HAVENSTONE APPROACH</span>
 
                     <h2>More Than a Property. A Place for Your Future.</h2>
@@ -410,11 +546,17 @@
 
                     <a href="#contact" class="btn btn-dark">
                         Talk to Our Team
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6"/>
+                        </svg>
                     </a>
+
                 </div>
 
             </div>
         </section>
+
+        <!-- SERVICES -->
 
         <section class="section services-section" id="services">
             <div class="container">
@@ -431,36 +573,64 @@
                 <div class="services-grid">
 
                     <article class="service-card">
-                        <div class="service-icon" aria-hidden="true">⌂</div>
+
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="m3 11 9-8 9 8"/>
+                                <path d="M5 10v10h14V10M9 20v-6h6v6"/>
+                            </svg>
+                        </div>
+
                         <h3>Property Sales</h3>
                         <p>
                             Explore residential and commercial properties
                             that align with your preferences and budget.
                         </p>
+
                     </article>
 
                     <article class="service-card">
-                        <div class="service-icon" aria-hidden="true">⌑</div>
+
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 20V8l8-5 8 5v12"/>
+                                <path d="M8 20v-6h8v6M3 20h18"/>
+                            </svg>
+                        </div>
+
                         <h3>Property Rentals</h3>
                         <p>
                             Discover apartments, houses and commercial
                             spaces suited to your rental requirements.
                         </p>
+
                     </article>
 
                     <article class="service-card">
-                        <div class="service-icon" aria-hidden="true">◇</div>
+
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 11 12 3l9 8"/>
+                                <path d="M5 10v10h14V10"/>
+                                <path d="M9 20v-6h6v6"/>
+                                <path d="m16 7 2-2"/>
+                            </svg>
+                        </div>
+
                         <h3>Viewing Assistance</h3>
                         <p>
                             Request property information and discuss
                             viewing arrangements with our team.
                         </p>
+
                     </article>
 
                 </div>
 
             </div>
         </section>
+
+        <!-- CONTACT -->
 
         <section class="section contact-section" id="contact">
             <div class="container">
@@ -478,10 +648,13 @@
                     </p>
 
                     <a href="https://wa.me/233595302576?text=Hello%20Havenstone%20Properties%2C%20I%20would%20like%20to%20make%20a%20property%20enquiry."
-                       class="btn btn-gold"
+                       class="btn btn-light"
                        target="_blank"
                        rel="noopener noreferrer">
                         Make an Enquiry on WhatsApp
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6"/>
+                        </svg>
                     </a>
 
                 </div>
@@ -490,6 +663,8 @@
         </section>
 
     </main>
+
+    <!-- FOOTER -->
 
     <footer class="site-footer">
         <div class="container">
