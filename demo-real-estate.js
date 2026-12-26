@@ -12,11 +12,8 @@ if (currentYear) {
 // PROPERTY SEARCH AND FILTERING
 
 const searchForm = document.getElementById("property-search");
-
 const propertyCards = document.querySelectorAll(".property-card");
-
 const noResults = document.getElementById("no-results");
-
 
 if (searchForm) {
 
@@ -24,28 +21,28 @@ if (searchForm) {
 
         event.preventDefault();
 
-        const location = document.getElementById("location")
-            .value.trim().toLowerCase();
+        const locationField = document.getElementById("location");
+        const typeField = document.getElementById("property-type");
+        const purposeField = document.getElementById("purpose");
+        const maxPriceField = document.getElementById("max-price");
 
-        const type = document.getElementById("property-type").value;
+        if (!locationField || !typeField || !purposeField || !maxPriceField) {
+            return;
+        }
 
-        const purpose = document.getElementById("purpose").value;
-
-        const maxPrice = document.getElementById("max-price").value;
+        const location = locationField.value.trim().toLowerCase();
+        const type = typeField.value;
+        const purpose = purposeField.value;
+        const maxPrice = maxPriceField.value;
 
         let visibleCount = 0;
 
-
         propertyCards.forEach(function(card) {
 
-            const propertyLocation = card.dataset.location;
-
-            const propertyType = card.dataset.type;
-
-            const propertyPurpose = card.dataset.purpose;
-
+            const propertyLocation = (card.dataset.location || "").toLowerCase();
+            const propertyType = card.dataset.type || "";
+            const propertyPurpose = card.dataset.purpose || "";
             const propertyPrice = Number(card.dataset.price);
-
 
             const matchesLocation =
                 !location || propertyLocation.includes(location);
@@ -57,8 +54,10 @@ if (searchForm) {
                 !purpose || propertyPurpose === purpose;
 
             const matchesPrice =
-                !maxPrice || propertyPrice <= Number(maxPrice);
-
+                !maxPrice || (
+                    Number.isFinite(propertyPrice) &&
+                    propertyPrice <= Number(maxPrice)
+                );
 
             const matches =
                 matchesLocation &&
@@ -66,9 +65,7 @@ if (searchForm) {
                 matchesPurpose &&
                 matchesPrice;
 
-
             card.classList.toggle("property-hidden", !matches);
-
 
             if (matches) {
                 visibleCount++;
@@ -76,9 +73,11 @@ if (searchForm) {
 
         });
 
-
         if (noResults) {
-            noResults.classList.toggle("no-results-visible", visibleCount === 0);
+            noResults.classList.toggle(
+                "no-results-visible",
+                visibleCount === 0
+            );
         }
 
     });
