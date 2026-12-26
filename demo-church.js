@@ -1,4 +1,5 @@
 
+
 document.addEventListener("DOMContentLoaded", function () {
   const menuToggle = document.getElementById("menu-toggle");
   const mainNav = document.getElementById("main-nav");
@@ -30,12 +31,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Current year
+  // Current copyright year
   if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
   }
 
-  // Open WhatsApp with a prepared message
+  // WhatsApp message function
   function sendWhatsAppMessage(message) {
     const url =
       "https://wa.me/" +
@@ -47,6 +48,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (whatsappWindow) {
       whatsappWindow.opener = null;
+    } else {
+      window.location.href = url;
     }
   }
 
@@ -58,7 +61,7 @@ document.addEventListener("DOMContentLoaded", function () {
       event.preventDefault();
 
       alert(
-        "This is a website demonstration. A real church livestream link can be connected here."
+        "This is a website demonstration. The church's official livestream link can be connected here."
       );
     });
   }
@@ -70,10 +73,17 @@ document.addEventListener("DOMContentLoaded", function () {
     prayerForm.addEventListener("submit", function (event) {
       event.preventDefault();
 
-      const name = prayerForm.querySelector('[name="name"]')?.value.trim();
-      const message = prayerForm.querySelector('[name="message"]')?.value.trim();
+      if (!prayerForm.checkValidity()) {
+        prayerForm.reportValidity();
+        return;
+      }
 
-      if (!name || !message) {
+      const name = document.getElementById("prayer-name").value.trim();
+      const prayerMessage = document
+        .getElementById("prayer-message")
+        .value.trim();
+
+      if (!name || !prayerMessage) {
         alert("Please enter your name and prayer request.");
         return;
       }
@@ -81,10 +91,9 @@ document.addEventListener("DOMContentLoaded", function () {
       const whatsappMessage =
         "Hello, I would like to submit a prayer request.\n\n" +
         "Name: " + name + "\n" +
-        "Prayer Request: " + message;
+        "Prayer Request: " + prayerMessage;
 
       sendWhatsAppMessage(whatsappMessage);
-
       prayerForm.reset();
     });
   }
@@ -96,9 +105,14 @@ document.addEventListener("DOMContentLoaded", function () {
     givingForm.addEventListener("submit", function (event) {
       event.preventDefault();
 
-      const name = givingForm.querySelector('[name="name"]')?.value.trim();
-      const purpose = givingForm.querySelector('[name="purpose"]')?.value.trim();
-      const amount = givingForm.querySelector('[name="amount"]')?.value.trim();
+      if (!givingForm.checkValidity()) {
+        givingForm.reportValidity();
+        return;
+      }
+
+      const name = document.getElementById("giving-name").value.trim();
+      const purpose = document.getElementById("giving-purpose").value;
+      const amount = document.getElementById("giving-amount").value.trim();
 
       if (!name || !purpose) {
         alert("Please enter your name and giving purpose.");
@@ -111,21 +125,22 @@ document.addEventListener("DOMContentLoaded", function () {
         "Purpose: " + purpose;
 
       if (amount) {
-        whatsappMessage += "\nAmount: " + amount;
+        whatsappMessage += "\nAmount: GHS " + amount;
       }
 
       whatsappMessage +=
         "\n\nPlease provide more information about the giving process.";
 
       sendWhatsAppMessage(whatsappMessage);
-
       givingForm.reset();
     });
   }
 
   // Event enquiries
   document.querySelectorAll(".event-link").forEach(function (link) {
-    link.addEventListener("click", function () {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+
       const eventName =
         link.dataset.event ||
         link.closest(".event-card")?.querySelector("h3")?.textContent.trim() ||
