@@ -13,6 +13,7 @@
   --bg-primary: #0B1120;
   --bg-surface: #0B1120;
   --bg-surface-light: #0B1120;
+  --bg-card: #1A2436;
 
   --accent-green: #10B981;
   --accent-green-dark: #10B981;
@@ -21,6 +22,7 @@
   --text-white: #F8FAFC;
   --text-gray: #F8FAFC;
   --text-muted: #F8FAFC;
+  --text-light: #F8FAFC;
 
   --border-color: rgba(255, 255, 255, 0.08);
 
@@ -35,8 +37,6 @@
 
   --transition: 0.3s ease;
 }
-
-
 /* 2. RESET AND GLOBAL STYLES */
 
 * {
