@@ -16,6 +16,10 @@ bookingLinks.forEach(function(link) {
 
     const selectedService = link.getAttribute("data-service");
 
+    if (!selectedService) {
+      return;
+    }
+
     const message = `Hello Crown & Glow Luxury Salon,
 
 I would like to book an appointment.
@@ -27,8 +31,15 @@ Please let me know your available dates and times.
 Thank you.`;
 
     const whatsappURL =
-      "https://wa.me/233595302576?text=" + encodeURIComponent(message);
+      "https://wa.me/233595302576?text=" +
+      encodeURIComponent(message);
 
-    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    const whatsappWindow = window.open(whatsappURL, "_blank");
+
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
+    } else {
+      window.location.href = whatsappURL;
+    }
   });
 });
