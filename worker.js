@@ -493,9 +493,10 @@ if (url.pathname === "/api/health") {
           fullName.length > 100 ||
           phone.length > 30 ||
           email.length > 254 ||
-          businessType.length > 100 ||
-          service.length > 100 ||
-          projectDetails.length > 3000
+businessType.length > 100 ||
+service.length > 100 ||
+packageSelected.length > 150 ||
+projectDetails.length > 3000
         ) {
           return json({
             success: false,
@@ -525,13 +526,14 @@ if (url.pathname === "/api/health") {
     businessType || null
   ),
 
-  env.DB.prepare(`
+ env.DB.prepare(`
     INSERT INTO enquiries
-    (customer_id, service, project_details)
-    VALUES (last_insert_rowid(), ?, ?)
+    (customer_id, service, project_details, package_selected)
+    VALUES (last_insert_rowid(), ?, ?, ?)
   `).bind(
     service,
-    projectDetails
+    projectDetails,
+    packageSelected || null
   )
 ]);
 
