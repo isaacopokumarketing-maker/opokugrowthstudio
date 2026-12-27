@@ -4420,7 +4420,7 @@ body.modal-open {
       rgba(16, 29, 54, 0.12),
       transparent 60%
     ),
-    url("concept-school.jpg") center / cover no-repeat;
+    url("concept-school.webp") center / cover no-repeat;
   border-bottom: 3px solid #D5AD58;
 }
 
