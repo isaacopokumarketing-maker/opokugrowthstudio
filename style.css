@@ -1374,6 +1374,44 @@ word-spacing: normal;
   color: #10B981;
 }
 
+/* SOCIAL MEDIA ICONS — ALL MAIN PAGE FOOTERS */
+
+.site-footer .footer-social-links {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.site-footer .footer-social-links .social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  color: #d6b46a;
+  text-decoration: none;
+  transition: color 0.25s ease,
+              background 0.25s ease,
+              border-color 0.25s ease;
+}
+
+.site-footer .footer-social-links .social-icon:hover {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+}
+
+.site-footer .footer-social-links svg {
+  width: 19px;
+  height: 19px;
+}
+
 /* WHATSAPP LINK */
 
 .footer-links a[href*="wa.me"] {
