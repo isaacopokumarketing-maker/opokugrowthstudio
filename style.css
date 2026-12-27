@@ -662,7 +662,7 @@ p {
   margin-top: 12px;
 }
 
-.clinic-services h4 {
+.clinic-services .clinic-services-title {
   margin: 0 0 8px;
   color: #173D32;
   font-size: 0.8rem;
