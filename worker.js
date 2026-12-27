@@ -474,6 +474,7 @@ if (url.pathname === "/api/health") {
         const email = String(data.email || "").trim();
         const businessType = String(data.businessType || "").trim();
         const service = String(data.service || "").trim();
+        const packageSelected = String(data.packageSelected || "").trim();
         const projectDetails = String(data.projectDetails || "").trim();
 
         if (
