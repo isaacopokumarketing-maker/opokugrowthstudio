@@ -624,7 +624,7 @@ p {
   letter-spacing: 1.3px;
 }
 
-.clinic-hero h3 {
+..clinic-hero .clinic-heading {
   max-width: 190px;
   margin: 12px 0 9px;
   color: #103D31;
