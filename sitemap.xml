@@ -2,6 +2,7 @@
 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
+  <!-- MAIN WEBSITE -->
   <url>
     <loc>https://opokugrowth.com/</loc>
   </url>
@@ -22,12 +23,34 @@
     <loc>https://opokugrowth.com/contact</loc>
   </url>
 
+  <!-- LEGAL PAGES -->
   <url>
     <loc>https://opokugrowth.com/privacy.html</loc>
   </url>
 
   <url>
     <loc>https://opokugrowth.com/terms.html</loc>
+  </url>
+
+  <!-- PORTFOLIO DEMOS -->
+  <url>
+    <loc>https://opokugrowth.com/demo-clinic</loc>
+  </url>
+
+  <url>
+    <loc>https://opokugrowth.com/demo-school</loc>
+  </url>
+
+  <url>
+    <loc>https://opokugrowth.com/demo-salon</loc>
+  </url>
+
+  <url>
+    <loc>https://opokugrowth.com/demo-church</loc>
+  </url>
+
+  <url>
+    <loc>https://opokugrowth.com/demo-real-estate</loc>
   </url>
 
 </urlset>
