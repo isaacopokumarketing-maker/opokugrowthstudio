@@ -3736,7 +3736,7 @@ body.modal-open {
   font-weight: 700;
 }
 
-.school-hero h3 {
+.school-hero .school-heading {
   margin: 0;
   color: #B28A36;
   font-size: 18px;
