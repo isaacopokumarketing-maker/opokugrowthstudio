@@ -77,6 +77,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const formMessage = document.querySelector("#form-message");
 
   if (contactForm) {
+    const packageInput = contactForm.querySelector("#packageSelected");
+
+if (packageInput) {
+    const params = new URLSearchParams(window.location.search);
+    const selectedPackage = params.get("package");
+
+    if (selectedPackage) {
+        packageInput.value = selectedPackage.trim().slice(0, 150);
+    }
+}
     contactForm.addEventListener("submit", async event => {
       event.preventDefault();
 
@@ -87,15 +97,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const formData = new FormData(contactForm);
 
-      const enquiry = {
-        fullName: String(formData.get("fullName") || "").trim(),
-        phone: String(formData.get("phone") || "").trim(),
-        email: String(formData.get("email") || "").trim(),
-        businessType: String(formData.get("businessType") || "").trim(),
-        service: String(formData.get("service") || "").trim(),
-        projectDetails: String(formData.get("projectDetails") || "").trim()
-      };
-
+     const enquiry = {
+    fullName: String(formData.get("fullName") || "").trim(),
+    phone: String(formData.get("phone") || "").trim(),
+    email: String(formData.get("email") || "").trim(),
+    businessType: String(formData.get("businessType") || "").trim(),
+    packageSelected: String(formData.get("packageSelected") || "").trim(),
+    service: String(formData.get("service") || "").trim(),
+    projectDetails: String(formData.get("projectDetails") || "").trim()
+};
       if (!enquiry.phone && !enquiry.email) {
         if (formMessage) {
           formMessage.textContent =
@@ -144,16 +154,17 @@ document.addEventListener("DOMContentLoaded", () => {
           );
         }
 
-        const whatsappMessage = [
-          "NEW WEBSITE ENQUIRY",
-          "",
-          "Full Name: " + enquiry.fullName,
-          "WhatsApp Number: " + (enquiry.phone || "Not provided"),
-          "Email: " + (enquiry.email || "Not provided"),
-          "Business Type: " + enquiry.businessType,
-          "Service Needed: " + enquiry.service,
-          "Project Details: " + enquiry.projectDetails
-        ].join("\n");
+     const whatsappMessage = [
+    "NEW WEBSITE ENQUIRY",
+    "",
+    "Full Name: " + enquiry.fullName,
+    "WhatsApp Number: " + (enquiry.phone || "Not provided"),
+    "Email: " + (enquiry.email || "Not provided"),
+    "Business Type: " + enquiry.businessType,
+    "Package Selected: " + (enquiry.packageSelected || "Not specified"),
+    "Service Needed: " + enquiry.service,
+    "Project Details: " + enquiry.projectDetails
+].join("\n");
 
         const whatsappURL =
           "https://wa.me/233595302576?text=" +
