@@ -627,12 +627,11 @@ h3 {
 
 .form-group label {
   display: block;
-  color: var(--navy);
+  color: var(--gold-light);
   font-size: 12px;
   font-weight: 700;
   margin-bottom: 8px;
 }
-
 .form-group input,
 .form-group select,
 .form-group textarea {
@@ -666,7 +665,7 @@ h3 {
 }
 
 .form-note {
-  color: var(--muted);
+  color: var(--gold-light);
   font-size: 11px;
   margin-top: 13px;
 }
