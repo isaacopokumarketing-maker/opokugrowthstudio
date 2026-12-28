@@ -693,7 +693,7 @@ h3 {
 .final-cta p {
   max-width: 590px;
   margin: 0 auto 28px;
-  color: rgba(255, 255, 255, 0.73);
+  color: var(--gold-light);
   font-size: 14px;
 }
 
