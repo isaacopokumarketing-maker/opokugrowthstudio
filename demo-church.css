@@ -583,7 +583,7 @@ h3 {
 }
 
 .care-section {
-  background: var(--white);
+  background: var(--navy);
 }
 
 .care-grid {
@@ -595,14 +595,14 @@ h3 {
 
 .care-card {
   padding: 36px;
-  border: 1px solid var(--border);
-  background: var(--white);
-  box-shadow: 0 12px 35px rgba(16, 24, 39, 0.045);
+  border: 1px solid rgba(214, 179, 106, 0.3);
+  background: var(--navy-light);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
 }
 
 .care-number {
   display: block;
-  color: #94702F;
+  color: var(--gold);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -610,18 +610,17 @@ h3 {
 }
 
 .care-card h3 {
-  color: var(--navy);
+  color: var(--white);
   font-size: 27px;
   font-weight: 400;
   margin-bottom: 12px;
 }
 
 .care-card > p {
-  color: var(--muted);
+  color: var(--ivory);
   font-size: 13px;
   margin-bottom: 25px;
 }
-
 .form-group {
   margin-bottom: 18px;
 }
