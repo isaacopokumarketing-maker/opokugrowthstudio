@@ -388,19 +388,19 @@ h3 {
 .schedule-card {
   position: relative;
   padding: 34px 27px;
-  border: 1px solid var(--border);
-  background: var(--white);
+  border: 1px solid rgba(214, 179, 106, 0.3);
+  background: var(--navy-light);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .schedule-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 16px 35px rgba(16, 24, 39, 0.08);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.25);
 }
 
 .card-number {
   display: block;
-  color: #C4A66B;
+  color: var(--gold);
   font-family: var(--heading);
   font-size: 30px;
   margin-bottom: 23px;
@@ -408,8 +408,8 @@ h3 {
 
 .day {
   display: inline-block;
-  color: #94702F;
-  background: #F7F1E5;
+  color: var(--navy);
+  background: var(--gold);
   padding: 6px 12px;
   border-radius: 2px;
   font-size: 10px;
@@ -419,19 +419,19 @@ h3 {
 }
 
 .schedule-card h3 {
-  color: var(--navy);
+  color: var(--white);
   font-size: 21px;
   font-weight: 400;
   margin-bottom: 12px;
 }
 
 .schedule-card p {
-  color: var(--muted);
+  color: var(--ivory);
   font-size: 13px;
 }
 
 .schedule-card .time {
-  color: #94702F;
+  color: var(--gold-light);
   font-size: 12px;
   font-weight: 800;
   margin-top: 19px;
