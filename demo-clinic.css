@@ -1,16 +1,16 @@
 
 
 :root {
-    --primary: #087F8C;
-    --primary-dark: #08636D;
-    --primary-light: #E7F5F5;
-    --accent: #63B8C2;
-    --text: #18343B;
-    --muted: #647B82;
+    --primary: #1677A8;
+    --primary-dark: #105B83;
+    --primary-light: #E5F3FA;
+    --accent: #55C5D5;
+    --text: #183747;
+    --muted: #647D8A;
     --white: #FFFFFF;
-    --background: #F4F9FA;
-    --border: #DCE9EB;
-    --shadow: 0 14px 40px rgba(20, 65, 75, 0.08);
+    --background: #F4F9FC;
+    --border: #DCEAF1;
+    --shadow: 0 14px 40px rgba(22, 80, 110, 0.09);
     --heading-font: "Montserrat", sans-serif;
     --body-font: "Inter", sans-serif;
 }
@@ -118,7 +118,7 @@ img {
 }
 
 .demo-banner a {
-    color: #C9F0F0;
+    color: #D5F3FA;
 }
 
 .demo-banner a:hover {
@@ -225,12 +225,12 @@ img {
 .btn-primary {
     background: var(--primary);
     color: var(--white);
-    box-shadow: 0 7px 18px rgba(8, 127, 140, 0.18);
+    box-shadow: 0 7px 18px rgba(22, 119, 168, 0.2);
 }
 
 .btn-primary:hover {
     background: var(--primary-dark);
-    box-shadow: 0 10px 24px rgba(8, 127, 140, 0.24);
+    box-shadow: 0 10px 24px rgba(22, 119, 168, 0.25);
 }
 
 .btn-outline {
@@ -249,8 +249,8 @@ img {
     background:
         linear-gradient(
             90deg,
-            rgba(8, 42, 51, 0.91),
-            rgba(8, 42, 51, 0.68)
+            rgba(11, 43, 65, 0.92),
+            rgba(11, 43, 65, 0.69)
         ),
         url("concept-clinic.jpg") center/cover no-repeat;
     color: var(--white);
@@ -262,7 +262,7 @@ img {
 }
 
 .hero-eyebrow {
-    color: #A8E1E2;
+    color: #A9E4EF;
     margin-bottom: 22px;
 }
 
@@ -276,7 +276,7 @@ img {
 
 .hero h1 span {
     display: block;
-    color: #9FE0E1;
+    color: #A9E4EF;
 }
 
 .hero p {
@@ -307,8 +307,8 @@ img {
     height: 24px;
     display: grid;
     place-items: center;
-    background: rgba(159, 224, 225, 0.17);
-    color: #A8E1E2;
+    background: rgba(169, 228, 239, 0.18);
+    color: #A9E4EF;
     border-radius: 50%;
 }
 
@@ -363,8 +363,8 @@ img {
 
 .service-card:hover {
     transform: translateY(-6px);
-    border-color: #A8D6D9;
-    box-shadow: 0 18px 45px rgba(20, 65, 75, 0.12);
+    border-color: #A9D9EA;
+    box-shadow: 0 18px 45px rgba(22, 80, 110, 0.13);
 }
 
 .service-icon {
@@ -383,7 +383,7 @@ img {
     position: absolute;
     top: 36px;
     right: 35px;
-    color: #A8BEC2;
+    color: #A5BBC8;
     font-family: var(--heading-font);
     font-size: 0.82rem;
     font-weight: 700;
@@ -440,8 +440,8 @@ img {
     background:
         linear-gradient(
             135deg,
-            rgba(8, 99, 109, 0.08),
-            rgba(8, 127, 140, 0.18)
+            rgba(22, 119, 168, 0.08),
+            rgba(85, 197, 213, 0.18)
         ),
         url("concept-clinic.jpg") center/cover no-repeat;
     box-shadow: var(--shadow);
@@ -456,9 +456,9 @@ img {
     gap: 14px;
     width: 100%;
     padding: 19px;
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.96);
     border-radius: 13px;
-    box-shadow: 0 8px 25px rgba(20, 65, 75, 0.12);
+    box-shadow: 0 8px 25px rgba(22, 80, 110, 0.12);
     backdrop-filter: blur(10px);
 }
 
@@ -612,7 +612,7 @@ img {
     padding: 14px 15px;
     border: 1px solid var(--border);
     border-radius: 9px;
-    background: #FBFDFD;
+    background: #FBFDFE;
     color: var(--text);
     outline: none;
     transition:
@@ -624,7 +624,7 @@ img {
 .form-group select:focus,
 .form-group textarea:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.12);
+    box-shadow: 0 0 0 3px rgba(22, 119, 168, 0.13);
 }
 
 .form-group textarea {
@@ -683,7 +683,7 @@ img {
 }
 
 .footer {
-    background: #12343D;
+    background: #102F45;
     color: var(--white);
     padding: 65px 0 23px;
 }
@@ -707,11 +707,11 @@ img {
 
 .footer-logo .logo-icon {
     background: rgba(255, 255, 255, 0.12);
-    color: #A8E1E2;
+    color: #A9E4EF;
 }
 
 .footer-logo small {
-    color: rgba(255, 255, 255, 0.62);
+    color: rgba(255, 255, 255, 0.68);
 }
 
 .footer-brand p {
@@ -726,12 +726,12 @@ img {
 
 .footer p,
 .footer a {
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(255, 255, 255, 0.76);
     font-size: 0.86rem;
 }
 
 .footer a:hover {
-    color: #A8E1E2;
+    color: #A9E4EF;
 }
 
 .footer-links {
