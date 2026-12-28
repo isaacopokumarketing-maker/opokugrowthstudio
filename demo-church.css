@@ -731,7 +731,7 @@ h3 {
 
 .footer-content p,
 .footer-content a {
-  color: rgba(255, 255, 255, 0.63);
+  color: var(--gold-light);
   font-size: 12px;
 }
 
