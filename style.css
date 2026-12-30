@@ -4111,7 +4111,12 @@ body.modal-open {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-
+.content-calendar-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
 .store-product-icon .icon-main {
   stroke: #25a477;
 }
