@@ -452,6 +452,34 @@ if (packageInput) {
       }
     });
   }
+    // 9. DIGITAL STORE INTEREST CLICK TRACKING
+  document.addEventListener("click", event => {
+    const clickedElement =
+      event.target instanceof Element ? event.target : null;
+
+    const storeLink = clickedElement?.closest(
+      "a[data-product-name]"
+    );
+
+    if (!storeLink) return;
+
+    const productName = storeLink.dataset.productName;
+
+    if (!productName) return;
+
+    fetch("/api/store-activity", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        product_name: productName
+      }),
+      keepalive: true
+    }).catch(() => {
+      // Tracking failure must not interrupt WhatsApp.
+    });
+  });
 });
 // Highlight the selected digital store category
 document.querySelectorAll(".store-category-card[href^='#']").forEach(link => {
