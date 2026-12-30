@@ -1192,6 +1192,50 @@ if (url.pathname === "/api/admin/enquiries") {
   }
 }
       
+// Protected Digital Store Activity
+if (url.pathname === "/api/admin/store-activity") {
+  if (request.method !== "GET") {
+    return json({
+      success: false,
+      message: "Method not allowed."
+    }, 405);
+  }
+
+  const session = await verifySession(
+    request,
+    env.SESSION_SECRET || "",
+    env.DB
+  );
+
+  if (!session) {
+    return json({
+      success: false,
+      message: "Please log in to access store activity."
+    }, 401);
+  }
+
+  try {
+    const result = await env.DB.prepare(`
+      SELECT id, product_name, created_at
+      FROM store_enquiry_activity
+      ORDER BY created_at DESC, id DESC
+    `).all();
+
+    return json({
+      success: true,
+      activities: result.results || []
+    });
+
+  } catch (error) {
+    console.error("Load store activity error:", error);
+
+    return json({
+      success: false,
+      message: "Unable to load store activity."
+    }, 500);
+  }
+}
+
 
 // Protected Resources subscribers
 if (url.pathname === "/api/admin/resource-waitlist") {
