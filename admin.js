@@ -784,6 +784,7 @@ addCustomerButton.addEventListener("click", async () => {
   }
 });
 
+
 async function showDashboard(email) {
   loginSection.classList.add("hidden");
   dashboardSection.classList.remove("hidden");
@@ -795,7 +796,7 @@ async function showDashboard(email) {
   loadCustomers();
   await loadProjectCustomers();
   await loadProjects();
-  await loadResourceSubscribers();
+  await loadStoreActivity();
 }
 
 let projectCustomerRecords = [];
@@ -1270,158 +1271,89 @@ createProjectButton.addEventListener("click", async () => {
   }
 });
 
-// Resources Subscribers Management
 
-let resourceSubscriberRecords = [];
+// Digital Store Activity Management
 
-function renderResourceSubscribers() {
-  const subscriberList = document.getElementById(
-    "resource-subscriber-list"
+let storeActivityRecords = [];
+
+function renderStoreActivity() {
+  const activityList = document.getElementById(
+    "store-activity-list"
   );
 
-  const subscriberCount = document.getElementById(
-    "resource-subscriber-count"
+  const activityCount = document.getElementById(
+    "store-activity-count"
   );
 
   const searchInput = document.getElementById(
-    "resource-subscriber-search"
+    "store-activity-search"
   );
 
   const searchTerm = searchInput.value.trim().toLowerCase();
 
-  const filteredSubscribers = resourceSubscriberRecords.filter(
-    subscriber =>
-      subscriber.email.toLowerCase().includes(searchTerm)
+  const filteredActivity = storeActivityRecords.filter(
+    activity =>
+      activity.product_name.toLowerCase().includes(searchTerm)
   );
 
-  subscriberList.replaceChildren();
+  activityList.replaceChildren();
 
-  subscriberCount.textContent =
-    "Total subscribers: " + resourceSubscriberRecords.length;
+  activityCount.textContent =
+    "Total interest clicks: " + storeActivityRecords.length;
 
-  if (filteredSubscribers.length === 0) {
-    subscriberList.textContent =
-      resourceSubscriberRecords.length === 0
-        ? "No subscribers yet."
-        : "No matching subscribers found.";
+  if (filteredActivity.length === 0) {
+    activityList.textContent =
+      storeActivityRecords.length === 0
+        ? "No store interest clicks recorded yet."
+        : "No matching store activity found.";
 
     return;
   }
 
-  filteredSubscribers.forEach(subscriber => {
+  filteredActivity.forEach(activity => {
     const card = document.createElement("article");
     card.className = "enquiry-card";
 
-    const email = document.createElement("h3");
-    email.textContent = subscriber.email;
+    const product = document.createElement("h3");
+    product.textContent = activity.product_name;
 
-    card.appendChild(email);
+    card.appendChild(product);
 
     const date = document.createElement("p");
     date.textContent =
-      "Date subscribed: " + subscriber.created_at;
+      "Interest click date: " + activity.created_at;
 
     card.appendChild(date);
 
-    const deleteButton = document.createElement("button");
-    deleteButton.type = "button";
-    deleteButton.textContent = "Delete Subscriber";
+    const status = document.createElement("p");
+    status.textContent = "WhatsApp enquiry link clicked";
 
-    deleteButton.addEventListener("click", async () => {
-      const confirmed = window.confirm(
-        "Are you sure you want to delete this subscriber?"
-      );
+    card.appendChild(status);
 
-      if (!confirmed) return;
-
-      deleteButton.disabled = true;
-      deleteButton.textContent = "Deleting...";
-
-      const subscriberMessage = document.getElementById(
-        "resource-subscriber-message"
-      );
-
-      subscriberMessage.textContent = "";
-
-      subscriberMessage.classList.remove(
-        "admin-message-success",
-        "admin-message-error"
-      );
-
-      try {
-        const response = await fetch(
-          "/api/admin/resource-waitlist",
-          {
-            method: "DELETE",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-              subscriberId: Number(subscriber.id)
-            })
-          }
-        );
-
-        const result = await response.json();
-
-        if (!response.ok || !result.success) {
-          if (response.status === 401) {
-            showLogin();
-            loginMessage.textContent =
-              "Your session has expired. Please sign in again.";
-            return;
-          }
-
-          throw new Error(
-            result.message || "Unable to delete subscriber."
-          );
-        }
-
-        await loadResourceSubscribers();
-
-        subscriberMessage.classList.remove("admin-message-error");
-        subscriberMessage.classList.add("admin-message-success");
-
-        subscriberMessage.textContent =
-          "Subscriber deleted successfully.";
-
-      } catch (error) {
-        subscriberMessage.classList.remove("admin-message-success");
-        subscriberMessage.classList.add("admin-message-error");
-
-        subscriberMessage.textContent =
-          error.message || "Unable to delete subscriber.";
-
-        deleteButton.disabled = false;
-        deleteButton.textContent = "Delete Subscriber";
-      }
-    });
-
-    card.appendChild(deleteButton);
-    subscriberList.appendChild(card);
+    activityList.appendChild(card);
   });
 }
 
-async function loadResourceSubscribers() {
-  const subscriberList = document.getElementById(
-    "resource-subscriber-list"
+async function loadStoreActivity() {
+  const activityList = document.getElementById(
+    "store-activity-list"
   );
 
-  const subscriberCount = document.getElementById(
-    "resource-subscriber-count"
+  const activityCount = document.getElementById(
+    "store-activity-count"
   );
 
   const message = document.getElementById(
-    "resource-subscriber-message"
+    "store-activity-message"
   );
 
-  subscriberList.textContent = "Loading subscribers...";
-  subscriberCount.textContent = "Loading subscribers...";
+  activityList.textContent = "Loading store activity...";
+  activityCount.textContent = "Loading store activity...";
   message.textContent = "";
 
   try {
     const response = await fetch(
-      "/api/admin/resource-waitlist"
+      "/api/admin/store-activity"
     );
 
     const result = await response.json();
@@ -1435,37 +1367,34 @@ async function loadResourceSubscribers() {
       }
 
       throw new Error(
-        result.message || "Unable to load subscribers."
+        result.message || "Unable to load store activity."
       );
     }
 
-    resourceSubscriberRecords = result.subscribers || [];
+    storeActivityRecords = result.activities || [];
 
-    // Update dashboard subscribers summary
-    document.getElementById("summary-subscribers").textContent =
-      resourceSubscriberRecords.length;
-
-    renderResourceSubscribers();
+    renderStoreActivity();
 
   } catch (error) {
-    subscriberList.replaceChildren();
+    activityList.replaceChildren();
 
     const errorMessage = document.createElement("p");
     errorMessage.className = "empty-state";
 
     errorMessage.textContent =
-      error.message || "Subscribers could not be loaded. Please try again later.";
+      error.message ||
+      "Store activity could not be loaded. Please try again later.";
 
-    subscriberList.appendChild(errorMessage);
+    activityList.appendChild(errorMessage);
 
-    subscriberCount.textContent =
-      "Unable to load subscribers.";
+    activityCount.textContent =
+      "Unable to load store activity.";
   }
 }
 
 document.getElementById(
-  "resource-subscriber-search"
-).addEventListener("input", renderResourceSubscribers);
+  "store-activity-search"
+).addEventListener("input", renderStoreActivity);
 
 function showLogin() {
   dashboardSection.classList.add("hidden");
