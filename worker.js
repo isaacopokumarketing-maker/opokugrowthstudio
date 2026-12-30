@@ -549,6 +549,88 @@ projectDetails.length > 3000
         }, 500);
       }
     }
+    
+    // Track Digital Store product interest clicks
+    if (url.pathname === "/api/store-activity") {
+      if (request.method !== "POST") {
+        return json({
+          success: false,
+          message: "Method not allowed."
+        }, 405);
+      }
+
+      if (!sameOrigin(request)) {
+        return json({
+          success: false,
+          message: "Request not allowed."
+        }, 403);
+      }
+
+      const ip =
+        request.headers.get("CF-Connecting-IP") || "unknown";
+
+      const { success } = await env.ENQUIRY_LIMITER.limit({
+  key: "store-activity:" + ip
+});
+
+      if (!success) {
+        return json({
+          success: false,
+          message: "Too many requests."
+        }, 429);
+      }
+
+      try {
+        const parsed = await readJson(request, 2048);
+
+        if (!parsed.success) {
+          return json({
+            success: false,
+            message: "Invalid request data."
+          }, parsed.status);
+        }
+
+        const productName = String(
+          parsed.data.product_name || ""
+        ).trim();
+
+        const allowedProducts = [
+          "Website Growth Checkup",
+          "SEO Starter Audit",
+          "Meta Ads Account Health Check",
+          "Canva Social Media Starter Pack",
+          "Canva Advertising Creative Pack",
+          "30-Day Content Calendar Kit",
+          "Digital Marketing Growth Playbook",
+          "Website Care & SEO Tune-Up"
+        ];
+
+        if (!allowedProducts.includes(productName)) {
+          return json({
+            success: false,
+            message: "Invalid product."
+          }, 400);
+        }
+
+        await env.DB.prepare(`
+          INSERT INTO store_enquiry_activity (product_name)
+          VALUES (?)
+        `).bind(productName).run();
+
+        return json({
+          success: true,
+          message: "Store activity recorded."
+        }, 201);
+
+      } catch (error) {
+        console.error("Store activity error:", error);
+
+        return json({
+          success: false,
+          message: "Unable to record store activity."
+        }, 500);
+      }
+    }
 
     // Save Resources email waitlist subscriptions
     if (url.pathname === "/api/resource-waitlist") {
