@@ -1021,36 +1021,41 @@ p {
 
 
 
+
 /* 9. SAMPLE CONCEPTS SECTION */
 
 .concepts-section {
-  background: #131E2F;
+  background: linear-gradient(
+    180deg,
+    #131E2F 0%,
+    #0B1120 100%
+  );
 }
 
 .concepts-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 22px;
+  gap: 26px;
 }
 
 .concept-card {
   overflow: hidden;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-medium);
+  background: #131E2F;
+  border: 1px solid rgba(248, 250, 252, 0.09);
+  border-radius: 14px;
   transition:
-    transform var(--transition),
-    border-color var(--transition),
-    box-shadow var(--transition);
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .concept-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(16, 185, 129, 0.4);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
 }
 
-/* MOCKUP FRAME */
+/* WEBSITE SCREENSHOT FRAME */
 
 .concept-image {
   position: relative;
@@ -1063,380 +1068,20 @@ p {
 .concept-mockup {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 12px;
   overflow: hidden;
 }
 
-.mockup-browser {
-  width: 92%;
-  height: 88%;
-  overflow: hidden;
-  border-radius: 9px;
-  background: #FFFFFF;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
-}
-
-.mockup-toolbar {
-  height: 19px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 0 9px;
-  background: #E9EDF2;
-}
-
-.mockup-dots {
-  display: flex;
-  gap: 3px;
-}
-
-.mockup-dots i {
-  width: 5px;
-  height: 5px;
+.concept-mockup img {
   display: block;
-  border-radius: 50%;
-  background: #AAB3BF;
-}
-
-.mockup-address {
-  width: 42%;
-  height: 6px;
-  margin-left: 5px;
-  border-radius: 10px;
-  background: #D0D6DE;
-}
-
-.mockup-page {
-  height: calc(100% - 19px);
-  overflow: hidden;
-  padding: 13px 15px;
-}
-
-.mockup-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 15px;
-}
-
-.mockup-brand {
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-}
-
-.mockup-nav-lines {
-  width: 48px;
-  height: 5px;
-  border-radius: 10px;
-  background: currentColor;
-  opacity: 0.18;
-}
-
-.mockup-hero {
-  display: grid;
-  grid-template-columns: 1fr 0.8fr;
-  align-items: center;
-  gap: 10px;
-  min-height: 90px;
-}
-
-.mockup-copy {
-  min-width: 0;
-}
-
-.mockup-kicker {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 6px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.mockup-heading {
-  display: block;
-  font-size: clamp(12px, 2.5vw, 20px);
-  line-height: 1.12;
-  font-weight: 800;
-}
-
-.mockup-line {
-  display: block;
-  width: 85%;
-  height: 4px;
-  margin-top: 7px;
-  border-radius: 5px;
-  background: currentColor;
-  opacity: 0.18;
-}
-
-.mockup-line.short {
-  width: 55%;
-}
-
-.mockup-button {
-  display: inline-block;
-  width: 48px;
-  height: 12px;
-  margin-top: 9px;
-  border-radius: 3px;
-}
-
-.mockup-art {
-  position: relative;
-  min-height: 76px;
+  width: 100%;
   height: 100%;
-  overflow: hidden;
-  border-radius: 6px;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.6s ease;
 }
 
-.mockup-art::before,
-.mockup-art::after {
-  content: "";
-  position: absolute;
-  display: block;
-  border-radius: 50%;
-}
-
-.mockup-lower {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
-  margin-top: 13px;
-}
-
-.mockup-lower i {
-  display: block;
-  height: 25px;
-  border-radius: 4px;
-  background: currentColor;
-  opacity: 0.10;
-}
-
-/* CLINIC CONCEPT */
-
-.clinic-mockup {
-  background: linear-gradient(135deg, #DDF7EC, #9BDCC4);
-}
-
-.clinic-mockup .mockup-page {
-  color: #174C3C;
-  background: #F8FFFB;
-}
-
-.clinic-mockup .mockup-brand {
-  color: #087B59;
-}
-
-.clinic-mockup .mockup-kicker {
-  color: #0A9B6A;
-}
-
-.clinic-mockup .mockup-button {
-  background: #0B9B6D;
-}
-
-.clinic-art {
-  background: linear-gradient(145deg, #B8EBD5, #5DBD98);
-}
-
-.clinic-art::before {
-  width: 65px;
-  height: 65px;
-  right: -8px;
-  bottom: -20px;
-  background: rgba(255, 255, 255, 0.35);
-}
-
-.clinic-art::after {
-  width: 35px;
-  height: 35px;
-  top: 13px;
-  left: 18px;
-  background: rgba(255, 255, 255, 0.55);
-}
-
-/* SCHOOL CONCEPT */
-
-.school-mockup {
-  background: linear-gradient(135deg, #172B49, #B18A45);
-}
-
-.school-mockup .mockup-page {
-  color: #172B49;
-  background: #FBF8F0;
-}
-
-.school-mockup .mockup-brand {
-  color: #A17B36;
-}
-
-.school-mockup .mockup-kicker {
-  color: #A17B36;
-}
-
-.school-mockup .mockup-button {
-  background: #B18A45;
-}
-
-.school-art {
-  background: linear-gradient(145deg, #D7C18D, #526B83);
-}
-
-.school-art::before {
-  width: 85px;
-  height: 55px;
-  left: -10px;
-  bottom: -12px;
-  border-radius: 50% 50% 0 0;
-  background: #263F5D;
-}
-
-.school-art::after {
-  width: 34px;
-  height: 34px;
-  top: 10px;
-  right: 12px;
-  background: rgba(255, 255, 255, 0.35);
-}
-
-/* SALON CONCEPT */
-
-.salon-mockup {
-  background: linear-gradient(135deg, #F5E4E5, #C98D9B);
-}
-
-.salon-mockup .mockup-page {
-  color: #4A2635;
-  background: #FFF9F7;
-}
-
-.salon-mockup .mockup-brand {
-  color: #9A5367;
-}
-
-.salon-mockup .mockup-kicker {
-  color: #B16B7D;
-}
-
-.salon-mockup .mockup-button {
-  background: #A75E73;
-}
-
-.salon-art {
-  background: linear-gradient(145deg, #E9C6C9, #B87587);
-}
-
-.salon-art::before {
-  width: 75px;
-  height: 75px;
-  right: -15px;
-  bottom: -25px;
-  background: rgba(255, 255, 255, 0.35);
-}
-
-.salon-art::after {
-  width: 38px;
-  height: 55px;
-  left: 18px;
-  top: 8px;
-  border-radius: 50% 50% 40% 40%;
-  background: rgba(88, 42, 58, 0.35);
-}
-
-/* CHURCH CONCEPT */
-
-.church-mockup {
-  background: linear-gradient(135deg, #17243C, #C5A66A);
-}
-
-.church-mockup .mockup-page {
-  color: #26344D;
-  background: #FCFAF4;
-}
-
-.church-mockup .mockup-brand {
-  color: #A18248;
-}
-
-.church-mockup .mockup-kicker {
-  color: #A18248;
-}
-
-.church-mockup .mockup-button {
-  background: #A18248;
-}
-
-.church-art {
-  background: linear-gradient(145deg, #D9CBA9, #7A8798);
-}
-
-.church-art::before {
-  width: 70px;
-  height: 65px;
-  left: 50%;
-  bottom: -22px;
-  transform: translateX(-50%);
-  border-radius: 50% 50% 0 0;
-  background: #35445D;
-}
-
-.church-art::after {
-  width: 5px;
-  height: 34px;
-  left: 50%;
-  top: 8px;
-  border-radius: 2px;
-  background: #F8F0D8;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
-}
-
-/* REAL ESTATE CONCEPT */
-
-.real-estate-mockup {
-  background: linear-gradient(135deg, #DCE5E9, #829AA8);
-}
-
-.real-estate-mockup .mockup-page {
-  color: #243C4C;
-  background: #F8FAFA;
-}
-
-.real-estate-mockup .mockup-brand {
-  color: #315D70;
-}
-
-.real-estate-mockup .mockup-kicker {
-  color: #557F8D;
-}
-
-.real-estate-mockup .mockup-button {
-  background: #315D70;
-}
-
-.real-estate-art {
-  background: linear-gradient(145deg, #C5D9D8, #718F9B);
-}
-
-.real-estate-art::before {
-  width: 75px;
-  height: 52px;
-  right: -8px;
-  bottom: 0;
-  border-radius: 5px 5px 0 0;
-  background: #F1F2EC;
-}
-
-.real-estate-art::after {
-  width: 28px;
-  height: 28px;
-  right: 13px;
-  bottom: 0;
-  border-radius: 3px 3px 0 0;
-  background: #7896A0;
+.concept-card:hover .concept-mockup img {
+  transform: scale(1.035);
 }
 
 /* CONCEPT LABEL */
@@ -1449,10 +1094,14 @@ p {
   padding: 7px 11px;
   color: #0B1120;
   background: #EAB308;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 5px;
   font-size: 0.68rem;
   font-weight: 800;
+  letter-spacing: 0.3px;
 }
+
+/* CONCEPT CONTENT */
 
 .concept-content {
   padding: 23px;
@@ -1480,44 +1129,150 @@ p {
   font-style: italic;
 }
 
-.concept-tag {
+/* CONCEPT INTERACTION */
+
+.concept-card:active {
+  transform: scale(0.99);
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .concept-card,
+  .concept-mockup img {
+    transition: none;
+  }
+
+  .concept-card:hover {
+    transform: none;
+  }
+
+  .concept-card:hover .concept-mockup img {
+    transform: none;
+  }
+}
+
+/* 10. ABOUT THE FOUNDER */
+
+.about-section {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #0B1120 0%,
+    #131E2F 55%,
+    #0B1725 100%
+  );
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 38px;
+}
+
+.about-photo {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 10px;
+  background: linear-gradient(
+    145deg,
+    #EAB308,
+    rgba(16, 185, 129, 0.65)
+  );
+  border-radius: 18px;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.3);
+}
+
+.about-photo::before {
+  content: "";
   position: absolute;
-  left: 14px;
-  bottom: 14px;
-  padding: 7px 11px;
-  color: var(--bg-primary);
-  background: var(--accent-gold);
-  border-radius: 5px;
-  font-size: 0.68rem;
+  inset: -12px;
+  z-index: 0;
+  border: 1px solid rgba(234, 179, 8, 0.2);
+  border-radius: 24px;
+  pointer-events: none;
+}
+
+.founder-headshot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 12px;
+  background: #172338;
+}
+
+.about-content {
+  max-width: 620px;
+}
+
+.about-content .eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #EAB308;
+}
+
+.about-content h2 {
+  margin-bottom: 25px;
+  font-size: clamp(1.8rem, 5vw, 2.7rem);
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+.about-content h2 span {
+  display: block;
+  margin-top: 8px;
+  color: #10B981;
+}
+
+.about-content h3 {
+  margin-bottom: 5px;
+  color: #F8FAFC;
+  font-size: 1.45rem;
   font-weight: 800;
 }
 
-.concept-content {
-  padding: 23px;
+.about-role {
+  margin-bottom: 22px;
+  color: #EAB308;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
 }
 
-.concept-content h3 {
-  font-size: 1.05rem;
-  line-height: 1.45;
-  margin-bottom: 12px;
+.about-content p:not(.about-role) {
+  margin-bottom: 16px;
+  color: #CBD5E1;
+  font-size: 0.94rem;
+  line-height: 1.9;
 }
 
-.concept-content p {
-  min-height: 90px;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  line-height: 1.8;
-  margin-bottom: 19px;
+/* ABOUT SECTION RESPONSIVE */
+
+@media (min-width: 768px) {
+  .about-grid {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 65px;
+  }
+
+  .about-photo {
+    max-width: 400px;
+  }
 }
 
-.concept-note {
-  margin-top: 27px;
-  color: var(--text-muted);
-  font-size: 0.76rem;
-  text-align: center;
-  font-style: italic;
+@media (prefers-reduced-motion: reduce) {
+  .about-photo,
+  .founder-headshot {
+    transition: none;
+  }
 }
-
 
 /* 10. PROCESS SECTION */
 
