@@ -353,7 +353,15 @@ p {
   color: var(--bg-primary);
   background: var(--accent-gold);
 }
-
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn:hover,
+  .btn:active {
+    transition: none;
+    transform: none;
+    box-shadow: none;
+  }
+}
 
 /* 5. HERO SECTION */
 
