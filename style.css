@@ -94,8 +94,8 @@ ul {
   margin-inline: auto;
 }
 
-.section {
-  padding: 65px 0;
+section {
+  padding: 65px 0 85px;
 }
 
 section {
