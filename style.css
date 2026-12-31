@@ -1508,7 +1508,7 @@ word-spacing: normal;
 /* 13. FOOTER */
 
 .site-footer {
-  padding: 65px 0 0;
+  padding: 65px 0 85px;
   background: #0C1421;
 }
 
