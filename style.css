@@ -1087,18 +1087,23 @@ p {
 /* CONCEPT LABEL */
 
 .concept-tag {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  z-index: 2;
-  padding: 7px 11px;
-  color: #0B1120;
-  background: #EAB308;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 5px;
-  font-size: 0.68rem;
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  color: #F8FAFC;
+  background: #172338;
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(
+    90deg,
+    #10B981,
+    #EAB308,
+    #10B981
+  ) 1;
+  font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  text-align: center;
 }
 
 /* CONCEPT CONTENT */
@@ -1152,11 +1157,13 @@ p {
   }
 }
 
+
 /* 10. ABOUT THE FOUNDER */
 
 .about-section {
   position: relative;
   overflow: hidden;
+  padding-top: 45px;
   background: linear-gradient(
     135deg,
     #0B1120 0%,
