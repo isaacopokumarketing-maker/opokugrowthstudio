@@ -207,10 +207,9 @@ if (packageInput) {
   }
 
   // 5. SCROLL REVEAL ANIMATIONS
-  const revealElements = document.querySelectorAll(
-    ".service-card, .industry-card, .concept-card, .process-card"
-  );
-
+ const revealElements = document.querySelectorAll(
+  ".service-card, .industry-card, .concept-card, .process-card, .about-grid"
+);
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(
       entries => {
