@@ -1311,7 +1311,11 @@ p {
 /* 10. PROCESS SECTION */
 
 .process-section {
-  background: var(--bg-primary);
+  background: linear-gradient(
+    180deg,
+    #131E2F 0%,
+    #0B1120 100%
+  );
 }
 
 .process-grid {
