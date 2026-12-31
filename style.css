@@ -1505,6 +1505,118 @@ word-spacing: normal;
 
 
 
+/* HOMEPAGE DIGITAL STORE */
+
+.homepage-store-section {
+  background: linear-gradient(
+    180deg,
+    #131E2F 0%,
+    #0B1120 100%
+  );
+}
+
+.homepage-store-content {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  text-align: center;
+}
+
+/* FEATURED DIGITAL MARKETING PLAYBOOK */
+
+.featured-book-section {
+  background: #0B1120;
+}
+
+.featured-book-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 38px;
+}
+
+.featured-book-cover {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 10px;
+  background: linear-gradient(
+    145deg,
+    #EAB308,
+    rgba(16, 185, 129, 0.65)
+  );
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.featured-book-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+}
+
+.featured-book-content {
+  max-width: 620px;
+}
+
+.featured-book-content .eyebrow {
+  color: #EAB308;
+}
+
+.featured-book-content h2 {
+  margin-bottom: 18px;
+  font-size: clamp(1.8rem, 5vw, 2.7rem);
+  line-height: 1.2;
+}
+
+.featured-book-content h2 span {
+  display: block;
+  color: #10B981;
+}
+
+.featured-book-content p {
+  margin-bottom: 24px;
+  color: #CBD5E1;
+  font-size: 0.94rem;
+  line-height: 1.9;
+}
+
+.featured-book-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.featured-book-details span,
+.featured-book-details strong {
+  padding: 9px 13px;
+  border: 1px solid rgba(248, 250, 252, 0.12);
+  border-radius: 6px;
+  color: #CBD5E1;
+  font-size: 0.8rem;
+}
+
+.featured-book-details strong {
+  color: #EAB308;
+  border-color: rgba(234, 179, 8, 0.4);
+}
+
+/* FEATURED BOOK — DESKTOP LAYOUT */
+
+@media (min-width: 768px) {
+  .featured-book-grid {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 65px;
+  }
+
+  .featured-book-cover {
+    max-width: 360px;
+  }
+}
+
 /* 13. FOOTER */
 
 .site-footer {
