@@ -3000,7 +3000,10 @@ button:focus-visible {
   color: var(--text-gray);
   line-height: 1.9;
 }
-
+ /* CONTACT PAGE — HERO SPACING */
+.contact-page .contact-hero {
+    padding-bottom: 35px;
+}
 .contact-layout {
   display: grid;
   grid-template-columns: 1fr;
