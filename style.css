@@ -1525,6 +1525,7 @@ word-spacing: normal;
 /* FEATURED DIGITAL MARKETING PLAYBOOK */
 
 .featured-book-section {
+  padding-top: 35px;
   background: #0B1120;
 }
 
