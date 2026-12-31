@@ -2745,10 +2745,13 @@ button:focus-visible {
    PREMIUM SCROLL REVEAL ANIMATIONS
 ========================================= */
 
+/* SCROLL REVEAL ANIMATIONS */
+
 .service-card,
 .industry-card,
 .concept-card,
-.process-card {
+.process-card,
+.about-grid {
   opacity: 0;
   transform: translateY(25px);
   transition:
@@ -2759,19 +2762,10 @@ button:focus-visible {
 .service-card.visible,
 .industry-card.visible,
 .concept-card.visible,
-.process-card.visible {
+.process-card.visible,
+.about-grid.visible {
   opacity: 1;
   transform: translateY(0);
-}
-@media (prefers-reduced-motion: reduce) {
-  .service-card,
-  .industry-card,
-  .concept-card,
-  .process-card {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
 }
 
 /* ACCESSIBILITY — REDUCED MOTION */
@@ -2780,13 +2774,13 @@ button:focus-visible {
   .service-card,
   .industry-card,
   .concept-card,
-  .process-card {
+  .process-card,
+  .about-grid {
     opacity: 1;
     transform: none;
     transition: none;
   }
 }
-
 /* =========================================
    CONTACT PAGE — FINAL POLISH
 ========================================= */
