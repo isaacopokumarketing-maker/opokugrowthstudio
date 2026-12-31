@@ -5001,3 +5001,14 @@ body.modal-open {
   white-space: nowrap;
   box-shadow: 0 3px 9px rgba(23, 43, 77, 0.15);
 }
+/* MOBILE CONTACT SECTION ALIGNMENT */
+@media (max-width: 767px) {
+  .contact-page .contact-section {
+    padding-top: 45px;
+  }
+
+  .contact-page .contact-information > .section-tag {
+    display: block;
+    text-align: center;
+  }
+}
