@@ -363,13 +363,40 @@ p {
   padding: 70px 0 65px;
   background:
     radial-gradient(
+      circle at 15% 20%,
+      rgba(234, 179, 8, 0.055),
+      transparent 35%
+    ),
+    radial-gradient(
       circle at 85% 25%,
       rgba(16, 185, 129, 0.09),
       transparent 32%
     ),
     var(--bg-primary);
 }
-
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(
+      rgba(248, 250, 252, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(248, 250, 252, 0.025) 1px,
+      transparent 1px
+    );
+  background-size: 42px 42px;
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 90%
+  );
+}
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
