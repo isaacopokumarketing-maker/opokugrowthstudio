@@ -1,0 +1,1235 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Discover integrated digital solutions from Opoku Digital Growth Studio in Ghana, including website design, SEO, digital marketing, e-commerce, CRM, custom software, web hosting and technical support.">
+
+  <link rel="canonical" href="https://opokugrowth.com/services">
+  <meta name="theme-color" content="#0B1120">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Digital Solutions & Technology Services in Ghana | Opoku Digital Growth Studio">
+  <meta property="og:description" content="Website development, SEO, digital marketing, e-commerce, CRM, business automation, custom software and hosting solutions.">
+  <meta property="og:url" content="https://opokugrowth.com/services">
+  <meta property="og:site_name" content="Opoku Digital Growth Studio">
+  <meta property="og:image" content="https://opokugrowth.com/opoku-social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Opoku Digital Growth Studio — Integrated Digital Solutions">
+
+  <title>Digital Solutions & Technology Services in Ghana | Opoku Digital Growth Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body class="services-page">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container nav-container">
+
+      <a href="index.html" class="brand" aria-label="Opoku Digital Growth Studio home">
+        <img src="opoku-icon-2.webp"
+             alt="Opoku Digital Growth Studio logo"
+             width="84"
+             height="84">
+
+        <span class="brand-text">
+          <strong>OPOKU</strong>
+          <small>DIGITAL GROWTH STUDIO</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="main-navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-navigation" id="main-navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="contact.html" class="nav-cta">Start a Project</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <section class="hero-section">
+      <div class="container">
+
+        <div class="hero-content">
+
+          <span class="eyebrow">INTEGRATED DIGITAL SOLUTIONS</span>
+
+          <h1>
+            One Partner for Your
+            <span>Digital Business Needs.</span>
+          </h1>
+
+          <p class="hero-description">
+            From professional website development and digital marketing
+            to business automation, custom software and technical support,
+            we bring essential digital capabilities together to help
+            businesses connect with customers, improve operations
+            and grow with confidence.
+          </p>
+
+          <div class="hero-actions">
+            <a href="contact.html" class="btn btn-primary">
+              Discuss Your Project
+            </a>
+
+            <a href="#service-details" class="btn btn-outline">
+              Explore Our Services
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- SERVICE DETAILS -->
+    <section class="section services-section" id="service-details">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">OUR EIGHT SERVICE DIVISIONS</span>
+
+          <h2>
+            Digital Solutions Designed
+            <span>For Real Business Needs.</span>
+          </h2>
+
+          <p>
+            Every business has different goals and challenges.
+            We provide digital services that can work independently
+            or together as part of a wider business growth strategy.
+          </p>
+        </div>
+
+
+        <!-- 01 WEBSITE DESIGN -->
+        <article class="detail-service-card" id="website-design">
+
+          <div class="detail-service-number">01</div>
+
+          <div class="detail-service-content">
+
+            <span class="eyebrow">WEBSITE DESIGN & DEVELOPMENT</span>
+
+            <h2>Professional Websites That Work on Every Screen.</h2>
+
+            <p>
+              Your website is an important part of your business
+              identity. We design and develop professional websites
+              that communicate your services, build customer trust
+              and make it easier for people to contact your business.
+            </p>
+
+            <h3>What this service can include</h3>
+
+            <ul class="service-feature-list">
+              <li>Custom website design and development.</li>
+              <li>Responsive layouts for phones, tablets and computers.</li>
+              <li>Business, corporate and educational websites.</li>
+              <li>Home, About, Services and Contact pages.</li>
+              <li>WhatsApp contact and enquiry integration.</li>
+              <li>Contact forms and customer enquiry pathways.</li>
+              <li>Image galleries and service presentation.</li>
+              <li>Basic technical and on-page SEO setup.</li>
+              <li>Domain connection and website launch assistance.</li>
+            </ul>
+
+            <div class="service-ideal">
+              <strong>Suitable for:</strong>
+              Clinics, schools, churches, restaurants, salons,
+              property businesses and growing organisations.
+            </div>
+
+            <a href="contact.html?service=Website%20Design" class="text-link">
+              Discuss a Website Project →
+            </a>
+
+          </div>
+        </article>
+
+
+        <!-- 02 SEO -->
+        <article class="detail-service-card" id="local-seo">
+
+          <div class="detail-service-number">02</div>
+
+          <div class="detail-service-content">
+
+            <span class="eyebrow">SEO & DIGITAL VISIBILITY</span>
+
+            <h2>Help Customers Discover Your Business Online.</h2>
+
+            <p>
+              Having a website is only one part of building an online
+              presence. Search engine optimisation helps improve how
+              your business information and website pages are understood
+              and discovered through relevant online searches.
+            </p>
+
+            <h3>What this service can include</h3>
+
+            <ul class="service-feature-list">
+              <li>Technical SEO reviews and improvements.</li>
+              <li>On-page SEO and content optimisation.</li>
+              <li>Keyword research and search intent analysis.</li>
+              <li>Google Business Profile setup or optimisation.</li>
+              <li>Local SEO and Google Maps optimisation.</li>
+              <li>Page titles and meta descriptions.</li>
+              <li>Website indexing and sitemap checks.</li>
+              <li>Google Search Console setup.</li>
+              <li>SEO performance reviews and recommendations.</li>
+            </ul>
+
+            <div class="service-ideal">
+              <strong>Suitable for:</strong>
+              Local businesses, professional service providers,
+              clinics, restaurants, schools and retailers.
+            </div>
+
+            <a href="contact.html?service=SEO%20and%20Digital%20Visibility" class="text-link">
+              Improve My Online Visibility →
+            </a>
+
+          </div>
+        </article>
+
+
+        <!-- 03 DIGITAL MARKETING -->
+        <article class="detail-service-card" id="social-media">
+
+          <div class="detail-service-number">03</div>
+
+          <div class="detail-service-content">
+
+            <span class="eyebrow">DIGITAL MARKETING & ADVERTISING</span>
+
+            <h2>Reach the People Who Need Your Services.</h2>
+
+            <p>
+              Digital marketing helps businesses communicate their
+              value, build relationships with customers and create
+              opportunities for enquiries and sales. We help organise
+              marketing activities around clear business objectives.
+            </p>
+
+            <h3>What this service can include</h3>
+
+            <ul class="service-feature-list">
+              <li>Social media account setup and optimisation.</li>
+              <li>Social media content planning.</li>
+              <li>Business promotional graphics.</li>
+              <li>Facebook and Instagram advertising campaigns.</li>
+              <li>WhatsApp enquiry and message campaigns.</li>
+              <li>Audience and location targeting.</li>
+              <li>Campaign performance monitoring.</li>
+              <li>Marketing reports and improvement recommendations.</li>
+              <li>Digital marketing strategy and planning.</li>
+            </ul>
+
+            <div class="service-ideal">
+              <strong>Suitable for:</strong>
+              Businesses seeking stronger online engagement,
+              increased brand awareness, customer enquiries
+              and more marketing opportunities.
+            </div>
+
+            <a href="contact.html?service=Digital%20Marketing" class="text-link">
+              Discuss a Marketing Campaign →
+            </a>
+
+          </div>
+        </article>
+
+
+        <!-- 04 BRAND IDENTITY -->
+        <article class="detail-service-card" id="brand-booking">
+
+          <div class="detail-service-number">04</div>
+
+          <div class="detail-service-content">
+
+            <span class="eyebrow">BRAND IDENTITY & CREATIVE DESIGN</span>
+
+            <h2>Build a Recognisable and Professional Brand.</h2>
+
+            <p>
+              Your brand influences how customers recognise
+              and remember your business. We help businesses
+              establish a consistent visual identity and create
+              professional designs for their digital communication
+              and promotional activities.
+            </p>
+
+            <h3>What this service can include</h3>
+
+            <ul class="service-feature-list">
+              <li>Business logo design.</li>
+              <li>Brand colours and typography selection.</li>
+              <li>Visual brand identity development.</li>
+              <li>Social media graphics and post designs.</li>
+              <li>Advertising and promotional creatives.</li>
+              <li>Business flyers and digital posters.</li>
+              <li>Business presentation and marketing materials.</li>
+              <li>Consistent brand presentation across platforms.</li>
+            </ul>
+
+            <div class="service-ideal">
+              <strong>Suitable for:</strong>
+              Startups, established businesses, personal brands,
+              retailers, service providers and organisations.
+            </div>
+
+            <a href="contact.html?service=Brand%20Identity%20and%20Creative%20Design" class="text-link">
+              Develop My Brand Identity →
+            </a>
+
+          </div>
+        </article>
+
+
+        <!-- 05 E-COMMERCE -->
+        <article class="detail-service-card" id="ecommerce">
+
+          <div class="detail-service-number">05</div>
+
+          <div class="detail-service-content">
+
+            <span class="eyebrow">E-COMMERCE & DIGITAL COMMERCE</span>
+
+            <h2>Build an Online Store That Makes Selling Easier.</h2>
+
+            <p>
+              Take your products online with a professional
+              e-commerce solution. We help businesses showcase
+              products, receive customer orders and provide
+              convenient online shopping experiences.
+            </p>
+
+            <h3>What this service can include</h3>
+
+            <ul class="service-feature-list">
+              <li>Professional online store design.</li>
+              <li>Product catalogues and product pages.</li>
+              <li>Shopping cart and checkout functionality.</li>
+              <li>Payment gateway integration based on requirements.</li>
+              <li>Order enquiry and management features.</li>
+              <li>Product images, descriptions and pricing display.</li>
+              <li>Mobile-friendly shopping experience.</li>
+              <li>Basic e-commerce SEO setup.</li>
+              <li>Store administration and management guidance.</li>
+            </ul>
+
+            <div class="service-ideal">
+              <strong>Suitable for:</strong>
+              Retail shops, fashion brands, beauty businesses,
+              electronics sellers and businesses that want
+              to sell products online.
+            </div>
+
+            <a href="contact.html?service=E-commerce" class="text-link">
+              Discuss Your Online Store →
+            </a>
+
+          </div>
+        </article>
+
+
+        <!-- 06 CRM AND AUTOMATION -->
+        <article class="detail-service-card" id="crm-automation">
+
+          <div class="detail-service-number">06</div>
+
+          <div class="detail-service-content">
+
+            <span class="eyebrow">CRM & BUSINESS PROCESS AUTOMATION</span>
+
+            <h2>Organise Customer Relationships and Business Activities.</h2>
+
+            <p>
+              Managing customer enquiries, appointments and follow-ups
+              manually can become difficult as a business grows.
+              CRM solutions help organise customer information and
+              provide a clearer way to manage business interactions.
+              Automation can also reduce repetitive administrative work
+              through appropriately configured workflows.
+            </p>
+
+            <h3>What this service can include</h3>
+
+            <ul class="service-feature-list">
+              <li>Customer relationship management solutions.</li>
+              <li>Customer records and contact management.</li>
+              <li>Website enquiry collection and organisation.</li>
+              <li>Enquiry tracking and status management.</li>
+              <li>Appointment and booking request management.</li>
+              <li>Customer follow-up workflow setup.</li>
+              <li>Automated acknowledgement messages where supported.</li>
+              <li>Business activity and enquiry dashboards.</li>
+              <li>Integration with suitable business tools.</li>
+            </ul>
+
+            <div class="service-ideal">
+              <strong>Practical examples:</strong>
+              A school organising admission enquiries, a clinic
+              managing appointment requests or a shop tracking
+              customer orders and follow-ups.
+            </div>
+
+            <a href="contact.html?service=CRM%20and%20Business%20Automation" class="text-link">
+              Discuss a CRM Solution →
+            </a>
+
+          </div>
+        </article>
+
+
+        <!-- 07 CUSTOM SOFTWARE -->
+        <article class="detail-service-card" id="custom-software">
+
+          <div class="detail-service-number">07</div>
+
+          <div class="detail-service-content">
+
+            <span class="eyebrow">CUSTOM SOFTWARE & BUSINESS SYSTEMS</span>
+
+            <h2>Digital Systems Built Around How Your Business Works.</h2>
+
+            <p>
+              Some businesses need more than a standard website
+              or off-the-shelf software. Custom software development
+              provides an opportunity to create digital applications
+              and management systems around specific operational
+              requirements and business processes.
+            </p>
+
+            <h3>Possible project solutions</h3>
+
+            <ul class="service-feature-list">
+              <li>Custom web application development.</li>
+              <li>Business management dashboards.</li>
+              <li>Customer and membership management systems.</li>
+              <li>Inventory and product management systems.</li>
+              <li>Sales and business activity tracking.</li>
+              <li>Staff and operational management tools.</li>
+              <li>Reporting and information management systems.</li>
+              <li>Custom workflow and database solutions.</li>
+            </ul>
+
+            <div class="service-ideal">
+              <strong>Suitable for:</strong>
+              Organisations with specialised requirements,
+              growing businesses and companies seeking
+              tailored digital management solutions.
+            </div>
+
+            <a href="contact.html?service=Custom%20Software" class="text-link">
+              Discuss a Custom Software Project →
+            </a>
+
+          </div>
+        </article>
+
+
+        <!-- 08 HOSTING AND SUPPORT -->
+        <article class="detail-service-card" id="hosting-support">
+
+          <div class="detail-service-number">08</div>
+
+          <div class="detail-service-content">
+
+            <span class="eyebrow">WEB HOSTING, MAINTENANCE & TECHNICAL SUPPORT</span>
+
+            <h2>Keep Your Website Running and Performing Well.</h2>
+
+            <p>
+              Launching a website is only the beginning.
+              Websites need appropriate hosting, maintenance
+              and technical attention to remain accessible,
+              secure and functional. We provide hosting and
+              support solutions based on each project's needs.
+            </p>
+
+            <h3>What this service can include</h3>
+
+            <ul class="service-feature-list">
+              <li>Website hosting arrangements.</li>
+              <li>Domain and DNS configuration assistance.</li>
+              <li>Website maintenance and content updates.</li>
+              <li>Security checks and available updates.</li>
+              <li>Website performance monitoring.</li>
+              <li>Backup arrangements where supported.</li>
+              <li>Technical troubleshooting.</li>
+              <li>Website functionality checks.</li>
+              <li>Ongoing maintenance and support plans.</li>
+            </ul>
+
+            <div class="service-ideal">
+              <strong>Suitable for:</strong>
+              Businesses that need help maintaining their
+              websites and managing their ongoing technical needs.
+            </div>
+
+            <a href="contact.html?service=Hosting%20and%20Technical%20Support" class="text-link">
+              Discuss Hosting & Support →
+            </a>
+
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- WEBSITE PACKAGES -->
+    <section class="section packages-section" id="website-packages">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">WEBSITE DEVELOPMENT PACKAGES</span>
+
+          <h2>
+            Professional Websites
+            <span>Built for Business Growth.</span>
+          </h2>
+
+          <p>
+            Choose a starting package based on the size and
+            functionality your business needs. Each package
+            includes 12 months of web hosting.
+          </p>
+        </div>
+
+
+        <div class="packages-grid">
+
+          <!-- STANDARD -->
+          <article class="package-card">
+
+            <span class="package-label">STANDARD PACKAGE</span>
+
+            <h3>Standard Business Website</h3>
+
+            <p>
+              A professional online presence for businesses
+              that need to showcase their services and receive
+              customer enquiries.
+            </p>
+
+            <div class="package-price">
+              <strong>GHS 3,000</strong>
+            </div>
+
+            <h4>Package includes</h4>
+
+            <ul class="service-feature-list">
+              <li>Up to 7 website pages.</li>
+              <li>Professional custom website design.</li>
+              <li>Mobile, tablet and desktop responsiveness.</li>
+              <li>WhatsApp contact integration.</li>
+              <li>Contact and enquiry form.</li>
+              <li>Basic on-page SEO setup.</li>
+              <li>Social media integration.</li>
+              <li>12 months of web hosting included.</li>
+              <li>Website launch assistance.</li>
+            </ul>
+
+            <a href="contact.html?package=Standard%20Business%20Website" class="btn btn-outline">
+              Enquire About Standard
+            </a>
+
+          </article>
+
+
+          <!-- PREMIUM -->
+          <article class="package-card">
+
+            <span class="package-label">PREMIUM PACKAGE</span>
+
+            <h3>Premium Business Website</h3>
+
+            <p>
+              A more comprehensive website for businesses
+              that need additional pages, enhanced functionality
+              and a more customised online experience.
+            </p>
+
+            <div class="package-price">
+              <strong>GHS 5,500</strong>
+            </div>
+
+            <h4>Package includes</h4>
+
+            <ul class="service-feature-list">
+              <li>Up to 15 website pages.</li>
+              <li>All Standard package features.</li>
+              <li>More customised website design.</li>
+              <li>Advanced on-page SEO setup.</li>
+              <li>Enquiry and booking forms.</li>
+              <li>Google Analytics setup.</li>
+              <li>Google Search Console setup.</li>
+              <li>Enhanced website functionality.</li>
+              <li>12 months of web hosting included.</li>
+              <li>Post-launch support.</li>
+            </ul>
+
+            <a href="contact.html?package=Premium%20Business%20Website" class="btn btn-primary">
+              Enquire About Premium
+            </a>
+
+          </article>
+
+        </div>
+
+        <div class="packages-note">
+          <p>
+            <strong>Important package information:</strong>
+            Both packages include 12 months of web hosting.
+            Hosting renewal is charged separately after the
+            included period. Domain registration and renewal
+            are separate costs unless specifically included
+            in your written quotation.
+          </p>
+
+          <p>
+            Additional pages, e-commerce functionality,
+            payment integrations, advanced CRM features,
+            custom software and specialised integrations
+            are scoped and quoted separately.
+          </p>
+
+          <p>
+            Final project scope, delivery timeline and any
+            additional costs are confirmed before work begins.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- INDUSTRY SOLUTIONS -->
+    <section class="section industry-packages-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">SOLUTIONS FOR DIFFERENT INDUSTRIES</span>
+
+          <h2>
+            Digital Solutions That
+            <span>Understand Your Industry.</span>
+          </h2>
+
+          <p>
+            Different industries need different website features
+            and customer experiences. Here are examples of how
+            we can shape a project around your organisation.
+          </p>
+        </div>
+
+
+        <div class="packages-grid">
+
+          <!-- CLINIC -->
+          <article class="package-card">
+
+            <span class="package-label">HEALTHCARE</span>
+
+            <h3>Clinic Website Solution</h3>
+
+            <p>
+              Give patients a clear way to understand your services,
+              find your location and request appointments.
+            </p>
+
+            <h4>Possible features</h4>
+
+            <ul class="service-feature-list">
+              <li>Professional clinic website.</li>
+              <li>Medical and dental service pages.</li>
+              <li>Doctor and staff profile section.</li>
+              <li>Appointment enquiry form.</li>
+              <li>WhatsApp contact integration.</li>
+              <li>Location and Google Maps information.</li>
+              <li>Mobile-friendly design.</li>
+            </ul>
+
+            <a href="contact.html?package=Clinic%20Website%20Solution" class="btn btn-outline">
+              Enquire About This Solution
+            </a>
+
+          </article>
+
+
+          <!-- SCHOOL -->
+          <article class="package-card">
+
+            <span class="package-label">EDUCATION</span>
+
+            <h3>School Website Solution</h3>
+
+            <p>
+              Present your school, share important information
+              and make it easier for parents to enquire about admissions.
+            </p>
+
+            <h4>Possible features</h4>
+
+            <ul class="service-feature-list">
+              <li>School website and welcome page.</li>
+              <li>About the school and academic programmes.</li>
+              <li>Admissions information section.</li>
+              <li>Parent enquiry form.</li>
+              <li>School gallery and facilities.</li>
+              <li>Contact details and location map.</li>
+              <li>Mobile-friendly design.</li>
+            </ul>
+
+            <a href="contact.html?package=School%20Website%20Solution" class="btn btn-outline">
+              Enquire About This Solution
+            </a>
+
+          </article>
+
+
+          <!-- CHURCH -->
+          <article class="package-card">
+
+            <span class="package-label">RELIGIOUS ORGANISATIONS</span>
+
+            <h3>Church Website Solution</h3>
+
+            <p>
+              Help members and visitors find your church information,
+              service schedules and ministry activities online.
+            </p>
+
+            <h4>Possible features</h4>
+
+            <ul class="service-feature-list">
+              <li>Church website and welcome page.</li>
+              <li>About the church and leadership section.</li>
+              <li>Service times and weekly programmes.</li>
+              <li>Ministries and events information.</li>
+              <li>Photo gallery.</li>
+              <li>Visitor enquiry and contact options.</li>
+              <li>Social media links.</li>
+            </ul>
+
+            <a href="contact.html?package=Church%20Website%20Solution" class="btn btn-outline">
+              Enquire About This Solution
+            </a>
+
+          </article>
+
+
+          <!-- RESTAURANT -->
+          <article class="package-card">
+
+            <span class="package-label">FOOD & HOSPITALITY</span>
+
+            <h3>Restaurant Website Solution</h3>
+
+            <p>
+              Display your menu, showcase your meals and give customers
+              a convenient way to ask questions or request reservations.
+            </p>
+
+            <h4>Possible features</h4>
+
+            <ul class="service-feature-list">
+              <li>Restaurant website and food gallery.</li>
+              <li>Digital menu with GHS pricing.</li>
+              <li>Opening hours and location details.</li>
+              <li>WhatsApp ordering or enquiry link.</li>
+              <li>Reservation request form.</li>
+              <li>Google Maps information.</li>
+              <li>Social media integration.</li>
+            </ul>
+
+            <a href="contact.html?package=Restaurant%20Website%20Solution" class="btn btn-outline">
+              Enquire About This Solution
+            </a>
+
+          </article>
+
+
+          <!-- SALON -->
+          <article class="package-card">
+
+            <span class="package-label">BEAUTY & PERSONAL CARE</span>
+
+            <h3>Salon Website Solution</h3>
+
+            <p>
+              Show customers your services, prices and work while
+              making it easier for them to request appointments.
+            </p>
+
+            <h4>Possible features</h4>
+
+            <ul class="service-feature-list">
+              <li>Salon website and service showcase.</li>
+              <li>Service menu and GHS price list.</li>
+              <li>Hairstyle and beauty gallery.</li>
+              <li>WhatsApp appointment requests.</li>
+              <li>Opening hours and location information.</li>
+              <li>Customer enquiry form.</li>
+              <li>Social media links.</li>
+            </ul>
+
+            <a href="contact.html?package=Salon%20Website%20Solution" class="btn btn-outline">
+              Enquire About This Solution
+            </a>
+
+          </article>
+
+
+          <!-- GENERAL BUSINESS -->
+          <article class="package-card">
+
+            <span class="package-label">GENERAL BUSINESS</span>
+
+            <h3>Business Website Solution</h3>
+
+            <p>
+              Establish a professional online presence and make
+              your business easier to discover and contact.
+            </p>
+
+            <h4>Possible features</h4>
+
+            <ul class="service-feature-list">
+              <li>Custom business website.</li>
+              <li>Business services and product information.</li>
+              <li>WhatsApp contact integration.</li>
+              <li>Customer enquiry form.</li>
+              <li>Basic local SEO setup.</li>
+              <li>Social media integration.</li>
+              <li>Mobile-friendly design.</li>
+            </ul>
+
+            <a href="contact.html?package=Business%20Website%20Solution" class="btn btn-outline">
+              Enquire About This Solution
+            </a>
+
+          </article>
+
+        </div>
+
+        <p class="packages-note">
+          Industry solutions are examples of possible project
+          features. Final scope and pricing depend on the
+          selected website package and additional requirements.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- HOW WE WORK -->
+    <section class="section process-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="eyebrow">YOUR PROJECT JOURNEY</span>
+
+          <h2>
+            From First Conversation
+            <span>to Launch.</span>
+          </h2>
+
+          <p>
+            We keep the process clear so you understand
+            what happens at each stage of your project.
+          </p>
+        </div>
+
+        <div class="process-grid">
+
+          <article class="process-card">
+            <span class="process-number">01</span>
+
+            <h3>Tell Us What You Need</h3>
+
+            <p>
+              Share your business details, goals and the digital
+              services you need. We discuss your requirements
+              and identify a suitable project scope.
+            </p>
+          </article>
+
+
+          <article class="process-card">
+            <span class="process-number">02</span>
+
+            <h3>Plan and Create</h3>
+
+            <p>
+              We agree on the project scope, price and timeline
+              before designing and developing your digital solution.
+            </p>
+          </article>
+
+
+          <article class="process-card">
+            <span class="process-number">03</span>
+
+            <h3>Review and Launch</h3>
+
+            <p>
+              You review the completed work. After approval,
+              we prepare your project for launch and discuss
+              any ongoing support required.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- SERVICE FAQ -->
+    <section class="section faq-section">
+      <div class="container faq-container">
+
+        <div class="section-heading">
+          <span class="eyebrow">SERVICE QUESTIONS</span>
+
+          <h2>
+            Before You Choose
+            <span>a Service.</span>
+          </h2>
+
+          <p>
+            Useful information to help you plan your project.
+          </p>
+        </div>
+
+        <div class="faq-list">
+
+          <article class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Can I request more than one service?
+              <span class="faq-icon">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <p>
+                Yes. You can combine services such as website design,
+                SEO, digital marketing and CRM integration.
+                We will discuss your priorities and prepare
+                a suitable project scope.
+              </p>
+            </div>
+          </article>
+
+
+          <article class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Are the website packages fixed?
+              <span class="faq-icon">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <p>
+                The Standard and Premium packages provide defined
+                starting scopes. Additional pages, advanced features
+                and specialised integrations can be discussed
+                and quoted separately.
+              </p>
+            </div>
+          </article>
+
+
+          <article class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Is web hosting included in the website packages?
+              <span class="faq-icon">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <p>
+                Yes. Both the Standard and Premium website packages
+                include 12 months of web hosting. Hosting renewal
+                is charged separately after the included period.
+                Domain registration and renewal are separate costs
+                unless your written quotation states otherwise.
+              </p>
+            </div>
+          </article>
+
+
+          <article class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Are domain registration and renewal included?
+              <span class="faq-icon">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <p>
+                Domain registration and renewal are separate costs
+                unless they are specifically included in your
+                project quotation. We will explain the applicable
+                costs before your project begins.
+              </p>
+            </div>
+          </article>
+
+
+          <article class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Can you build a CRM or custom business management system?
+              <span class="faq-icon">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <p>
+                Yes, we can discuss CRM integrations, business
+                management systems and custom software projects.
+                These projects require a separate review of your
+                requirements, functionality and technical scope
+                before pricing and delivery are agreed.
+              </p>
+            </div>
+          </article>
+
+
+          <article class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Do you guarantee first-page Google rankings or sales?
+              <span class="faq-icon">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <p>
+                No responsible digital agency can guarantee
+                a specific Google ranking or sales result.
+                Search visibility and campaign performance depend
+                on several factors. Our focus is on sound setup,
+                relevant content, clear customer pathways
+                and ongoing improvement.
+              </p>
+            </div>
+          </article>
+
+
+          <article class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Are advertising costs included in social media services?
+              <span class="faq-icon">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <p>
+                Advertising spend is separate from campaign
+                management fees unless an agreement specifically
+                states otherwise. Your advertising budget will
+                be discussed before a campaign begins.
+              </p>
+            </div>
+          </article>
+
+
+          <article class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              How do I get a price for my project?
+              <span class="faq-icon">+</span>
+            </button>
+
+            <div class="faq-answer">
+              <p>
+                Send us your project details through the contact page.
+                We will review your requirements and discuss
+                the appropriate scope, pricing and timeline.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- BOTTOM CTA -->
+    <section class="quick-cta-section">
+      <div class="container quick-cta-content">
+
+        <div>
+          <span class="eyebrow">LET'S TALK ABOUT YOUR BUSINESS</span>
+
+          <h2>
+            Have a Project in Mind?
+            Let's Get It Moving.
+          </h2>
+
+          <p>
+            Tell us what you want to achieve.
+            We'll discuss the right digital solutions
+            for your business.
+          </p>
+        </div>
+
+        <a href="contact.html" class="btn btn-primary">
+          Start Your Project →
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+
+            <img src="opoku-icon-2.webp"
+                 alt="Opoku Digital Growth Studio logo"
+                 width="84"
+                 height="84">
+
+            <span class="brand-text">
+              <strong>OPOKU</strong>
+              <small>DIGITAL GROWTH STUDIO</small>
+            </span>
+
+          </a>
+
+          <p>
+            Integrated digital solutions, professional websites
+            and business technology that help organisations
+            connect with customers and grow.
+            Based in Ghana.
+          </p>
+        </div>
+
+
+        <div class="footer-links">
+          <h3>Explore</h3>
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="resources.html">Resources</a>
+          <a href="store.html">Digital Store</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+
+        <div class="footer-links">
+          <h3>Get in Touch</h3>
+
+          <a href="contact.html">Start a Project</a>
+
+          <a href="https://wa.me/233595302576"
+             target="_blank"
+             rel="noopener noreferrer">
+            WhatsApp
+          </a>
+
+          <a href="mailto:isaacopokumarketing@gmail.com">
+            Email Us
+          </a>
+        </div>
+
+
+        <div class="footer-links footer-social-column">
+          <h3>Follow Our Journey</h3>
+
+          <div class="footer-social-links">
+
+            <!-- FACEBOOK -->
+            <a href="https://www.facebook.com/share/19peyjxrJw/?mibextid=wwXIfr"
+               class="social-icon"
+               aria-label="Facebook"
+               target="_blank"
+               rel="noopener noreferrer">
+
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor"
+                      d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.6 1.6-1.6h1.7V3.6c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v1.9H7v3.1h2.8v8z"/>
+              </svg>
+            </a>
+
+
+            <!-- TIKTOK -->
+            <a href="https://www.tiktok.com/@opokudigitalgrowth"
+               class="social-icon"
+               aria-label="TikTok"
+               target="_blank"
+               rel="noopener noreferrer">
+
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor"
+                      d="M19.6 8.2a7.2 7.2 0 0 1-4.4-1.5v8.1a5.8 5.8 0 1 1-5.8-5.8c.4 0 .8 0 1.2.1v3a2.9 2.9 0 1 0 1.7 2.7V2h3a4.3 4.3 0 0 0 4.3 4.3z"/>
+              </svg>
+            </a>
+
+
+            <!-- LINKEDIN -->
+            <a href="https://www.linkedin.com/in/isaac-opoku-46b49a449/"
+               class="social-icon"
+               aria-label="LinkedIn"
+               target="_blank"
+               rel="noopener noreferrer">
+
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 9v10M5 5v.1M10 19v-6a3 3 0 0 1 6 0v6M10 10v9"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+              </svg>
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+
+
+      <div class="footer-bottom">
+        <p>
+          &copy; <span id="current-year"></span>
+          Opoku Digital Growth Studio. All rights reserved.
+        </p>
+
+        <span>Ghana</span>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
